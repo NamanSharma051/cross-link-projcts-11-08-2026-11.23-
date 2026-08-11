@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Create Account — BuyMyVenture M&A Marketplace</title>
+<meta name="description" content="Join BuyMyVenture as a Founder, Buyer, or M&A Advisor. Confidential startup exit marketplace." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Instrument+Sans:ital,wght@0,400..700;1,400..600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0E1513;--ink-2:#0E1513;--ink-3:#1C2724;
+  --paper:#F5F7FA;--paper-2:#FFFFFF;--line:#DFE5EC;
+  --buy:#3B82F6;--buy-deep:#1D4ED8;
+  --sell:#12A87A;--sell-deep:#0B7A57;
+  --brass:#E0B15C;
+  --text-hi:#EAF1F8;--text-mid:#9DB0C4;--text-low:#6B819A;
+  --text-dark:#0B1B2B;--text-dark-mid:#4D6076;
+  --display:"Fraunces",Georgia,serif;
+  --body:"Instrument Sans",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --wrap:1180px;--r-sm:8px;--r-md:14px;--r-lg:20px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--ink);color:var(--text-hi);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+h1,h2,h3,h4{margin:0;font-family:var(--display);font-weight:600;letter-spacing:-.02em;line-height:1.1}
+p{margin:0}
+
+/* BACKGROUND MESH */
+
+
+
+
+/* NAV BAR */
+.auth-nav{position:relative;z-index:10;padding:24px 32px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap: 12px;font-weight: 600;letter-spacing: -.03em;font-size: 18px;color:#fff;}
+.logo-mark{width:28px;height:28px;flex:none}
+.back-link{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--text-mid);transition:color .2s}
+.back-link:hover{color:#fff}
+
+/* AUTH CONTAINER */
+.auth-wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:32px 24px;position:relative;z-index:10}
+.auth-card{width:100%;max-width:480px;background:var(--ink-2);border:1px solid var(--ink-3);border-radius:var(--r-lg);padding:36px;box-shadow:0 32px 80px -24px rgba(0,0,0,.85);position:relative}
+
+/* ROLE SELECTOR TABS */
+.role-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:rgba(255,255,255,.04);border:1px solid var(--ink-3);padding:4px;border-radius:100px;margin-bottom:28px}
+.role-tab{padding:9px 10px;border-radius:100px;border:none;background:transparent;font-size:13px;font-weight:600;color:var(--text-mid);cursor:pointer;transition:all .2s var(--ease);text-align:center;white-space:nowrap}
+.role-tab:hover{color:#fff}
+.role-tab.active[data-role="seller"]{background:var(--sell);color:#fff;box-shadow:0 4px 14px rgba(18,168,122,.4)}
+.role-tab.active[data-role="buyer"]{background:#2BC48F;color:#fff;box-shadow:0 4px 14px rgba(59,130,246,.4)}
+.role-tab.active[data-role="advisor"]{background:var(--brass);color:var(--ink);box-shadow:0 4px 14px rgba(224,177,92,.4)}
+
+/* HEADINGS */
+.auth-head{text-align:center;margin-bottom:24px}
+.role-badge{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:4px 12px;border-radius:100px;margin-bottom:10px;font-weight:600}
+.badge-seller{background:rgba(18,168,122,.15);color:#6EE7B7;border:1px solid rgba(18,168,122,.3)}
+.badge-buyer{background:rgba(59,130,246,.15);color:#93C5FD;border:1px solid rgba(59,130,246,.3)}
+.badge-advisor{background:rgba(224,177,92,.15);color:var(--brass);border:1px solid rgba(224,177,92,.3)}
+
+.auth-head h1{font-size:26px;color:#fff}
+.auth-head p{font-size:14px;color:var(--text-mid);margin-top:6px}
+
+/* SSO BUTTONS */
+.sso-group{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.sso-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:11px 16px;border-radius:10px;border:1px solid var(--ink-3);background:rgba(255,255,255,.04);font-size:13.5px;font-weight:500;color:var(--text-hi);cursor:pointer;transition:all .2s}
+.sso-btn:hover{background:rgba(255,255,255,.08);border-color:#2A496B;transform:translateY(-1px)}
+.sso-btn svg{width:18px;height:18px;flex:none}
+
+/* DIVIDER */
+.divider{display:flex;align-items:center;gap:12px;margin-block:20px}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--ink-3)}
+.divider span{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-low)}
+
+/* FORM FIELDS */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-field{margin-bottom:16px}
+.form-field.full{grid-column:1 / -1}
+.form-field label{display:block;font-size:13px;font-weight:500;color:var(--text-mid);margin-bottom:6px}
+
+.input-box{position:relative;display:flex;align-items:center}
+.input-box input{width:100%;padding:11px 14px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--ink-3);color:#fff;font-size:14px;outline:none;transition:border-color .2s,box-shadow .2s}
+.input-box input:focus{border-color:var(--sell);box-shadow:0 0 0 3px rgba(18,168,122,.15)}
+.input-box.buy:focus-within input{border-color:var(--buy);box-shadow:0 0 0 3px rgba(59,130,246,.15)}
+.input-box.brass:focus-within input{border-color:var(--brass);box-shadow:0 0 0 3px rgba(224,177,92,.15)}
+
+.terms-row{display:flex;align-items:flex-start;gap:10px;font-size:12.5px;color:var(--text-mid);margin-bottom:22px;line-height:1.5}
+.terms-row input[type=checkbox]{margin-top:3px;accent-color:var(--sell);cursor:pointer}
+.terms-row a{color:#fff;text-decoration:underline;text-underline-offset:2px}
+
+/* SUBMIT BUTTON */
+.submit-btn{width:100%;padding:13px;border-radius:100px;border:none;font-size:15px;font-weight:600;cursor:pointer;transition:transform .18s var(--ease),background .2s,box-shadow .2s;color:#fff}
+.submit-btn:hover{transform:translateY(-1px)}
+.submit-btn.seller{background:var(--sell)}
+.submit-btn.seller:hover{background:var(--sell-deep);box-shadow:0 8px 24px -6px rgba(18,168,122,.5)}
+.submit-btn.buyer{background:#2BC48F}
+.submit-btn.buyer:hover{background:var(--buy-deep);box-shadow:0 8px 24px -6px rgba(59,130,246,.5)}
+.submit-btn.advisor{background:var(--brass);color:var(--ink)}
+.submit-btn.advisor:hover{background:#E9C076;box-shadow:0 8px 24px -6px rgba(224,177,92,.4)}
+
+.auth-foot{text-align:center;margin-top:24px;font-size:14px;color:var(--text-mid)}
+.auth-foot a{color:#fff;font-weight:600;margin-left:4px}
+.auth-foot a:hover{text-decoration:underline}
+
+
+    
+  .bg-mesh {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .bg-mesh::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(900px 520px at 50% 0%, rgba(59, 130, 246, .25), transparent 65%);
+    }
+    .bg-grid {
+      position: absolute;
+      inset: 0;
+      opacity: .35;
+      background-image: linear-gradient(rgba(255, 255, 255, .028) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .028) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="bg-mesh">
+    <div class="bg-grid"></div>
+  </div>
+
+<!-- TOP NAV -->
+<header class="auth-nav">
+  <a class="logo" href="index.html">
+    <svg class="logo-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="14" height="14" rx="4" stroke="#EDF3F0" stroke-width="2"/><rect x="11.5" y="11.5" width="14" height="14" rx="4" fill="#2BC48F" fill-opacity=".14" stroke="#2BC48F" stroke-width="2"/><rect x="11.5" y="11.5" width="5" height="5" rx="1" fill="#2BC48F"/></svg>
+    BuyMyVenture
+  </a>
+  <a class="back-link" href="index.html">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M10 13 5 8l5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Back to website
+  </a>
+</header>
+
+<!-- MAIN FORM WRAPPER -->
+<main class="auth-wrap">
+  <div class="auth-card">
+    
+    <!-- ROLE SELECTOR TABS -->
+    <div class="role-tabs">
+      <button class="role-tab active" data-role="seller">Founder</button>
+      <button class="role-tab" data-role="buyer">Acquirer</button>
+      <button class="role-tab" data-role="advisor">Advisor</button>
+    </div>
+
+    <!-- DYNAMIC HEADINGS -->
+    <div class="auth-head">
+      <span class="role-badge badge-seller" id="roleBadge">Founder Registration</span>
+      <h1 id="authTitle">Create Seller Account</h1>
+      <p id="authSub">List your startup confidentially and receive verified buyer inquiries.</p>
+    </div>
+
+    <!-- SSO BUTTONS -->
+    <div class="sso-group">
+      <button class="sso-btn" type="button" onclick="handleSSO('Google')">
+        <svg viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" fill="#EA4335"/></svg>
+        Google
+      </button>
+      <button class="sso-btn" type="button" onclick="handleSSO('Meta')">
+        <svg viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        Meta
+      </button>
+    </div>
+
+    <div class="divider"><span>Or register with email</span></div>
+
+    <!-- FORM -->
+    <form id="signupForm" onsubmit="handleSignup(event)">
+      <div class="form-grid">
+        <div class="form-field full">
+          <label for="fullName">Full Name</label>
+          <div class="input-box sell" id="box1"><input type="text" id="fullName" placeholder="e.g. Vikram Sharma" required></div>
+        </div>
+
+        <div class="form-field full">
+          <label for="companyName" id="companyLabel">Company / Brand Name</label>
+          <div class="input-box sell" id="box2"><input type="text" id="companyName" placeholder="e.g. Acme Tech Pvt Ltd" required></div>
+        </div>
+
+        <div class="form-field full">
+          <label for="emailInput">Work Email</label>
+          <div class="input-box sell" id="box3"><input type="email" id="emailInput" placeholder="vikram@acme.com" required></div>
+        </div>
+
+        <div class="form-field full">
+          <label for="passInput">Password</label>
+          <div class="input-box sell" id="box4"><input type="password" id="passInput" placeholder="Minimum 8 characters" required minlength="8"></div>
+        </div>
+      </div>
+
+      <div class="terms-row">
+        <input type="checkbox" id="termsCheck" required>
+        <label for="termsCheck">I agree to BuyMyVenture's <a href="#">Terms of Service</a>, <a href="#">Privacy Policy</a>, and non-disclosure confidentiality agreements.</label>
+      </div>
+
+      <button class="submit-btn seller" id="submitBtn" type="submit">Create Founder Account →</button>
+    </form>
+
+    <div class="auth-foot">
+      Already have an account? <a href="login.html" id="loginLink">Log in</a>
+    </div>
+
+  </div>
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  var currentRole = 'seller';
+
+  var roleTabs = document.querySelectorAll('.role-tab');
+  var roleBadge = document.getElementById('roleBadge');
+  var authTitle = document.getElementById('authTitle');
+  var authSub = document.getElementById('authSub');
+  var companyLabel = document.getElementById('companyLabel');
+  var submitBtn = document.getElementById('submitBtn');
+  var loginLink = document.getElementById('loginLink');
+
+  var boxes = [document.getElementById('box1'), document.getElementById('box2'), document.getElementById('box3'), document.getElementById('box4')];
+
+  var roleConfig = {
+    seller: {
+      badgeText: 'Founder Registration',
+      badgeClass: 'badge-seller',
+      title: 'Create Seller Account',
+      sub: 'List your startup confidentially and receive verified buyer inquiries.',
+      companyLabel: 'Startup / Brand Name',
+      btnText: 'Create Founder Account →',
+      btnClass: 'seller',
+      boxClass: 'sell',
+      dest: 'seller-portal.html'
+    },
+    buyer: {
+      badgeText: 'Acquirer Registration',
+      badgeClass: 'badge-buyer',
+      title: 'Create Buyer Account',
+      sub: 'Verify your fund or company to access off-market deal teasers.',
+      companyLabel: 'Investment Fund / Firm Name',
+      btnText: 'Create Acquirer Account →',
+      btnClass: 'buyer',
+      boxClass: 'buy',
+      dest: 'buyer-portal.html'
+    },
+    advisor: {
+      badgeText: 'Advisor Registration',
+      badgeClass: 'badge-advisor',
+      title: 'Join Advisor Panel',
+      sub: 'Apply to advise sell-side and buy-side mandates on BuyMyVenture.',
+      companyLabel: 'Advisory Firm / CA Practice',
+      btnText: 'Apply as Advisor →',
+      btnClass: 'advisor',
+      boxClass: 'brass',
+      dest: 'advisor-network.html'
+    }
+  };
+
+  function setRole(role){
+    if(!roleConfig[role]) role = 'seller';
+    currentRole = role;
+    var cfg = roleConfig[role];
+
+    roleTabs.forEach(function(tab){
+      tab.classList.toggle('active', tab.dataset.role === role);
+    });
+
+    roleBadge.className = 'role-badge ' + cfg.badgeClass;
+    roleBadge.textContent = cfg.badgeText;
+    authTitle.textContent = cfg.title;
+    authSub.textContent = cfg.sub;
+    companyLabel.textContent = cfg.companyLabel;
+
+    submitBtn.className = 'submit-btn ' + cfg.btnClass;
+    submitBtn.textContent = cfg.btnText;
+
+    boxes.forEach(function(b){ if(b) b.className = 'input-box ' + cfg.boxClass; });
+
+    loginLink.href = 'login.html?role=' + role;
+  }
+
+  roleTabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      setRole(this.dataset.role);
+    });
+  });
+
+  // Read URL query parameter ?role=
+  var params = new URLSearchParams(window.location.search);
+  var qRole = params.get('role');
+  if(qRole && roleConfig[qRole]) setRole(qRole);
+
+  window.handleSSO = function(provider){
+    var cfg = roleConfig[currentRole];
+    alert('Signing up with ' + provider + ' SSO for ' + cfg.badgeText + '...');
+    setTimeout(function(){ window.location.href = cfg.dest; }, 800);
+  };
+
+  window.handleSignup = function(e){
+    e.preventDefault();
+    var cfg = roleConfig[currentRole];
+    submitBtn.textContent = 'Creating Account…';
+    submitBtn.disabled = true;
+    setTimeout(function(){
+      window.location.href = cfg.dest;
+    }, 1000);
+  };
+})();
+</script>
+<script src="toast.js"></script>
+
+  <!-- Dynamic Fullscreen Zoom -->
+  <script>
+    (function() {
+      function applyFullscreenZoom() {
+        if (window.innerWidth <= 1040) {
+          document.documentElement.style.zoom = '';
+          document.documentElement.style.height = '';
+          document.body.style.height = '';
+          document.body.style.minHeight = '';
+          return;
+        }
+        document.documentElement.style.zoom = '';
+        var h = window.innerHeight;
+        var targetHeight = 698; 
+        var zoomFactor = Math.max(1, h / targetHeight);
+        zoomFactor = Math.min(zoomFactor, 1.6);
+        document.documentElement.style.zoom = zoomFactor;
+        
+        // Prevent scrollbars on centered login pages
+        document.documentElement.style.height = 'auto';
+        document.body.style.height = 'auto';
+        document.body.style.minHeight = 'calc(100vh / ' + zoomFactor + ')';
+      }
+      window.addEventListener('resize', applyFullscreenZoom);
+      window.addEventListener('DOMContentLoaded', applyFullscreenZoom);
+      applyFullscreenZoom();
+    })();
+  </script>
+</body>
+
+</html>
+
+
+
+

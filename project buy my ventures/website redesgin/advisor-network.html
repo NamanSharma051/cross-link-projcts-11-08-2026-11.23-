@@ -1,0 +1,2290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Advisor Network — M&A Experts for Indian Founders | BuyMyVenture</title>
+  <meta name="description"
+    content="Find vetted investment bankers, transaction CAs and M&A counsel on BuyMyVenture. Bring your own or pick from our panel." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Instrument+Sans:ital,wght@0,400..700;1,400..600&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0E1513;
+      --ink-2: #0E1513;
+      --ink-3: #1C2724;
+      --paper: #F5F7FA;
+      --paper-2: #FFFFFF;
+      --line: #DFE5EC;
+      --buy: #3B82F6;
+      --buy-deep: #1D4ED8;
+      --sell: #12A87A;
+      --sell-deep: #0B7A57;
+      --brass: #E0B15C;
+      --text-hi: #EAF1F8;
+      --text-mid: #9DB0C4;
+      --text-low: #6B819A;
+      --text-dark: #0B1B2B;
+      --text-dark-mid: #4D6076;
+      --display: "Fraunces", Georgia, serif;
+      --body: "Instrument Sans", system-ui, -apple-system, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+      --wrap: 1180px;
+      --r-sm: 8px;
+      --r-md: 14px;
+      --r-lg: 20px;
+      --ease: cubic-bezier(.22, .61, .36, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--text-dark);
+      font-family: var(--body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+      color: inherit
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      margin: 0;
+      font-family: var(--display);
+      font-weight: 600;
+      letter-spacing: -.02em;
+      line-height: 1.1
+    }
+
+    p {
+      margin: 0
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: var(--wrap);
+      margin-inline: auto;
+      padding-inline: 24px
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--text-low)
+    }
+
+    .section {
+      padding-block: clamp(64px, 7vw, 100px)
+    }
+
+    /* NAV */
+    .nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 100;
+      padding-top: 14px;
+    }
+
+    .nav-in {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      height: 72px
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      letter-spacing: -.03em;
+      font-size: 18px;
+      color: #fff;
+
+    }
+
+    .logo-mark {
+      width: 26px;
+      height: 26px;
+      flex: none
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: 20px
+    }
+
+    .nav-links a {
+      padding: 9px 13px;
+      border-radius: var(--r-sm);
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--text-mid);
+      transition: color .2s, background .2s
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #fff;
+      background: rgba(255, 255, 255, .07)
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: auto
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 11px 20px;
+      border-radius: 100px;
+      border: 1px solid transparent;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform .18s var(--ease), background .2s, border-color .2s
+    }
+
+    .btn:hover {
+      transform: translateY(-1px)
+    }
+
+    .btn-ghost {
+      border-color: var(--ink-3);
+      color: var(--text-hi);
+      background: transparent
+    }
+
+    .btn-ghost:hover {
+      border-color: #2E5477;
+      background: rgba(255, 255, 255, .05)
+    }
+
+    .btn-buy {
+      background: var(--buy);
+      color: #fff
+    }
+
+    .btn-buy:hover {
+      background: var(--buy-deep)
+    }
+
+    .btn-sell {
+      background: var(--sell);
+      color: #fff
+    }
+
+    .btn-sell:hover {
+      background: var(--sell-deep)
+    }
+
+    .btn-outline {
+      border: 1.5px solid var(--line);
+      background: transparent;
+      color: var(--text-dark-mid)
+    }
+
+    .btn-outline:hover {
+      border-color: var(--text-dark-mid);
+      color: var(--text-dark)
+    }
+
+    /* login menu */
+    .menu {
+      position: relative
+    }
+
+    .menu-panel {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 12px);
+      width: 250px;
+      background: var(--ink-2);
+      border: 1px solid var(--ink-3);
+      border-radius: var(--r-md);
+      padding: 7px;
+      box-shadow: 0 26px 50px -20px rgba(0, 0, 0, .75);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px);
+      transition: opacity .2s, transform .2s var(--ease), visibility .2s;
+      z-index: 1000
+    }
+
+    .menu.open .menu-panel {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0)
+    }
+
+    .menu-panel a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 15px;
+      color: #EDF3F0;
+      font-family: "Inter", sans-serif;
+      font-weight: 400;
+      text-decoration: none;
+    }
+
+    .menu-panel a:hover {
+      background: rgba(255, 255, 255, .06);
+    }
+
+    .menu-panel .tag {
+      font-size: 12px;
+      color: #6B7873;
+      font-family: inherit;
+      background: transparent;
+      border: none;
+      letter-spacing: normal;
+      padding: 0;
+      text-transform: none;
+    }
+
+    .menu-sep {
+      height: 1px;
+      background: var(--ink-3);
+      margin: 7px 10px
+    }
+
+    .burger {
+      display: none;
+      margin-left: auto;
+      background: none;
+      border: 0;
+      padding: 10px;
+      cursor: pointer
+    }
+
+    .burger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: #fff;
+      border-radius: 2px
+    }
+
+    .burger span+span {
+      margin-top: 5px
+    }
+
+    @media(max-width:1020px) {
+      .nav-links {
+        display: none
+      }
+
+      .burger {
+        display: block
+      }
+
+      .nav-cta {
+        margin-left: 0
+      }
+    }
+
+    /* ── TICKER TAPE ── */
+    .ticker-tape {
+      width: 100%;
+      overflow: hidden;
+      background: var(--ink);
+      border-bottom: 1px solid var(--ink-3);
+      position: relative;
+      z-index: 10;
+    }
+
+    .ticker-tape.tape-2 {
+      background: rgba(6, 14, 25, .97);
+      border-top: 1px solid var(--ink-3);
+      border-bottom: none;
+    }
+
+    /* fade masks on each edge */
+    .ticker-tape::before,
+    .ticker-tape::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 120px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .ticker-tape::before {
+      left: 0;
+      background: linear-gradient(90deg, var(--ink), transparent)
+    }
+
+    .ticker-tape::after {
+      right: 0;
+      background: linear-gradient(-90deg, var(--ink), transparent)
+    }
+
+    .ticker-tape.tape-2::before {
+      background: linear-gradient(90deg, rgba(6, 14, 25, .97), transparent)
+    }
+
+    .ticker-tape.tape-2::after {
+      background: linear-gradient(-90deg, rgba(6, 14, 25, .97), transparent)
+    }
+
+    .ticker-label {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      padding: 0 18px;
+      background: var(--sell);
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: #fff;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .tape-2 .ticker-label {
+      background: rgba(224, 177, 92, .85);
+      color: rgba(8, 12, 11, 0.95);
+    }
+
+    .ticker-label::after {
+      content: "";
+      position: absolute;
+      right: -12px;
+      top: 0;
+      bottom: 0;
+      width: 13px;
+      background: inherit;
+      clip-path: polygon(0 0, 0 100%, 100% 50%);
+    }
+
+    .ticker-track {
+      display: flex;
+      gap: 0;
+      padding-left: 140px;
+      /* clears the label badge */
+      will-change: transform;
+    }
+
+    /* Tape 1 scrolls left */
+    .ticker-tape .ticker-track {
+      animation: tickLeft 50s linear infinite;
+    }
+
+    /* Tape 2 scrolls right */
+    .ticker-tape.tape-2 .ticker-track {
+      animation: tickRight 58s linear infinite;
+      flex-direction: row-reverse;
+    }
+
+    @keyframes tickLeft {
+      from {
+        transform: translateX(0)
+      }
+
+      to {
+        transform: translateX(-50%)
+      }
+    }
+
+    @keyframes tickRight {
+      from {
+        transform: translateX(0)
+      }
+
+      to {
+        transform: translateX(50%)
+      }
+    }
+
+    .ticker-tape:hover .ticker-track {
+      animation-play-state: paused
+    }
+
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0;
+      white-space: nowrap;
+      padding: 0 8px;
+    }
+
+    .ti-sep {
+      color: var(--ink-3);
+      margin: 0 6px;
+      font-family: var(--mono);
+      font-size: 13px;
+    }
+
+    .ti-sector {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--text-low);
+      margin-right: 8px;
+    }
+
+    .ti-city {
+      font-size: 11.5px;
+      color: var(--text-mid);
+      margin-right: 6px;
+    }
+
+    .ti-price {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--sell);
+      margin-right: 6px;
+    }
+
+    .tape-2 .ti-price {
+      color: var(--brass)
+    }
+
+    .ti-badge {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+
+    .badge-nda {
+      background: rgba(59, 130, 246, .15);
+      color: #93C5FD;
+      border: 1px solid rgba(59, 130, 246, .25)
+    }
+
+    .badge-loi {
+      background: rgba(224, 177, 92, .12);
+      color: var(--brass);
+      border: 1px solid rgba(224, 177, 92, .28)
+    }
+
+    .badge-new {
+      background: rgba(18, 168, 122, .12);
+      color: #6EE7B7;
+      border: 1px solid rgba(18, 168, 122, .25)
+    }
+
+    .badge-closed {
+      background: rgba(99, 102, 241, .12);
+      color: #A5B4FC;
+      border: 1px solid rgba(99, 102, 241, .28)
+    }
+
+    .badge-dd {
+      background: rgba(239, 68, 68, .1);
+      color: #FCA5A5;
+      border: 1px solid rgba(239, 68, 68, .25)
+    }
+
+    /* HERO */
+    .page-hero {
+      background: var(--ink);
+      padding-top: 112px;
+      padding-bottom: 72px;
+      position: relative;
+      overflow: hidden
+    }
+
+    .page-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(700px 400px at 50% 50%, rgba(224, 177, 92, .14), transparent 65%), radial-gradient(500px 300px at 10% 20%, rgba(59, 130, 246, .1), transparent 60%);
+      pointer-events: none
+    }
+
+    .page-hero-grid {
+      position: absolute;
+      inset: 0;
+      opacity: .3;
+      background-image: linear-gradient(rgba(255, 255, 255, .028) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .028) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(ellipse 90% 80% at 50% 50%, #000 20%, transparent 75%)
+    }
+
+    .hero-in {
+      position: relative;
+      text-align: center;
+      max-width: 780px;
+      margin-inline: auto
+    }
+
+    .hero-in h1 {
+      font-size: clamp(34px, 5vw, 56px);
+      color: #fff;
+      margin-top: 16px
+    }
+
+    .hero-in p {
+      font-size: 17px;
+      color: var(--text-mid);
+      max-width: 54ch;
+      margin: 18px auto 0;
+      line-height: 1.65
+    }
+
+    .hero-in .hero-btns {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 32px;
+      flex-wrap: wrap
+    }
+
+    /* FILTER TABS */
+    .filter-tabs {
+      background: var(--paper-2);
+      border-bottom: 1px solid var(--line);
+      padding-block: 18px;
+      position: sticky;
+      top: 72px;
+      z-index: 50
+    }
+
+    .tabs-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap
+    }
+
+    .tab-btn {
+      padding: 9px 20px;
+      border-radius: 100px;
+      border: 1.5px solid var(--line);
+      background: transparent;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-dark-mid);
+      cursor: pointer;
+      transition: all .2s
+    }
+
+    .tab-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff
+    }
+
+    .tab-btn:hover:not(.active) {
+      border-color: var(--text-dark-mid);
+      color: var(--text-dark)
+    }
+
+    .search-adv {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: auto;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 100px;
+      padding: 9px 16px
+    }
+
+    .search-adv input {
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 14px;
+      color: var(--text-dark);
+      width: 200px
+    }
+
+    .search-adv input::placeholder {
+      color: var(--text-low)
+    }
+
+    /* ADVISOR GRID */
+    .advisor-section {
+      padding-block: 52px
+    }
+
+    .advisors-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 36px
+    }
+
+    .advisor-card {
+      background: var(--paper-2);
+      border: 1px solid var(--ink-3);
+      border-radius: var(--r-lg);
+      padding: 28px;
+      transition: transform .25s var(--ease), box-shadow .25s, border-color .25s;
+      display: flex;
+      flex-direction: column;
+      color: var(--ink);
+    }
+
+    .advisor-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255, 255, 255, .12);
+      box-shadow: 0 24px 56px -28px rgba(8, 12, 11, 0.6)
+    }
+
+    .advisor-card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 18px
+    }
+
+    .advisor-avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      flex: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--display);
+      font-size: 22px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .advisor-meta {
+      flex: 1
+    }
+
+    .advisor-name {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 3px;
+      color: var(--ink)
+    }
+
+    .advisor-role {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--text-low)
+    }
+
+    .advisor-firm {
+      font-size: 13.5px;
+      color: var(--text-mid);
+      margin-top: 5px
+    }
+
+    .advisor-verified {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--sell);
+      background: rgba(18, 168, 122, .09);
+      border: 1px solid rgba(18, 168, 122, .2);
+      padding: 3px 8px;
+      border-radius: 5px;
+      margin-top: 6px
+    }
+
+    .advisor-bio {
+      font-size: 14.5px;
+      color: var(--text-mid);
+      line-height: 1.6;
+      margin-bottom: 16px;
+      flex: 1
+    }
+
+    .advisor-specs {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 18px
+    }
+
+    .spec-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13.5px;
+      color: var(--text-dark-mid)
+    }
+
+    .spec-icon {
+      width: 16px;
+      height: 16px;
+      flex: none;
+      color: var(--text-low)
+    }
+
+    .advisor-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 20px
+    }
+
+    .adv-tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--text-mid);
+      background: rgba(255, 255, 255, .02);
+      border: 1px solid rgba(255, 255, 255, .04);
+      padding: 4px 8px;
+      border-radius: 5px
+    }
+
+    .advisor-footer {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
+      margin-top: auto
+    }
+
+    .advisor-footer .btn {
+      font-size: 13.5px;
+      padding: 9px 18px
+    }
+
+    .stat-chips {
+      display: flex;
+      gap: 10px;
+      margin-left: auto
+    }
+
+    .stat-chip {
+      text-align: center
+    }
+
+    .stat-chip b {
+      display: block;
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-dark)
+    }
+
+    .stat-chip span {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--text-low)
+    }
+
+    /* HOW IT WORKS */
+    .how-section {
+      background: var(--ink);
+      padding-block: 80px;
+      position: relative;
+      overflow: hidden
+    }
+
+    .how-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(600px 350px at 80% 50%, rgba(224, 177, 92, .1), transparent 65%);
+      pointer-events: none
+    }
+
+    .how-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      margin-top: 48px
+    }
+
+    .how-step {
+      padding: 0 32px 0 0;
+      border-right: 1px solid var(--ink-3)
+    }
+
+    .how-step:last-child {
+      border-right: none
+    }
+
+    .how-n {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .14em;
+      color: var(--text-low);
+      margin-bottom: 12px
+    }
+
+    .how-step h4 {
+      font-size: 19px;
+      color: #fff;
+      margin-bottom: 10px
+    }
+
+    .how-step p {
+      font-size: 14px;
+      color: var(--text-mid);
+      line-height: 1.6
+    }
+
+    .how-time {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--sell);
+      background: rgba(18, 168, 122, .1);
+      padding: 4px 9px;
+      border-radius: 5px;
+      margin-top: 14px;
+      display: inline-block
+    }
+
+    /* BECOME ADVISOR CTA */
+    .become-advisor {
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 44px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 40px;
+      align-items: center;
+      margin-block: 52px
+    }
+
+    .become-left h2 {
+      font-size: clamp(24px, 3vw, 34px);
+      margin-bottom: 12px
+    }
+
+    .become-left p {
+      font-size: 15.5px;
+      color: var(--text-dark-mid);
+      max-width: 52ch;
+      line-height: 1.6
+    }
+
+    .become-btns {
+      display: flex;
+      gap: 12px;
+      margin-top: 22px;
+      flex-wrap: wrap
+    }
+
+    .perks {
+      display: grid;
+      gap: 12px;
+      margin-top: 0
+    }
+
+    .perk {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14.5px;
+      color: var(--text-dark-mid)
+    }
+
+    .perk-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--sell);
+      flex: none
+    }
+
+    /* STATS STRIP */
+    .stats-strip {
+      background: var(--ink);
+      padding-block: 44px
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 0 20px;
+      border-right: 1px solid var(--ink-3)
+    }
+
+    .stat-item:last-child {
+      border-right: none
+    }
+
+    .stat-item b {
+      display: block;
+      font-family: var(--display);
+      font-size: clamp(26px, 3vw, 36px);
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: -.02em
+    }
+
+    .stat-item span {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      color: var(--text-low);
+      margin-top: 6px;
+      display: block
+    }
+
+    /* Footer */
+    .foot {
+      background: #050D0A;
+      color: var(--text-mid);
+      padding-block: 56px 30px;
+      border-top: 1px solid var(--ink-3)
+    }
+
+    .foot-grid {
+      display: grid;
+      grid-template-columns: 1.6fr repeat(4, 1fr);
+      gap: 38px
+    }
+
+    .foot-brand p {
+      margin-top: 16px;
+      font-size: 14px;
+      max-width: 30ch;
+      line-height: 1.6
+    }
+
+    .foot h5 {
+      font-family: var(--body);
+      font-size: 11px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--text-low);
+      margin: 0 0 14px;
+      font-weight: 600
+    }
+
+    .foot ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px
+    }
+
+    .foot ul a {
+      font-size: 14px;
+      transition: color .2s
+    }
+
+    .foot ul a:hover {
+      color: #fff
+    }
+
+    .foot-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 46px;
+      padding-top: 22px;
+      border-top: 1px solid var(--ink-3);
+      font-size: 13px;
+      color: var(--text-low)
+    }
+
+    .foot-bar a {
+      text-decoration: underline;
+      text-underline-offset: 3px
+    }
+
+    /* Responsive */
+    @media(max-width:1020px) {
+      .advisors-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .how-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 32px
+      }
+
+      .how-step {
+        border-right: none;
+        border-bottom: 1px solid var(--ink-3);
+        padding: 0 0 28px
+      }
+
+      .how-step:last-child {
+        border-bottom: none
+      }
+
+      .become-advisor {
+        grid-template-columns: 1fr
+      }
+    }
+
+    @media(max-width:720px) {
+      .advisors-grid {
+        grid-template-columns: 1fr
+      }
+
+      .stats-row {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px
+      }
+
+      .stat-item {
+        border-right: none;
+        border-bottom: 1px solid var(--ink-3);
+        padding-bottom: 20px
+      }
+
+      .stat-item:nth-child(even) {
+        border-bottom: none
+      }
+
+      .foot-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px
+      }
+    }
+  </style>
+  <style>
+    /* FLOATING PILL NAVBAR UNIFIED */
+    .nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 100;
+      padding-top: 14px;
+    }
+
+    .nav .wrap {
+      width: 100%;
+      max-width: 1140px;
+      margin-inline: auto;
+      padding-inline: 24px;
+    }
+
+    .nav-shell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 60px;
+      padding: 0 10px 0 20px;
+      background: rgba(10, 16, 14, .75);
+      backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 14px;
+      transition: background .3s, border-color .3s;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 600;
+      font-size: 18px;
+      letter-spacing: -.03em;
+      color: #EDF3F0;
+      text-transform: none !important;
+    }
+
+    .logo-mark {
+      width: 24px;
+      height: 24px;
+      flex: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      margin-left: 20px;
+    }
+
+    .nav-links>a {
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 15px;
+      color: #96A49E;
+      transition: color .2s, background .2s;
+      font-weight: 400;
+      text-decoration: none;
+    }
+
+    .nav-links>a:hover,
+    .nav-links>a.active {
+      color: #EDF3F0;
+      background: rgba(255, 255, 255, .08);
+    }
+
+    .nav-right,
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+    }
+
+    .menu {
+      position: relative;
+    }
+
+    .menu-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: 0;
+      background: transparent;
+      font-size: 15px;
+      color: #96A49E;
+      cursor: pointer;
+    }
+
+    .menu-btn:hover {
+      background: rgba(255, 255, 255, .05);
+      color: #EDF3F0;
+    }
+
+    .menu-panel {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 10px);
+      width: 244px;
+      background: #121C18;
+      border: 1px solid #2A3833;
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: 0 24px 48px -20px rgba(0, 0, 0, .8);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px);
+      transition: opacity .2s, transform .22s cubic-bezier(.22, .61, .36, 1), visibility .2s;
+      z-index: 1000;
+    }
+
+    .menu.open .menu-panel {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .menu-panel a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 15px;
+      color: #EDF3F0;
+      font-family: "Inter", sans-serif;
+      font-weight: 400;
+      text-decoration: none;
+    }
+
+    .menu-panel a:hover {
+      background: rgba(255, 255, 255, .06);
+    }
+
+    .menu-panel .tag {
+      font-size: 12px;
+      color: #6B7873;
+      font-family: inherit;
+      background: transparent;
+      border: none;
+      letter-spacing: normal;
+      padding: 0;
+      text-transform: none;
+    }
+
+    .burger {
+      display: none;
+      background: none;
+      border: 0;
+      padding: 12px;
+      cursor: pointer;
+      border-radius: 9px;
+    }
+
+    .burger:hover {
+      background: rgba(255, 255, 255, .05);
+    }
+
+    .burger span {
+      display: block;
+      width: 19px;
+      height: 1.8px;
+      background: #EDF3F0;
+      border-radius: 2px;
+    }
+
+    .burger span+span {
+      margin-top: 5px;
+    }
+
+    @media (max-width: 1020px) {
+      .nav-links {
+        display: none;
+      }
+
+      .burger {
+        display: block;
+      }
+    }
+  </style>
+  <style>
+    /* UNIFIED LANDING PAGE DARK THEME OVERRIDES (CORRECTED) */
+    :root {
+      --ink: #080C0B;
+      --ink-2: #0E1513;
+      --ink-3: #1C2724;
+      --paper: #080C0B;
+      --paper-2: #0E1513;
+      --line: #1C2724;
+      --line-2: #2A3833;
+      --buy: #2BC48F;
+      --buy-deep: #1E9E72;
+      --sell: #2BC48F;
+      --sell-deep: #1E9E72;
+      --brass: #E2A03F;
+      --text-hi: #EDF3F0;
+      --text-mid: #96A49E;
+      --text-low: #6B7873;
+      --text-dark: #EDF3F0;
+      --text-dark-mid: #96A49E;
+      --bg: #080C0B;
+      --surface: #0E1513;
+      --surface-2: #121C18;
+    }
+
+    body {
+      background-color: #080C0B !important;
+      color: #96A49E !important;
+    }
+
+    /* Page Hero Fix */
+    .page-hero {
+      background-color: #080C0B !important;
+      background-image: none !important;
+      color: #EDF3F0 !important;
+    }
+
+    .page-hero::before {
+      background: radial-gradient(800px 400px at 20% 50%, rgba(43, 196, 143, .14), transparent 65%),
+        radial-gradient(600px 300px at 85% 20%, rgba(59, 130, 246, .08), transparent 60%) !important;
+    }
+
+    .page-hero h1 {
+      color: #ffffff !important;
+    }
+
+    .page-hero p,
+    .page-hero .sub {
+      color: #96A49E !important;
+    }
+
+    .hero-stat b,
+    .hs-body h4 {
+      color: #EDF3F0 !important;
+    }
+
+    /* Ticker tape & stats fix */
+    .ticker-tape {
+      background: #080C0B !important;
+      border-color: #1C2724 !important;
+    }
+
+    .ticker-tape.tape-2 {
+      background: #080C0B !important;
+    }
+
+    /* Dark theme card overrides */
+    .listing-card,
+    .advisor-card,
+    .step-card,
+    .side-card,
+    .stat-card,
+    .lever-card,
+    .bench-table,
+    .form-card,
+    .hero-steps,
+    .result-card,
+    .filter-tabs,
+    .filters-strip,
+    .form-nav-item:hover,
+    .crumb-bar,
+    .breadcrumb,
+    .stats-strip,
+    .stat-box {
+      background: #0E1513 !important;
+      border-color: #1C2724 !important;
+      color: #EDF3F0 !important;
+    }
+
+    .listing-card:hover,
+    .advisor-card:hover,
+    .lever-card:hover,
+    .tool:hover {
+      background: #121C18 !important;
+      border-color: #2A3833 !important;
+    }
+
+    /* Text overrides */
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    .advisor-name,
+    .sec-name,
+    .form-card h2,
+    .form-card label,
+    .field-grid label {
+      color: #EDF3F0 !important;
+    }
+
+    p,
+    .sub,
+    .advisor-bio,
+    .advisor-firm,
+    .form-desc,
+    .spec-row,
+    .spec-icon {
+      color: #96A49E !important;
+    }
+
+    .eyebrow,
+    .filter-label,
+    .result-count,
+    .hs-num,
+    .tag,
+    .advisor-role {
+      color: #6B7873 !important;
+    }
+
+    /* Input, select, search boxes */
+    .filter-sel,
+    .filter-search,
+    select.input-sel,
+    input[type=text],
+    input[type=number],
+    input[type=email],
+    textarea {
+      background: #080C0B !important;
+      border-color: #2A3833 !important;
+      color: #EDF3F0 !important;
+    }
+
+    .filter-search input {
+      color: #EDF3F0 !important;
+    }
+
+    .filter-search input::placeholder {
+      color: #6B7873 !important;
+    }
+
+    /* Table styling */
+    .bench-table th {
+      background: #080C0B !important;
+      color: #6B7873 !important;
+      border-bottom-color: #1C2724 !important;
+    }
+
+    .bench-table td {
+      border-bottom-color: #1C2724 !important;
+      color: #96A49E !important;
+    }
+
+    .bench-table tr:hover td {
+      background: rgba(255, 255, 255, .03) !important;
+    }
+
+    /* Tab & Chip Buttons */
+    .tab-btn,
+    .chip-btn {
+      background: #080C0B !important;
+      border-color: #2A3833 !important;
+      color: #96A49E !important;
+    }
+
+    .tab-btn.active,
+    .chip-btn.active {
+      background: #2BC48F !important;
+      border-color: #2BC48F !important;
+      color: #080C0B !important;
+    }
+
+    /* Form sidebar nav */
+    .form-nav-item {
+      color: #96A49E !important;
+    }
+
+    .form-nav-item:not(.active) .step-num {
+      background: #1C2724 !important;
+      color: #96A49E !important;
+    }
+
+    .form-nav-item.active {
+      background: #121C18 !important;
+      color: #EDF3F0 !important;
+      border: 1px solid #2BC48F !important;
+    }
+
+    .form-nav-item.active .step-num {
+      background: #2BC48F !important;
+      color: #080C0B !important;
+    }
+
+    /* Footer */
+    .foot,
+    footer {
+      background: #050D0A !important;
+      border-top: 1px solid #1C2724 !important;
+    }
+  </style>
+  <style>
+    /* EXACT LANDING PAGE TICKER TAPE STYLES */
+    .tape {
+      width: 100%;
+      height: 44px;
+      border-block: 1px solid #1C2724;
+      overflow: hidden;
+      background: #080C0B;
+      position: relative;
+      z-index: 10;
+    }
+
+    .tape-in {
+      display: flex;
+      align-items: stretch;
+      width: 100%;
+    }
+
+    .tape-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 18px;
+      flex: none;
+      width: 195px;
+      min-width: 195px;
+      height: 44px;
+      box-sizing: border-box;
+      border-right: 1.5px solid #1C2724;
+      background: #0E1513;
+      font-family: var(--mono, ui-monospace, monospace);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: #96A49E;
+      position: sticky;
+      left: 0;
+      z-index: 20;
+      box-shadow: 6px 0 16px rgba(0, 0, 0, .5);
+      white-space: nowrap;
+    }
+
+    .pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #2BC48F;
+      position: relative;
+      flex: none;
+    }
+
+    .pulse::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1px solid #2BC48F;
+      opacity: .55;
+      animation: ping 2.2s ease-out infinite;
+    }
+
+    @keyframes ping {
+      0% {
+        transform: scale(.6);
+        opacity: .7;
+      }
+
+      100% {
+        transform: scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    .tape-view {
+      overflow: hidden;
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .tape-view::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(90deg, #080C0B, transparent 5%, transparent 95%, #080C0B);
+      z-index: 2;
+    }
+
+    .tape-track {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      width: max-content;
+      animation: tapeRightToLeft 42s linear infinite;
+      will-change: transform;
+    }
+
+    .tape:hover .tape-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes tapeRightToLeft {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .tape-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 24px;
+      white-space: nowrap;
+      font-family: var(--mono, ui-monospace, monospace);
+      font-size: 12.5px;
+      color: #96A49E;
+      border-right: 1px solid rgba(255, 255, 255, .08);
+    }
+
+    .tape-item b {
+      color: #EDF3F0;
+      font-weight: 600;
+    }
+
+    .tape-item .amt {
+      color: #2BC48F;
+      font-weight: 500;
+    }
+
+    .tape-item .st-live {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      background: rgba(43, 196, 143, .14);
+      color: #2BC48F;
+      border: 1px solid rgba(43, 196, 143, .3);
+    }
+
+    .tape-closed {
+      background: #080C0B;
+      border-top: 1.5px solid #2BC48F;
+    }
+
+    .tape-closed .tape-view::after {
+      background: linear-gradient(90deg, #080C0B, transparent 5%, transparent 95%, #080C0B);
+    }
+
+    .tape-label-closed {
+      background: #C89B53 !important;
+      color: #0E1513 !important;
+      font-weight: 800 !important;
+      gap: 8px;
+      border-right: 1.5px solid rgba(0, 0, 0, .25);
+      box-shadow: 6px 0 16px rgba(0, 0, 0, .6);
+    }
+
+    .tape-label-closed svg {
+      stroke: #0E1513;
+      stroke-width: 2.4px;
+    }
+
+    .tape-track-closed {
+      animation: tapeRightToLeft 24s linear infinite !important;
+    }
+
+    .tape-closed:hover .tape-track-closed {
+      animation-play-state: paused !important;
+    }
+
+    .tape-item-closed {
+      border-right: 1px solid rgba(200, 155, 83, .18);
+    }
+
+    .amt-closed {
+      color: #E0B15C;
+      font-weight: 600;
+    }
+
+    .st-gold {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      background: rgba(224, 177, 92, .18);
+      color: #E0B15C;
+      border: 1px solid rgba(224, 177, 92, .35);
+    }
+
+    .adv-tag {
+      font-style: italic;
+      font-size: 11px;
+      color: #8A9993;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <!-- ══════════ BULLETPROOF NAV ══════════ -->
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <div class="nav-shell">
+        <a class="logo" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="14" height="14" rx="4" stroke="#EDF3F0" stroke-width="2" />
+            <rect x="11.5" y="11.5" width="14" height="14" rx="4" fill="#2BC48F" fill-opacity=".14" stroke="#2BC48F"
+              stroke-width="2" />
+            <rect x="11.5" y="11.5" width="5" height="5" rx="1" fill="#2BC48F" />
+          </svg>
+          BuyMyVenture
+        </a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Primary">
+          <a href="buyer-portal.html">Browse businesses</a>
+          <a href="seller-portal.html">List your business</a>
+          <a href="advisor-network.html">Advisors</a>
+          <a href="index.html#valuation">Value my startup</a>
+          <a href="index.html#how">How it works</a>
+        </nav>
+
+        <div class="nav-right">
+          <div class="menu" id="loginMenu">
+            <button class="menu-btn" id="loginBtn" aria-expanded="false" aria-haspopup="true">
+              Log in
+              <svg width="11" height="7" viewBox="0 0 12 8" fill="none" aria-hidden="true">
+                <path d="M1 1.5 6 6.5 11 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+            </button>
+            <div class="menu-panel" role="menu" aria-labelledby="loginBtn">
+              <a href="buyer-login.html" role="menuitem">Buyer portal <span class="tag">Acquirers</span></a>
+              <a href="seller-login.html" role="menuitem">Seller portal <span class="tag">Founders</span></a>
+              <a href="advisor-login.html" role="menuitem">Advisor desk <span class="tag">Partners</span></a>
+            </div>
+          </div>
+          <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="page-hero">
+    <div class="page-hero-grid"></div>
+    <div class="wrap hero-in">
+      <p class="eyebrow"
+        style="color:var(--text-low);letter-spacing:.16em;font-size:11.5px;text-transform:uppercase;margin-bottom:18px">
+        ADVISOR NETWORK</p>
+      <h1>Experts who've done <em style="font-style:italic;font-weight:400">this</em><br><em
+          style="font-style:italic;font-weight:400">before.</em></h1>
+      <p>Vetted investment bankers, transaction CAs and M&A counsel across India's metros and tier-2 cities. Bring your
+        own or pick from the panel — they work inside your deal room, so nothing needs to be re-explained.</p>
+      <div class="hero-btns">
+        <a class="btn btn-sell" href="#advisors"
+          style="padding:14px 28px;font-size:15px;border-radius:999px;background:#2BC48F;color:#080C0B;font-weight:600">Find
+          an advisor</a>
+        <a class="btn btn-ghost" href="#become"
+          style="padding:14px 28px;font-size:15px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.03);color:#EDF3F0">Join
+          our panel</a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FILTER TABS -->
+  <div class="filter-tabs">
+    <div class="wrap tabs-row">
+      <button class="tab-btn active" data-type="all">All advisors</button>
+      <button class="tab-btn" data-type="ib">Investment bankers</button>
+      <button class="tab-btn" data-type="ca">Transaction CAs</button>
+      <button class="tab-btn" data-type="legal">M&A counsel</button>
+      <button class="tab-btn" data-type="fractional">Fractional advisors</button>
+      <div class="search-adv">
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+          <circle cx="6.5" cy="6.5" r="4.5" stroke="#6B819A" stroke-width="1.3" />
+          <path d="m9.5 9.5 4 4" stroke="#6B819A" stroke-width="1.3" stroke-linecap="round" />
+        </svg>
+        <input type="search" placeholder="Search by sector, city…" id="advisorSearch">
+      </div>
+    </div>
+  </div>
+
+  <!-- ADVISORS -->
+  <section class="advisor-section" id="advisors">
+    <div class="wrap">
+      <div class="advisors-grid" id="advisorsGrid">
+
+        <!-- Advisor 1 -->
+        <div class="advisor-card">
+          <div class="advisor-card-top">
+            <div class="advisor-avatar" style="background:linear-gradient(135deg,#1D4ED8,#3B82F6)">AJ</div>
+            <div class="advisor-meta">
+              <div class="advisor-name">Ankit Jain</div>
+              <div class="advisor-role">Investment Banker</div>
+              <div class="advisor-firm">Founder, Vertex Capital Advisors</div>
+              <span class="advisor-verified">
+                <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                  <path d="M5 1 6.2 3.5H9l-2 1.6.8 2.5L5 6.1 2.2 7.6 3 5.1 1 3.5h2.8L5 1Z" fill="#12A87A" />
+                </svg>
+                Verified
+              </span>
+            </div>
+          </div>
+          <p class="advisor-bio">17 years in mid-market M&A, with a focus on B2B software and SaaS transactions in
+            Bengaluru and Hyderabad. Has advised on 32 sell-side and 14 buy-side mandates, with deal sizes from ₹8 Cr to
+            ₹380 Cr. Formerly Director at ICICI Securities' M&A desk.</p>
+          <div class="advisor-specs">
+            <div class="spec-row">
+              <svg class="spec-icon" viewBox="0 0 16 16" fill="none">
+                <path d="M8 1a5 5 0 0 1 5 5c0 3-5 7-5 7S3 9 3 6a5 5 0 0 1 5-5Z" stroke="currentColor"
+                  stroke-width="1.3" />
+                <circle cx="8" cy="6" r="1.5" stroke="currentColor" stroke-width="1.3" />
+              </svg>
+              Bengaluru · Hyderabad · Pune
+            </div>
+            <div class="spec-row">
+              <svg class="spec-icon" viewBox="0 0 16 16" fill="none">
+                <rect x="2" y="3" width="12" height="10" rx="1.5" stroke="currentColor" stroke-width="1.3" />
+                <path d="M2 7h12" stroke="currentColor" stroke-width="1.3" />
+              </svg>
+              B2B SaaS · Fintech · Services
+            </div>
+            <div class="spec-row">
+              <svg class="spec-icon" viewBox="0 0 16 16" fill="none">
+                <path d="M2 12h12M4 12V6M8 12V3M12 12V8" stroke="currentColor" stroke-width="1.3"
+                  stroke-linecap="round" />
+              </svg>
+              Deal size: ₹5 – 500 Cr
+            </div>
+          </div>
+          <div class="advisor-tags">
+            <span class="adv-tag">SaaS</span><span class="adv-tag">PE transactions</span><span class="adv-tag">Strategic
+              M&A</span><span class="adv-tag">Cross-border</span>
+          </div>
+          <div class="advisor-footer">
+            <a class="btn btn-buy" href="#" style="font-size:13.5px;padding:9px 18px">Request intro</a>
+            <div class="stat-chips">
+              <div class="stat-chip"><b>46</b><span>Deals</span></div>
+              <div class="stat-chip"><b>4.9</b><span>Rating</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Advisor 2 -->
+        <div class="advisor-card">
+          <div class="advisor-card-top">
+            <div class="advisor-avatar" style="background:linear-gradient(135deg,#0B7A57,#12A87A)">MG</div>
+            <div class="advisor-meta">
+              <div class="advisor-name">Meena Gupta</div>
+              <div class="advisor-role">Transaction CA · FCA, DISA</div>
+              <div class="advisor-firm">Partner, Gupta & Krishnaswamy</div>
+              <span class="advisor-verified"><svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                  <path d="M5 1 6.2 3.5H9l-2 1.6.8 2.5L5 6.1 2.2 7.6 3 5.1 1 3.5h2.8L5 1Z" fill="#12A87A" />
+                </svg>Verified</span>
+            </div>
+          </div>
+          <p class="advisor-bio">Transaction CA with deep expertise in financial due diligence, vendor due diligence and
+            tax structuring for M&A deals. Meena has handled the financial side of 28 closed transactions, primarily in
+            consumer, D2C and retail. Mumbai-based, ICAI faculty.</p>
+          <div class="advisor-specs">
+            <div class="spec-row"><svg class="spec-icon" viewBox="0 0 16 16" fill="none">
+                <path d="M8 1a5 5 0 0 1 5 5c0 3-5 7-5 7S3 9 3 6a5 5 0 0 1 5-5Z" stroke="currentColor"
+                  stroke-width="1.3" />
+                <circle cx="8" cy="6" r="1.5" stroke="currentColor" stroke-width="1.3" />
+              </svg>Mumbai · Pune · Ahmedabad</div>
+            <div class="spec-row"><svg class="spec-icon" viewBox="0 0 16 16" fill="none">
+                <rect x="2" y="3" width="12" height="10" rx="1.5" stroke="currentColor" stroke-width="1.3" />
+                <path d="M2 7h12" stroke="currentColor" stroke-width="1.3" />
+              </svg>D2C · Consumer · Retail · Manufacturing</div>
+            <div class="spec-row"><svg class="spec-icon" viewBox="0 0 16 16" fill="none">
+                <path d="M2 12h12M4 12V6M8 12V3M12 12V8" stroke="currentColor" stroke-width="1.3"
+                  stroke-linecap="round" />
+              </svg>Deal size: ₹3 – 200 Cr</div>
+          </div>
+          <div class="advisor-tags"><span class="adv-tag">Financial DD</span><span class="adv-tag">Tax
+              structuring</span><span class="adv-tag">Vendor DD</span><span class="adv-tag">ESOP</span></div>
+          <div class="advisor-footer">
+            <a class="btn btn-buy" href="#" style="font-size:13.5px;padding:9px 18px">Request intro</a>
+            <div class="stat-chips">
+              <div class="stat-chip"><b>28</b><span>Deals</span></div>
+              <div class="stat-chip"><b>4.8</b><span>Rating</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Advisor 3 -->
+        <div class="advisor-card">
+          <div class="advisor-card-top">
+            <div class="advisor-avatar" style="background:linear-gradient(135deg,#8B6520,#E0B15C)">RS</div>
+            <div class="advisor-meta">
+              <div class="advisor-name">Rahul Srivastava</div>
+              <div class="advisor-role">M&A Counsel · Partner</div>
+              <div class="advisor-firm">Srivastava & Associates</div>
+              <span class="advisor-verified"><svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                  <path d="M5 1 6.2 3.5H9l-2 1.6.8 2.5L5 6.1 2.2 7.6 3 5.1 1 3.5h2.8L5 1Z" fill="#12A87A" />
+                </svg>Verified</span>
+            </div>
+          </div>
+          <p class="advisor-bio">25-year M&A litigator specialising in SPA negotiation, reps & warranties, earn-out
+            structuring and post-close disputes. Rahul's transactions span cross-border deals (India–US,
+            India–Singapore) and complex multi-entity structures. Delhi High Court enrolled.</p>
+          <div class="advisor-specs">
+            <div class="spec-row"><svg class="spec-icon" viewBox="0 0 16 16" fill="none">
+                <path d="M8 1a5 5 0 0 1 5 5c0 3-5 7-5 7S3 9 3 6a5 5 0 0 1 5-5Z" stroke="currentColor"
+                  stroke-width="1.3" />
+                <circle cx="8" cy="6" r="1.5" stroke="currentColor" stroke-width="1.3" />
+              </svg>Delhi NCR · All-India remote</div>
+            <div class="spec-row"><svg class="spec-icon" viewBox="0 0 16 16" fill="none">
+                <rect x="2" y="3" width="12" height="10" rx="1.5" stroke="currentColor" stroke-width="1.3" />
+                <path d="M2 7h12" stroke="currentColor" stroke-width="1.3" />
+              </svg>All sectors · Cross-border</div>
+            <div class="spec-row"><svg class="spec-icon" viewBox="0 0 16 16" fill="none">
+                <path d="M2 12h12M4 12V6M8 12V3M12 12V8" stroke="currentColor" stroke-width="1.3"
+                  stroke-linecap="round" />
+              </svg>Deal size: ₹10 – 1,000+ Cr</div>
+          </div>
+          <div class="advisor-tags"><span class="adv-tag">SPA negotiation</span><span
+              class="adv-tag">Earnouts</span><span class="adv-tag">Cross-border</span><span class="adv-tag">R&W</span>
+          </div>
+          <div class="advisor-footer">
+            <a class="btn btn-buy" href="#" style="font-size:13.5px;padding:9px 18px">Request intro</a>
+            <div class="stat-chips">
+              <div class="stat-chip"><b>61</b><span>Deals</span></div>
+              <div class="stat-chip"><b>4.9</b><span>Rating</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Advisor 4 -->
+        <div class="advisor-card">
+          <div class="advisor-card-top">
+            <div class="advisor-avatar" style="background:linear-gradient(135deg,#6D28D9,#8B5CF6)">NK</div>
+            <div class="advisor-meta">
+              <div class="advisor-name">Nidhi Kulkarni</div>
+              <div class="advisor-role">Investment Banker · MBA (IIM-A)</div>
+              <div class="advisor-firm">Managing Director, Primus M&A</div>
+              <span class="advisor-verified"><svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                  <path d="M5 1 6.2 3.5H9l-2 1.6.8 2.5L5 6.1 2.2 7.6 3 5.1 1 3.5h2.8L5 1Z" fill="#12A87A" />
+                </svg>Verified</span>
+            </div>
+          </div>
+          <p class="advisor-bio">Nidhi specialises in healthcare, diagnostics and pharma M&A, with 22 closed
+            transactions in 14 years. Particularly strong at PE investor introductions and managing multi-party bidding
+            processes. Clients include diagnostics chains, hospital groups and specialty clinics.</p>
+          <div class="advisor-specs">
+            <div class="spec-row"><svg class="spec-icon" viewBox="0 0 16 16" fill="none">
+                <path d="M8 1a5 5 0 0 1 5 5c0 3-5 7-5 7S3 9 3 6a5 5 0 0 1 5-5Z" stroke="currentColor"
+                  stroke-width="1.3" />
+                <circle cx="8" cy="6" r="1.5" stroke="currentColor" stroke-width="1.3" />
+              </svg>Hyderabad · Chennai · Bengaluru</div>
+            <div class="spec-row"><svg class="spec-icon" viewBox="0 0 16 16" fill="none">
+                <rect x="2" y="3" width="12" height="10" rx="1.5" stroke="currentColor" stroke-width="1.3" />
+                <path d="M2 7h12" stroke="currentColor" stroke-width="1.3" />
+              </svg>Healthcare · Diagnostics · Pharma</div>
+            <div class="spec-row"><svg class="spec-icon" viewBox="0 0 16 16" fill="none">
+                <path d="M2 12h12M4 12V6M8 12V3M12 12V8" stroke="currentColor" stroke-width="1.3"
+                  stroke-linecap="round" />
+              </svg>Deal size: ₹15 – 400 Cr</div>
+          </div>
+          <div class="advisor-tags"><span class="adv-tag">Healthcare M&A</span><span class="adv-tag">PE
+              advisory</span><span class="adv-tag">Auction process</span></div>
+          <div class="advisor-footer">
+            <a class="btn btn-buy" href="#" style="font-size:13.5px;padding:9px 18px">Request intro</a>
+            <div class="stat-chips">
+              <div class="stat-chip"><b>22</b><span>Deals</span></div>
+              <div class="stat-chip"><b>5.0</b><span>Rating</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Advisor 5 -->
+        <div class="advisor-card">
+          <div class="advisor-card-top">
+            <div class="advisor-avatar" style="background:linear-gradient(135deg,#0891B2,#06B6D4)">VR</div>
+            <div class="advisor-meta">
+              <div class="advisor-name">Vikram Reddy</div>
+              <div class="advisor-role">Fractional CFO · M&A Advisor</div>
+              <div class="advisor-firm">Independent</div>
+              <span class="advisor-verified"><svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                  <path d="M5 1 6.2 3.5H9l-2 1.6.8 2.5L5 6.1 2.2 7.6 3 5.1 1 3.5h2.8L5 1Z" fill="#12A87A" />
+                </svg>Verified</span>
+            </div>
+          </div>
+          <p class="advisor-bio">Ex-CFO of two listed companies (NSE SME), Vikram works as a fractional advisor helping
+            founder-led businesses get exit-ready: clean books, MIS implementation, working capital normalisation and
+            board governance. Ideal for sellers 6–18 months from a transaction.</p>
+          <div class="advisor-specs">
+            <div class="spec-row"><svg class="spec-icon" viewBox="0 0 16 16" fill="none">
+                <path d="M8 1a5 5 0 0 1 5 5c0 3-5 7-5 7S3 9 3 6a5 5 0 0 1 5-5Z" stroke="currentColor"
+                  stroke-width="1.3" />
+                <circle cx="8" cy="6" r="1.5" stroke="currentColor" stroke-width="1.3" />
+              </svg>Hyderabad · Chennai · Remote</div>
+            <div class="spec-row"><svg class="spec-icon" viewBox="0 0 16 16" fill="none">
+                <rect x="2" y="3" width="12" height="10" rx="1.5" stroke="currentColor" stroke-width="1.3" />
+                <path d="M2 7h12" stroke="currentColor" stroke-width="1.3" />
+              </svg>Manufacturing · Services · SME</div>
+            <div class="spec-row"><svg class="spec-icon" viewBox="0 0 16 16" fill="none">
+                <path d="M2 12h12M4 12V6M8 12V3M12 12V8" stroke="currentColor" stroke-width="1.3"
+                  stroke-linecap="round" />
+              </svg>Deal size: ₹2 – 80 Cr</div>
+          </div>
+          <div class="advisor-tags"><span class="adv-tag">Exit readiness</span><span class="adv-tag">Fractional
+              CFO</span><span class="adv-tag">MIS</span><span class="adv-tag">Governance</span></div>
+          <div class="advisor-footer">
+            <a class="btn btn-buy" href="#" style="font-size:13.5px;padding:9px 18px">Request intro</a>
+            <div class="stat-chips">
+              <div class="stat-chip"><b>17</b><span>Deals</span></div>
+              <div class="stat-chip"><b>4.7</b><span>Rating</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Advisor 6 -->
+        <div class="advisor-card">
+          <div class="advisor-card-top">
+            <div class="advisor-avatar" style="background:linear-gradient(135deg,#BE123C,#F43F5E)">SP</div>
+            <div class="advisor-meta">
+              <div class="advisor-name">Sunita Pillai</div>
+              <div class="advisor-role">M&A Counsel · Senior Partner</div>
+              <div class="advisor-firm">Pillai & Narayan Advocates</div>
+              <span class="advisor-verified"><svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                  <path d="M5 1 6.2 3.5H9l-2 1.6.8 2.5L5 6.1 2.2 7.6 3 5.1 1 3.5h2.8L5 1Z" fill="#12A87A" />
+                </svg>Verified</span>
+            </div>
+          </div>
+          <p class="advisor-bio">Specialist in PE and VC-backed company exits, with particular expertise in ESOP
+            negotiation, liquidation preference waterfall modelling and investor rights agreements. 19 years'
+            experience; Bombay High Court enrolled. Acts for both founders and acquirers.</p>
+          <div class="advisor-specs">
+            <div class="spec-row"><svg class="spec-icon" viewBox="0 0 16 16" fill="none">
+                <path d="M8 1a5 5 0 0 1 5 5c0 3-5 7-5 7S3 9 3 6a5 5 0 0 1 5-5Z" stroke="currentColor"
+                  stroke-width="1.3" />
+                <circle cx="8" cy="6" r="1.5" stroke="currentColor" stroke-width="1.3" />
+              </svg>Mumbai · Bengaluru</div>
+            <div class="spec-row"><svg class="spec-icon" viewBox="0 0 16 16" fill="none">
+                <rect x="2" y="3" width="12" height="10" rx="1.5" stroke="currentColor" stroke-width="1.3" />
+                <path d="M2 7h12" stroke="currentColor" stroke-width="1.3" />
+              </svg>Tech · SaaS · VC-backed startups</div>
+            <div class="spec-row"><svg class="spec-icon" viewBox="0 0 16 16" fill="none">
+                <path d="M2 12h12M4 12V6M8 12V3M12 12V8" stroke="currentColor" stroke-width="1.3"
+                  stroke-linecap="round" />
+              </svg>Deal size: ₹10 – 600 Cr</div>
+          </div>
+          <div class="advisor-tags"><span class="adv-tag">PE exits</span><span class="adv-tag">ESOP</span><span
+              class="adv-tag">Liquidation pref.</span><span class="adv-tag">VC</span></div>
+          <div class="advisor-footer">
+            <a class="btn btn-buy" href="#" style="font-size:13.5px;padding:9px 18px">Request intro</a>
+            <div class="stat-chips">
+              <div class="stat-chip"><b>38</b><span>Deals</span></div>
+              <div class="stat-chip"><b>4.9</b><span>Rating</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Load more -->
+      <div style="text-align:center;margin-top:36px">
+        <button
+          style="background:transparent;border:1px solid var(--line);border-radius:100px;padding:13px 32px;font-size:14.5px;font-weight:600;color:var(--text-dark-mid);cursor:pointer;transition:all .2s"
+          onmouseover="this.style.borderColor='#C3D0DE'" onmouseout="this.style.borderColor='var(--line)'">Load more
+          advisors ↓</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-section section">
+    <div class="wrap">
+      <div style="text-align:center">
+        <p class="eyebrow" style="color:var(--brass)">Process</p>
+        <h2 style="font-size:clamp(28px,3.5vw,44px);color:#fff;margin-top:12px">How advisor matching works.</h2>
+      </div>
+      <div class="how-grid">
+        <div class="how-step">
+          <p class="how-n">01</p>
+          <h4>Tell us your deal</h4>
+          <p>Sector, deal size, stage and whether you need sell-side, buy-side or diligence support.</p>
+          <span class="how-time">5 min</span>
+        </div>
+        <div class="how-step">
+          <p class="how-n">02</p>
+          <h4>We shortlist 2–3</h4>
+          <p>Based on sector experience, deal size comfort and location, we handpick advisors who have done this deal
+            before.</p>
+          <span class="how-time">48 hours</span>
+        </div>
+        <div class="how-step">
+          <p class="how-n">03</p>
+          <h4>Intro calls</h4>
+          <p>30-minute calls with each advisor. No commitment. Ask them about relevant deals they've done.</p>
+          <span class="how-time">1 week</span>
+        </div>
+        <div class="how-step">
+          <p class="how-n">04</p>
+          <h4>Engage, work inside the platform</h4>
+          <p>The advisor joins your deal room. All communications, documents and milestones in one place — no
+            re-explaining to new parties.</p>
+          <span class="how-time">Ongoing</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BECOME ADVISOR -->
+  <section class="section" id="become">
+    <div class="wrap">
+      <div class="become-advisor">
+        <div class="become-left">
+          <p class="eyebrow" style="color:var(--sell)">For advisors</p>
+          <h2>Join the BuyMyVenture panel.</h2>
+          <p>We work with investment bankers, transaction CAs and M&A counsel who have at least 5 closed M&A
+            transactions and a focus on Indian mid-market deals. Applications reviewed within 5 business days.</p>
+          <div class="become-btns">
+            <a class="btn btn-sell" href="#" style="padding:13px 28px">Apply to join →</a>
+            <a class="btn btn-outline" href="#" style="padding:12px 24px">Download criteria</a>
+          </div>
+        </div>
+        <div class="perks">
+          <div class="perk"><span class="perk-dot"></span>Access to 1,250+ active mandates</div>
+          <div class="perk"><span class="perk-dot"></span>Integrated deal room — no separate tools</div>
+          <div class="perk"><span class="perk-dot"></span>Verified buyer and seller counterparties</div>
+          <div class="perk"><span class="perk-dot"></span>Fee transparency — no undercutting</div>
+          <div class="perk"><span class="perk-dot"></span>Referrals from our deal manager team</div>
+          <div class="perk"><span class="perk-dot"></span>Profile visible to 3,800+ registered users</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand"><a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 28 28" fill="none"
+              aria-hidden="true">
+              <rect x="2.5" y="2.5" width="14" height="14" rx="4" stroke="#EDF3F0" stroke-width="2" />
+              <rect x="11.5" y="11.5" width="14" height="14" rx="4" fill="#2BC48F" fill-opacity=".14" stroke="#2BC48F"
+                stroke-width="2" />
+              <rect x="11.5" y="11.5" width="5" height="5" rx="1" fill="#2BC48F" />
+            </svg>BuyMyVenture</a>
+          <p>India&rsquo;s M&amp;A marketplace for founders, buyers and the advisors who get deals over the line.</p>
+        </div>
+        <div>
+          <h5>Solutions</h5>
+          <ul>
+            <li><a href="seller-portal.html">Sell a business</a></li>
+            <li><a href="buyer-portal.html">Buy a business</a></li>
+            <li><a href="index.html#valuation">Value your startup</a></li>
+            <li><a href="advisor-network.html">Advisor network</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Company</h5>
+          <ul>
+            <li><a href="index.html#about">About the firm</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="contact-us.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Legal</h5>
+          <ul>
+            <li><a href="privacy.html">Privacy policy</a></li>
+            <li><a href="terms.html">Terms and Conditions</a></li>
+            <li><a href="confidentiality.html">Confidentiality</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Log in</h5>
+          <ul>
+            <li><a href="seller-login.html">Seller portal</a></li>
+            <li><a href="buyer-login.html">Buyer portal</a></li>
+            <li><a href="advisor-login.html">Advisor desk</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bar"><span>&copy; 2026 BuyMyVenture. All rights reserved.</span><span><a
+            href="privacy.html">Privacy</a>
+          &nbsp;&middot;&nbsp; <a href="terms.html">Terms</a> &nbsp;&middot;&nbsp; <a
+            href="confidentiality.html">Confidentiality policy</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+      /* ---------- login menu ---------- */
+      var menu = document.getElementById('loginMenu');
+      var loginBtn = document.getElementById('loginBtn');
+      if (menu && loginBtn) {
+        loginBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var open = menu.classList.toggle('open');
+          loginBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        document.addEventListener('click', function () {
+          menu.classList.remove('open');
+          loginBtn.setAttribute('aria-expanded', 'false');
+        });
+      }
+
+      /* ---------- mobile menu ---------- */
+      var burger = document.getElementById('burger');
+      if (burger) {
+        burger.addEventListener('click', function () {
+          var links = document.querySelector('.nav-links');
+          var shown = links.style.display === 'flex';
+          if (shown) { links.style.display = ''; }
+          else {
+            links.style.display = 'flex'; links.style.position = 'absolute';
+            links.style.top = '72px'; links.style.left = '0'; links.style.right = '0';
+            links.style.flexDirection = 'column'; links.style.alignItems = 'stretch';
+            links.style.background = '#0E1513'; links.style.padding = '12px';
+            links.style.borderBottom = '1px solid #1C2724'; links.style.margin = '0';
+          }
+          burger.setAttribute('aria-expanded', shown ? 'false' : 'true');
+        });
+      }
+
+      /* ── Tab filter ── */
+      document.querySelectorAll('.tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('active'); });
+          this.classList.add('active');
+        });
+      });
+
+
+    })();
+  </script>
+  <script src="toast.js"></script>
+
+  <!-- Dynamic Fullscreen Zoom -->
+  <script>
+    (function () {
+      function applyFullscreenZoom() {
+        if (window.innerWidth <= 1040) {
+          document.documentElement.style.zoom = '';
+          document.documentElement.style.height = '';
+          document.body.style.height = '';
+          document.body.style.minHeight = '';
+          return;
+        }
+        document.documentElement.style.zoom = '';
+        var h = window.innerHeight;
+        var targetHeight = 698;
+        var zoomFactor = Math.max(1, h / targetHeight);
+        zoomFactor = Math.min(zoomFactor, 1.6);
+        document.documentElement.style.zoom = zoomFactor;
+
+        // Prevent scrollbars on centered login pages
+        document.documentElement.style.height = 'auto';
+        document.body.style.height = 'auto';
+        document.body.style.minHeight = 'calc(100vh / ' + zoomFactor + ')';
+      }
+      window.addEventListener('resize', applyFullscreenZoom);
+      window.addEventListener('DOMContentLoaded', applyFullscreenZoom);
+      applyFullscreenZoom();
+    })();
+  </script>
+</body>
+
+
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Advisor Details — BuyMyVenture Advisor Desk</title>
+<meta name="description" content="Complete your BuyMyVenture Advisor Desk profile to start receiving client mandates." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Instrument+Sans:ital,wght@0,400..700;1,400..600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0E1513;--ink-2:#0E1513;--ink-3:#1C2724;
+  --brass:#E0B15C;--brass-deep:#B88B38;
+  --sell:#12A87A;--buy:#3B82F6;
+  --text-hi:#EAF1F8;--text-mid:#9DB0C4;--text-low:#6B819A;
+  --display:"Fraunces",Georgia,serif;
+  --body:"Instrument Sans",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --r-lg:20px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--ink);color:var(--text-hi);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+h1,h2,h3{margin:0;font-family:var(--display);font-weight:600;letter-spacing:-.02em;line-height:1.1}
+p{margin:0}
+
+/* BACKGROUND MESH */
+.bg-mesh{position:fixed;inset:0;pointer-events:none;z-index:0}
+.bg-mesh::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 520px at 50% 0%,rgba(224,177,92,.22),transparent 65%)}
+.bg-grid{position:absolute;inset:0;opacity:.35;background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);background-size:64px 64px}
+
+/* NAV */
+.auth-nav{position:relative;z-index:10;padding:24px 32px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap: 12px;font-weight: 600;letter-spacing: -.03em;font-size: 18px;color:#fff;}
+.logo-mark{width:28px;height:28px;flex:none}
+
+/* CARD */
+.auth-wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:64px 24px;position:relative;z-index:10; width: 100%;}
+.auth-card{width:100%;max-width:540px;background:var(--ink-2);border:1px solid var(--ink-3);border-radius:var(--r-lg);padding:36px;box-shadow:0 32px 80px -24px rgba(0,0,0,.85)}
+
+.auth-head{text-align:center;margin-bottom:32px}
+.auth-head h1{font-size:26px;color:#fff}
+.auth-head p{font-size:15px;color:var(--text-mid);margin-top:8px}
+
+/* FORM */
+.form-field{margin-bottom:20px}
+.form-field label{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:500;color:var(--text-hi);margin-bottom:8px}
+.form-field label span {color: var(--text-low); font-weight: 400;}
+.input-box{position:relative;display:flex;align-items:center}
+.input-box input, .input-box select{width:100%;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--ink-3);color:#fff;font-size:14.5px;outline:none;transition:border-color .2s}
+.input-box select { appearance: none; background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="8" fill="none" stroke="%236B819A" stroke-width="1.6"><path d="M1 1.5 6 6.5 11 1.5"/></svg>'); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px;}
+.input-box select option { background-color: var(--ink-2); color: var(--text-hi); }
+.input-box input:focus, .input-box select:focus{border-color:var(--brass);box-shadow:0 0 0 3px rgba(224,177,92,.15)}
+
+/* Fix Chrome autofill styling */
+.input-box input:-webkit-autofill,
+.input-box input:-webkit-autofill:hover, 
+.input-box input:-webkit-autofill:focus, 
+.input-box input:-webkit-autofill:active,
+.input-box select:-webkit-autofill,
+.input-box select:-webkit-autofill:hover, 
+.input-box select:-webkit-autofill:focus, 
+.input-box select:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 30px var(--ink-2) inset !important;
+    -webkit-text-fill-color: #fff !important;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+.submit-btn{width:100%;padding:14px;border-radius:100px;border:none;font-size:15px;font-weight:600;cursor:pointer;background:var(--brass);color:var(--ink);transition:all .2s; margin-top: 12px;}
+.submit-btn:hover{background:#E9C076;box-shadow:0 8px 24px -6px rgba(224,177,92,.4);transform:translateY(-1px)}
+</style>
+</head>
+<body>
+
+<div class="bg-mesh"><div class="bg-grid"></div></div>
+
+<header class="auth-nav">
+  <a class="logo" href="index.html">
+    <svg class="logo-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="14" height="14" rx="4" stroke="#EDF3F0" stroke-width="2"/><rect x="11.5" y="11.5" width="14" height="14" rx="4" fill="#2BC48F" fill-opacity=".14" stroke="#2BC48F" stroke-width="2"/><rect x="11.5" y="11.5" width="5" height="5" rx="1" fill="#2BC48F"/></svg>
+    BuyMyVenture
+  </a>
+</header>
+
+<main class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-head">
+      <h1>Advisor Details</h1>
+      <p>Please complete your profile to continue.</p>
+    </div>
+
+    <form action="advisor-network.html" method="GET">
+      <div class="form-field">
+        <label>1. Name</label>
+        <div class="input-box">
+          <input type="text" name="name" required placeholder="Enter your full name">
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label>2. Expertise</label>
+        <div class="input-box">
+          <input type="text" name="expertise" required placeholder="e.g. M&A, Valuations, Legal">
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label>3. Company Name <span>(Optional)</span></label>
+        <div class="input-box">
+          <input type="text" name="company" placeholder="Enter company name">
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label>4. Phone Number</label>
+        <div class="input-box">
+          <input type="tel" name="phone" required placeholder="+91 00000 00000">
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label>5. LinkedIn URL <span>(Optional)</span></label>
+        <div class="input-box">
+          <input type="url" name="linkedin" placeholder="https://linkedin.com/in/yourprofile">
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label>6. Actively Working In</label>
+        <div class="input-box">
+          <select name="city" required>
+            <option value="" disabled selected>Select a city</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Delhi">Delhi</option>
+            <option value="Bengaluru">Bengaluru</option>
+            <option value="Hyderabad">Hyderabad</option>
+            <option value="Ahmedabad">Ahmedabad</option>
+            <option value="Chennai">Chennai</option>
+            <option value="Kolkata">Kolkata</option>
+            <option value="Surat">Surat</option>
+            <option value="Pune">Pune</option>
+            <option value="Jaipur">Jaipur</option>
+            <option value="Lucknow">Lucknow</option>
+            <option value="Kanpur">Kanpur</option>
+            <option value="Nagpur">Nagpur</option>
+            <option value="Indore">Indore</option>
+            <option value="Thane">Thane</option>
+            <option value="Bhopal">Bhopal</option>
+            <option value="Visakhapatnam">Visakhapatnam</option>
+            <option value="Pimpri-Chinchwad">Pimpri-Chinchwad</option>
+            <option value="Patna">Patna</option>
+            <option value="Vadodara">Vadodara</option>
+            <option value="Ghaziabad">Ghaziabad</option>
+            <option value="Ludhiana">Ludhiana</option>
+            <option value="Agra">Agra</option>
+            <option value="Nashik">Nashik</option>
+            <option value="Faridabad">Faridabad</option>
+            <option value="Meerut">Meerut</option>
+            <option value="Rajkot">Rajkot</option>
+            <option value="Kalyan-Dombivli">Kalyan-Dombivli</option>
+            <option value="Vasai-Virar">Vasai-Virar</option>
+            <option value="Varanasi">Varanasi</option>
+            <option value="Srinagar">Srinagar</option>
+            <option value="Aurangabad">Aurangabad</option>
+            <option value="Dhanbad">Dhanbad</option>
+            <option value="Amritsar">Amritsar</option>
+            <option value="Navi Mumbai">Navi Mumbai</option>
+            <option value="Allahabad">Allahabad</option>
+            <option value="Howrah">Howrah</option>
+            <option value="Ranchi">Ranchi</option>
+            <option value="Gwalior">Gwalior</option>
+            <option value="Jabalpur">Jabalpur</option>
+            <option value="Coimbatore">Coimbatore</option>
+            <option value="Vijayawada">Vijayawada</option>
+            <option value="Jodhpur">Jodhpur</option>
+            <option value="Madurai">Madurai</option>
+            <option value="Raipur">Raipur</option>
+            <option value="Kota">Kota</option>
+            <option value="Chandigarh">Chandigarh</option>
+            <option value="Guwahati">Guwahati</option>
+            <option value="Solapur">Solapur</option>
+            <option value="Hubli-Dharwad">Hubli-Dharwad</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="submit-btn" type="submit">Save Details →</button>
+    </form>
+  </div>
+</main>
+
+<script>
+// Prevent default form submission and simulate saving
+document.querySelector('form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  var btn = document.querySelector('.submit-btn');
+  btn.textContent = 'Saving...';
+  btn.disabled = true;
+  setTimeout(function() {
+    window.location.href = 'advisor-network.html';
+  }, 800);
+});
+</script>
+<script src="toast.js"></script>
+
+  <!-- Dynamic Fullscreen Zoom -->
+  <script>
+    (function() {
+      function applyFullscreenZoom() {
+        if (window.innerWidth <= 1040) {
+          document.documentElement.style.zoom = '';
+          document.documentElement.style.height = '';
+          document.body.style.height = '';
+          document.body.style.minHeight = '';
+          return;
+        }
+        document.documentElement.style.zoom = '';
+        var h = window.innerHeight;
+        var targetHeight = 698; 
+        var zoomFactor = Math.max(1, h / targetHeight);
+        zoomFactor = Math.min(zoomFactor, 1.6);
+        document.documentElement.style.zoom = zoomFactor;
+        
+        // Prevent scrollbars on centered login pages
+        document.documentElement.style.height = 'auto';
+        document.body.style.height = 'auto';
+        document.body.style.minHeight = 'calc(100vh / ' + zoomFactor + ')';
+      }
+      window.addEventListener('resize', applyFullscreenZoom);
+      window.addEventListener('DOMContentLoaded', applyFullscreenZoom);
+      applyFullscreenZoom();
+    })();
+  </script>
+</body>
+
+</html>
+
+
+
+

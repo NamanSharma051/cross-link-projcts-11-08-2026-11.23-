@@ -1,0 +1,3052 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Buyer Portal — Browse Businesses | BuyMyVenture</title>
+  <meta name="description"
+    content="Browse verified business listings on BuyMyVenture. Filter by sector, revenue, location and deal size to find your next acquisition." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Instrument+Sans:ital,wght@0,400..700;1,400..600&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    /* ============================================================
+   TOKENS
+   ============================================================ */
+    :root {
+      --ink: #0E1513;
+      --ink-2: #0E1513;
+      --ink-3: #1C2724;
+      --paper: #F5F7FA;
+      --paper-2: #FFFFFF;
+      --line: #DFE5EC;
+      --buy: #3B82F6;
+      --buy-deep: #1D4ED8;
+      --sell: #12A87A;
+      --sell-deep: #0B7A57;
+      --brass: #E0B15C;
+      --text-hi: #EAF1F8;
+      --text-mid: #9DB0C4;
+      --text-low: #6B819A;
+      --text-dark: #0B1B2B;
+      --text-dark-mid: #4D6076;
+      --display: "Fraunces", Georgia, serif;
+      --body: "Instrument Sans", system-ui, -apple-system, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+      --wrap: 1200px;
+      --r-sm: 8px;
+      --r-md: 14px;
+      --r-lg: 20px;
+      --ease: cubic-bezier(.22, .61, .36, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--text-dark);
+      font-family: var(--body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+      color: inherit
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      margin: 0;
+      font-family: var(--display);
+      font-weight: 600;
+      letter-spacing: -.02em;
+      line-height: 1.08
+    }
+
+    p {
+      margin: 0
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--buy);
+      outline-offset: 3px;
+      border-radius: 4px
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: var(--wrap);
+      margin-inline: auto;
+      padding-inline: 24px
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: .16em;
+
+      color: var(--text-low)
+    }
+
+
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      letter-spacing: -.03em;
+      font-size: 14.5px;
+      color: #fff;
+
+    }
+
+    .logo-mark {
+      width: 26px;
+      height: 26px;
+      flex: none
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: 20px
+    }
+
+    .nav-links a {
+      padding: 9px 13px;
+      border-radius: var(--r-sm);
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--text-mid);
+      transition: color .2s, background .2s
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #fff;
+      background: rgba(255, 255, 255, .07)
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: auto
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 11px 20px;
+      border-radius: 100px;
+      border: 1px solid transparent;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform .18s var(--ease), background .2s, border-color .2s, box-shadow .2s
+    }
+
+    .btn:hover {
+      transform: translateY(-1px)
+    }
+
+    .btn-ghost {
+      border-color: var(--ink-3);
+      color: var(--text-hi);
+      background: transparent
+    }
+
+    .btn-ghost:hover {
+      border-color: #2E5477;
+      background: rgba(255, 255, 255, .05)
+    }
+
+    .btn-buy {
+      background: var(--buy);
+      color: #fff
+    }
+
+    .btn-buy:hover {
+      background: var(--buy-deep)
+    }
+
+    .btn-solid {
+      background: #fff;
+      color: var(--ink)
+    }
+
+    .btn-solid:hover {
+      background: #EDF3FA
+    }
+
+    .btn-sell {
+      background: var(--sell);
+      color: #fff
+    }
+
+    .btn-sell:hover {
+      background: var(--sell-deep)
+    }
+
+    /* login menu */
+    .menu {
+      position: relative
+    }
+
+    .menu-panel {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 12px);
+      width: 250px;
+      background: var(--ink-2);
+      border: 1px solid var(--ink-3);
+      border-radius: var(--r-md);
+      padding: 7px;
+      box-shadow: 0 26px 50px -20px rgba(0, 0, 0, .75);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px);
+      transition: opacity .2s, transform .2s var(--ease), visibility .2s;
+      z-index: 1000
+    }
+
+    .menu.open .menu-panel {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0)
+    }
+
+    .menu-panel a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 15px;
+      color: #EDF3F0;
+      font-family: "Inter", sans-serif;
+      font-weight: 400;
+      text-decoration: none;
+    }
+
+    .menu-panel a:hover {
+      background: rgba(255, 255, 255, .06);
+    }
+
+    .menu-panel .tag {
+      font-size: 12px;
+      color: #6B7873;
+      font-family: inherit;
+      background: transparent;
+      border: none;
+      letter-spacing: normal;
+      padding: 0;
+      text-transform: none;
+    }
+
+    .menu-sep {
+      height: 1px;
+      background: var(--ink-3);
+      margin: 7px 10px
+    }
+
+    .burger {
+      display: none;
+      margin-left: auto;
+      background: none;
+      border: 0;
+      padding: 10px;
+      cursor: pointer
+    }
+
+    .burger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: #fff;
+      border-radius: 2px
+    }
+
+    .burger span+span {
+      margin-top: 5px
+    }
+
+    @media(max-width:1020px) {
+      .nav-links {
+        display: none
+      }
+
+      .burger {
+        display: block
+      }
+
+      .nav-cta {
+        margin-left: 0
+      }
+    }
+
+    /* ============================================================
+   PAGE HEADER
+   ============================================================ */
+    .page-hero {
+      background: var(--ink);
+      padding-top: 112px;
+      padding-bottom: 56px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(800px 400px at 20% 50%, rgba(59, 130, 246, .18), transparent 65%),
+        radial-gradient(600px 300px at 85% 20%, rgba(18, 168, 122, .12), transparent 60%);
+      pointer-events: none;
+    }
+
+    .page-hero-grid {
+      position: absolute;
+      inset: 0;
+      opacity: .35;
+      background-image: linear-gradient(rgba(255, 255, 255, .028) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .028) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, #000 30%, transparent 80%)
+    }
+
+    .page-hero-in {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap
+    }
+
+    .page-hero h1 {
+      font-size: clamp(34px, 5vw, 56px);
+      color: #fff;
+      margin-top: 14px
+    }
+
+    .page-hero .sub {
+      margin-top: 14px;
+      font-size: 17px;
+      color: var(--text-mid);
+      max-width: 50ch;
+      line-height: 1.6
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+      margin-top: 8px
+    }
+
+    .hero-stat b {
+      display: block;
+      font-family: var(--display);
+      font-size: 28px;
+      font-weight: 600;
+      color: #fff
+    }
+
+    .hero-stat span {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .1em;
+
+      color: var(--text-low)
+    }
+
+    /* ============================================================
+   FILTERS STRIP
+   ============================================================ */
+    .filters-strip {
+      background: var(--paper-2);
+      border-bottom: 1px solid var(--line);
+      padding-block: 18px;
+      position: sticky;
+      top: 72px;
+      z-index: 50;
+      box-shadow: 0 4px 20px -8px rgba(11, 27, 43, .12);
+    }
+
+    .filters-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .filter-label {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: .14em;
+
+      color: var(--text-low);
+      white-space: nowrap
+    }
+
+    .filter-sel {
+      padding: 9px 32px 9px 13px;
+      border-radius: 100px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      font-size: 13.5px;
+      cursor: pointer;
+      color: var(--text-dark);
+      appearance: none;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%236B819A' stroke-width='1.6'><path d='M1 1.5 6 6.5 11 1.5'/></svg>");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      transition: border-color .2s;
+    }
+
+    .filter-sel:focus {
+      outline: none;
+      border-color: var(--buy)
+    }
+
+    .filter-search {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: auto;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 100px;
+      padding: 9px 16px;
+      transition: border-color .2s;
+    }
+
+    .filter-search:focus-within {
+      border-color: var(--buy)
+    }
+
+    .filter-search input {
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 14px;
+      color: var(--text-dark);
+      width: 220px
+    }
+
+    .filter-search input::placeholder {
+      color: var(--text-low)
+    }
+
+    .result-count {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: .08em;
+      color: var(--text-low);
+      white-space: nowrap
+    }
+
+    .filter-divider {
+      width: 1px;
+      height: 24px;
+      background: var(--line)
+    }
+
+    /* ============================================================
+   MAIN LAYOUT
+   ============================================================ */
+    .portal-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 32px;
+      padding-block: 36px
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 140px;
+      height: fit-content
+    }
+
+    /* Sidebar */
+    .sidebar-card {
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 22px;
+      margin-bottom: 16px
+    }
+
+    .sidebar-card h4 {
+      font-family: var(--body);
+      font-size: 13.5px;
+      font-weight: 700;
+
+      letter-spacing: .1em;
+      color: var(--text-low);
+      margin-bottom: 16px
+    }
+
+    .check-group {
+      display: grid;
+      gap: 10px
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 14.5px;
+      color: var(--text-dark-mid)
+    }
+
+    .check-item input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--buy);
+      cursor: pointer;
+      border-radius: 4px
+    }
+
+    .check-item:hover {
+      color: var(--text-dark)
+    }
+
+    .check-badge {
+      margin-left: auto;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: .06em;
+      color: var(--text-low);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 2px 7px;
+      border-radius: 5px
+    }
+
+    .range-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 12px
+    }
+
+    .range-input {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      font-size: 13.5px;
+      color: var(--text-dark)
+    }
+
+    .range-dash {
+      color: var(--text-low);
+      font-size: 13px
+    }
+
+    .sidebar-apply {
+      width: 100%;
+      margin-top: 16px;
+      padding: 12px
+    }
+
+    /* Listings grid */
+    .listings-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 12px
+    }
+
+    .listings-header h2 {
+      font-family: var(--body);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-dark-mid)
+    }
+
+    .sort-row {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .sort-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .12em;
+
+      color: var(--text-low)
+    }
+
+    .sort-sel {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 28px 8px 11px;
+      background: var(--paper-2);
+      font-size: 13.5px;
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='7' fill='none' stroke='%236B819A' stroke-width='1.6'><path d='M1 1.5 5 5.5 9 1.5'/></svg>");
+      background-repeat: no-repeat;
+      background-position: right 10px center
+    }
+
+    .view-toggle {
+      display: flex;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      overflow: hidden
+    }
+
+    .view-btn {
+      background: transparent;
+      border: none;
+      padding: 8px 12px;
+      cursor: pointer;
+      color: var(--text-low);
+      transition: all .2s
+    }
+
+    .view-btn.active {
+      background: var(--ink);
+      color: #fff
+    }
+
+    .listings-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px
+    }
+
+    .listing-card {
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 24px;
+      transition: transform .25s var(--ease), box-shadow .25s, border-color .25s;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .listing-card:hover {
+      transform: translateY(-4px);
+      border-color: #C3D0DE;
+      box-shadow: 0 20px 50px -28px rgba(11, 27, 43, .35)
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px
+    }
+
+    .card-badge {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .12em;
+
+      padding: 4px 10px;
+      border-radius: 5px;
+      font-weight: 500;
+    }
+
+    .badge-new {
+      background: rgba(18, 168, 122, .1);
+      color: var(--sell-deep);
+      border: 1px solid rgba(18, 168, 122, .25)
+    }
+
+    .badge-hot {
+      background: rgba(59, 130, 246, .1);
+      color: var(--buy-deep);
+      border: 1px solid rgba(59, 130, 246, .25)
+    }
+
+    .badge-loi {
+      background: rgba(224, 177, 92, .1);
+      color: #A07820;
+      border: 1px solid rgba(224, 177, 92, .3)
+    }
+
+    .card-sector {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: .12em;
+
+      color: var(--text-low);
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-family: var(--display);
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.2;
+      margin-bottom: 10px
+    }
+
+    .card-teaser {
+      font-size: 14px;
+      color: var(--text-dark-mid);
+      line-height: 1.58;
+      flex: 1
+    }
+
+    .card-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .card-metric {
+      text-align: center;
+      padding: 0 8px
+    }
+
+    .card-metric:not(:last-child) {
+      border-right: 1px solid var(--line)
+    }
+
+    .card-metric b {
+      display: block;
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-dark)
+    }
+
+    .card-metric span {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .1em;
+
+      color: var(--text-low);
+      margin-top: 3px;
+      display: block
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 18px;
+      flex-wrap: wrap;
+      gap: 10px
+    }
+
+    .card-loc {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--text-low)
+    }
+
+    .card-nda {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--buy);
+      color: #fff;
+      border-radius: 100px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background .2s, transform .15s;
+    }
+
+    .card-nda:hover {
+      background: var(--buy-deep);
+      transform: translateY(-1px)
+    }
+
+    /* Featured card */
+    .listing-card.featured {
+      border-color: rgba(59, 130, 246, .3);
+      background: linear-gradient(155deg, rgba(59, 130, 246, .04), transparent)
+    }
+
+    .featured-ribbon {
+      background: var(--buy);
+      color: #fff;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: .14em;
+
+      padding: 3px 10px;
+      border-radius: 4px
+    }
+
+    /* Empty / load more */
+    .load-more-wrap {
+      text-align: center;
+      margin-top: 36px
+    }
+
+    .btn-load {
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: 100px;
+      padding: 13px 32px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-dark-mid);
+      cursor: pointer;
+      transition: all .2s
+    }
+
+    .btn-load:hover {
+      border-color: #C3D0DE;
+      color: var(--text-dark);
+      background: var(--paper-2)
+    }
+
+    /* Pagination */
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      margin-top: 48px;
+      padding-bottom: 60px
+    }
+
+    .page-btn {
+      min-width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--paper-2);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-dark-mid);
+      cursor: pointer;
+      transition: all .2s;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .page-btn:hover {
+      border-color: var(--buy);
+      color: var(--buy)
+    }
+
+    .page-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff
+    }
+
+    .page-btn.nav-arrow {
+      font-size: 18px
+    }
+
+    /* Verify Banner */
+    .verify-banner {
+      background: linear-gradient(135deg, var(--ink-2), var(--ink));
+      border: 1px solid var(--ink-3);
+      border-radius: var(--r-lg);
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .verify-icon {
+      width: 46px;
+      height: 46px;
+      background: rgba(59, 130, 246, .15);
+      border: 1px solid rgba(59, 130, 246, .3);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: none
+    }
+
+    .verify-text h4 {
+      font-family: var(--body);
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 4px
+    }
+
+    .verify-text p {
+      font-size: 13.5px;
+      color: var(--text-mid);
+      line-height: 1.5
+    }
+
+    .verify-banner .btn-buy {
+      margin-left: auto;
+      flex: none
+    }
+
+    /* Tag chips */
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 12px
+    }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: .06em;
+
+      color: var(--text-dark-mid);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 4px 9px;
+      border-radius: 5px;
+    }
+
+    /* Footer */
+    .foot {
+      background: #050D0A;
+      color: var(--text-mid);
+      padding-block: 56px 30px;
+      border-top: 1px solid var(--ink-3)
+    }
+
+    .foot-grid {
+      display: grid;
+      grid-template-columns: 1.6fr repeat(4, 1fr);
+      gap: 38px
+    }
+
+    .foot-brand p {
+      margin-top: 16px;
+      font-size: 14px;
+      max-width: 30ch;
+      line-height: 1.6
+    }
+
+    .foot h5 {
+      font-family: var(--body);
+      font-size: 11px;
+      letter-spacing: .15em;
+
+      color: var(--text-low);
+      margin: 0 0 14px;
+      font-weight: 600
+    }
+
+    .foot ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px
+    }
+
+    .foot ul a {
+      font-size: 14px;
+      transition: color .2s
+    }
+
+    .foot ul a:hover {
+      color: #fff
+    }
+
+    .foot-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 46px;
+      padding-top: 22px;
+      border-top: 1px solid var(--ink-3);
+      font-size: 13px;
+      color: var(--text-low)
+    }
+
+    .foot-bar a {
+      text-decoration: underline;
+      text-underline-offset: 3px
+    }
+
+    /* Responsive */
+    @media(max-width:1020px) {
+      .portal-layout {
+        grid-template-columns: 1fr
+      }
+
+      .sidebar {
+        position: static;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px
+      }
+
+      .listings-grid {
+        grid-template-columns: 1fr
+      }
+    }
+
+    @media(max-width:720px) {
+      .sidebar {
+        grid-template-columns: 1fr
+      }
+
+      .filters-row {
+        gap: 8px
+      }
+
+      /* HEAVY BLUR PAYWALL MODAL OVERLAY */
+      .paywall-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        background: rgba(4, 11, 20, 0.95);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.4s ease;
+      }
+
+      .paywall-overlay.active {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .paywall-card {
+        width: 100%;
+        max-width: 440px;
+        background: var(--ink-2);
+        border: 1px solid rgba(59, 130, 246, 0.4);
+        border-radius: 20px;
+        padding: 36px;
+        box-shadow: 0 32px 80px rgba(0, 0, 0, 0.95);
+        transform: translateY(20px);
+        transition: transform 0.4s ease;
+        position: relative;
+      }
+
+      .paywall-overlay.active .paywall-card {
+        transform: translateY(0);
+      }
+
+      .paywall-badge {
+        display: inline-block;
+        font-family: var(--mono);
+        font-size: 10.5px;
+        letter-spacing: 0.14em;
+
+        padding: 4px 12px;
+        border-radius: 100px;
+        margin-bottom: 14px;
+        font-weight: 600;
+        background: rgba(59, 130, 246, 0.15);
+        color: #93C5FD;
+        border: 1px solid rgba(59, 130, 246, 0.3);
+      }
+
+      .paywall-card h2 {
+        font-family: var(--display);
+        font-size: 26px;
+        color: #fff;
+        margin: 0 0 10px 0;
+      }
+
+      .paywall-card p {
+        font-size: 14px;
+        color: var(--text-mid);
+        margin: 0 0 24px 0;
+        line-height: 1.5;
+      }
+
+      .paywall-btns {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .btn-paywall-primary {
+        width: 100%;
+        padding: 13px;
+        border-radius: 100px;
+        background: var(--buy);
+        color: #fff;
+        font-weight: 600;
+        border: none;
+        font-size: 15px;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .btn-paywall-primary:hover {
+        background: var(--buy-deep);
+        box-shadow: 0 8px 24px rgba(59, 130, 246, 0.4);
+      }
+
+      .btn-paywall-secondary {
+        width: 100%;
+        padding: 12px;
+        border-radius: 100px;
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--text-hi);
+        font-weight: 500;
+        border: 1px solid var(--ink-3);
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .btn-paywall-secondary:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+      }
+  </style>
+  <style>
+    /* NAV
+   ============================================================ */
+    .nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 100;
+      padding-top: 14px;
+    }
+
+    .nav-shell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 60px;
+      padding: 0 10px 0 20px;
+      background: rgba(10, 16, 14, .6);
+      backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      transition: background .3s, border-color .3s;
+    }
+
+    .nav.stuck .nav-shell {
+      background: rgba(10, 16, 14, .9);
+      border-color: var(--line-2);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 600;
+      font-size: 18px;
+      letter-spacing: -.03em;
+      color: var(--text-hi);
+      text-transform: none;
+    }
+
+    .logo-mark {
+      width: 24px;
+      height: 24px;
+      flex: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      margin-left: 20px;
+    }
+
+    .nav-links>a {
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-mid);
+      transition: color .2s, background .2s;
+      text-decoration: none;
+    }
+
+    .nav-links>a:hover,
+    .nav-links>a.active {
+      color: var(--text-hi);
+      background: rgba(255, 255, 255, .05);
+    }
+
+    .nav-right,
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+    }
+
+    .menu {
+      position: relative;
+    }
+
+    .menu-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: 0;
+      background: transparent;
+      font-size: 15px;
+      color: #96A49E;
+      cursor: pointer;
+    }
+
+    .menu-btn:hover {
+      background: rgba(255, 255, 255, .05);
+      color: #EDF3F0;
+    }
+
+    .menu-panel {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 10px);
+      width: 244px;
+      background: #121C18;
+      border: 1px solid #2A3833;
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: 0 24px 48px -20px rgba(0, 0, 0, .8);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px);
+      transition: opacity .2s, transform .22s cubic-bezier(.22, .61, .36, 1), visibility .2s;
+      z-index: 1000;
+    }
+
+    .menu.open .menu-panel {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .menu-panel a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 15px;
+      color: #EDF3F0;
+      font-family: "Inter", sans-serif;
+      font-weight: 400;
+      text-decoration: none;
+    }
+
+    .menu-panel a:hover {
+      background: rgba(255, 255, 255, .06);
+    }
+
+    .menu-panel .tag {
+      font-size: 12px;
+      color: #6B7873;
+      font-family: inherit;
+      background: transparent;
+      border: none;
+      letter-spacing: normal;
+      padding: 0;
+      text-transform: none;
+    }
+
+    .burger {
+      display: none;
+      background: none;
+      border: 0;
+      padding: 12px;
+      cursor: pointer;
+      border-radius: 9px;
+    }
+
+    .burger:hover {
+      background: rgba(255, 255, 255, .05);
+    }
+
+    .burger span {
+      display: block;
+      width: 19px;
+      height: 1.8px;
+      background: #EDF3F0;
+      border-radius: 2px;
+    }
+
+    .burger span+span {
+      margin-top: 5px;
+    }
+
+    @media (max-width: 1020px) {
+      .nav-links {
+        display: none;
+      }
+
+      .burger {
+        display: block;
+      }
+    }
+  </style>
+  <style>
+    /* UNIFIED LANDING PAGE DARK THEME OVERRIDES (CORRECTED) */
+    :root {
+      --ink: #080C0B;
+      --ink-2: #0E1513;
+      --ink-3: #1C2724;
+      --paper: #080C0B;
+      --paper-2: #0E1513;
+      --line: #1C2724;
+      --line-2: #2A3833;
+      --buy: #2BC48F;
+      --buy-deep: #1E9E72;
+      --sell: #2BC48F;
+      --sell-deep: #1E9E72;
+      --brass: #E2A03F;
+      --text-hi: #EDF3F0;
+      --text-mid: #96A49E;
+      --text-low: #6B7873;
+      --text-dark: #EDF3F0;
+      --text-dark-mid: #96A49E;
+      --bg: #080C0B;
+      --surface: #0E1513;
+      --surface-2: #121C18;
+    }
+
+    body {
+      background-color: #080C0B !important;
+      color: #96A49E !important;
+    }
+
+    /* Page Hero Fix */
+    .page-hero {
+      background-color: #080C0B !important;
+      background-image: none !important;
+      color: #EDF3F0 !important;
+    }
+
+    .page-hero::before {
+      background: radial-gradient(800px 400px at 20% 50%, rgba(43, 196, 143, .14), transparent 65%),
+        radial-gradient(600px 300px at 85% 20%, rgba(59, 130, 246, .08), transparent 60%) !important;
+    }
+
+    .page-hero h1 {
+      color: #ffffff !important;
+    }
+
+    .page-hero p,
+    .page-hero .sub {
+      color: #96A49E !important;
+    }
+
+    .hero-stat b,
+    .hs-body h4 {
+      color: #EDF3F0 !important;
+    }
+
+    /* Ticker tape & stats fix */
+    .ticker-tape {
+      background: #080C0B !important;
+      border-color: #1C2724 !important;
+    }
+
+    .ticker-tape.tape-2 {
+      background: #080C0B !important;
+    }
+
+    /* Dark theme card overrides */
+    .listing-card,
+    .advisor-card,
+    .step-card,
+    .side-card,
+    .stat-card,
+    .lever-card,
+    .bench-table,
+    .form-card,
+    .hero-steps,
+    .result-card,
+    .filter-tabs,
+    .filters-strip,
+    .form-nav-item:hover,
+    .crumb-bar,
+    .breadcrumb,
+    .stats-strip,
+    .stat-box {
+      background: #0E1513 !important;
+      border-color: #1C2724 !important;
+      color: #EDF3F0 !important;
+    }
+
+    .listing-card:hover,
+    .advisor-card:hover,
+    .lever-card:hover,
+    .tool:hover {
+      background: #121C18 !important;
+      border-color: #2A3833 !important;
+    }
+
+    /* Text overrides */
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    .advisor-name,
+    .sec-name,
+    .form-card h2,
+    .form-card label,
+    .field-grid label {
+      color: #EDF3F0 !important;
+    }
+
+    p,
+    .sub,
+    .advisor-bio,
+    .advisor-firm,
+    .form-desc,
+    .spec-row,
+    .spec-icon {
+      color: #96A49E !important;
+    }
+
+    .eyebrow,
+    .filter-label,
+    .result-count,
+    .hs-num,
+    .tag,
+    .advisor-role {
+      color: #6B7873 !important;
+    }
+
+    /* Input, select, search boxes */
+    .filter-sel,
+    .filter-search,
+    select.input-sel,
+    input[type=text],
+    input[type=number],
+    input[type=email],
+    textarea {
+      background: #080C0B !important;
+      border-color: #2A3833 !important;
+      color: #EDF3F0 !important;
+    }
+
+    .filter-search input {
+      color: #EDF3F0 !important;
+    }
+
+    .filter-search input::placeholder {
+      color: #6B7873 !important;
+    }
+
+    /* Table styling */
+    .bench-table th {
+      background: #080C0B !important;
+      color: #6B7873 !important;
+      border-bottom-color: #1C2724 !important;
+    }
+
+    .bench-table td {
+      border-bottom-color: #1C2724 !important;
+      color: #96A49E !important;
+    }
+
+    .bench-table tr:hover td {
+      background: rgba(255, 255, 255, .03) !important;
+    }
+
+    /* Tab & Chip Buttons */
+    .tab-btn,
+    .chip-btn {
+      background: #080C0B !important;
+      border-color: #2A3833 !important;
+      color: #96A49E !important;
+    }
+
+    .tab-btn.active,
+    .chip-btn.active {
+      background: #2BC48F !important;
+      border-color: #2BC48F !important;
+      color: #080C0B !important;
+    }
+
+    /* Form sidebar nav */
+    .form-nav-item {
+      color: #96A49E !important;
+    }
+
+    .form-nav-item:not(.active) .step-num {
+      background: #1C2724 !important;
+      color: #96A49E !important;
+    }
+
+    .form-nav-item.active {
+      background: #121C18 !important;
+      color: #EDF3F0 !important;
+      border: 1px solid #2BC48F !important;
+    }
+
+    .form-nav-item.active .step-num {
+      background: #2BC48F !important;
+      color: #080C0B !important;
+    }
+
+    /* Footer */
+    .foot,
+    footer {
+      background: #050D0A !important;
+      border-top: 1px solid #1C2724 !important;
+    }
+  </style>
+  <style>
+    /* EXACT LANDING PAGE TICKER TAPE STYLES */
+    .tape {
+      width: 100%;
+      height: 44px;
+      border-block: 1px solid #1C2724;
+      overflow: hidden;
+      background: #080C0B;
+      position: relative;
+      z-index: 10;
+    }
+
+    .tape-in {
+      display: flex;
+      align-items: stretch;
+      width: 100%;
+    }
+
+    .tape-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 18px;
+      flex: none;
+      width: 195px;
+      min-width: 195px;
+      height: 44px;
+      box-sizing: border-box;
+      border-right: 1.5px solid #1C2724;
+      background: #0E1513;
+      font-family: var(--mono, ui-monospace, monospace);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+
+      color: #96A49E;
+      position: sticky;
+      left: 0;
+      z-index: 20;
+      box-shadow: 6px 0 16px rgba(0, 0, 0, .5);
+      white-space: nowrap;
+    }
+
+    .pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #2BC48F;
+      position: relative;
+      flex: none;
+    }
+
+    .pulse::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1px solid #2BC48F;
+      opacity: .55;
+      animation: ping 2.2s ease-out infinite;
+    }
+
+    @keyframes ping {
+      0% {
+        transform: scale(.6);
+        opacity: .7;
+      }
+
+      100% {
+        transform: scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    .tape-view {
+      overflow: hidden;
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .tape-view::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(90deg, #080C0B, transparent 5%, transparent 95%, #080C0B);
+      z-index: 2;
+    }
+
+    .tape-track {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      width: max-content;
+      animation: tapeRightToLeft 60s linear infinite;
+      will-change: transform;
+    }
+
+    .tape:hover .tape-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes tapeRightToLeft {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .tape-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 24px;
+      white-space: nowrap;
+      font-family: var(--mono, ui-monospace, monospace);
+      font-size: 12.5px;
+      color: #96A49E;
+      border-right: 1px solid rgba(255, 255, 255, .08);
+    }
+
+    .tape-item b {
+      color: #EDF3F0;
+      font-weight: 600;
+    }
+
+    .tape-item .amt {
+      color: #2BC48F;
+      font-weight: 500;
+    }
+
+    .tape-item .st-live {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .06em;
+
+      background: rgba(43, 196, 143, .14);
+      color: #2BC48F;
+      border: 1px solid rgba(43, 196, 143, .3);
+    }
+
+    .tape-closed {
+      background: #080C0B;
+      border-top: 1.5px solid #2BC48F;
+    }
+
+    .tape-closed .tape-view::after {
+      background: linear-gradient(90deg, #080C0B, transparent 5%, transparent 95%, #080C0B);
+    }
+
+    .tape-label-closed {
+      background: #C89B53 !important;
+      color: #0E1513 !important;
+      font-weight: 800 !important;
+      gap: 8px;
+      border-right: 1.5px solid rgba(0, 0, 0, .25);
+      box-shadow: 6px 0 16px rgba(0, 0, 0, .6);
+    }
+
+    .tape-label-closed svg {
+      stroke: #0E1513;
+      stroke-width: 2.4px;
+    }
+
+    .tape-track-closed {
+      animation: tapeRightToLeft 40s linear infinite !important;
+    }
+
+    .tape-closed:hover .tape-track-closed {
+      animation-play-state: paused !important;
+    }
+
+    .tape-item-closed {
+      border-right: 1px solid rgba(200, 155, 83, .18);
+    }
+
+    .amt-closed {
+      color: #E0B15C;
+      font-weight: 600;
+    }
+
+    .st-gold {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .06em;
+
+      background: rgba(224, 177, 92, .18);
+      color: #E0B15C;
+      border: 1px solid rgba(224, 177, 92, .35);
+    }
+
+    .adv-tag {
+      font-style: italic;
+      font-size: 11px;
+      color: #8A9993;
+    }
+
+    /* ============================================================
+   SLEEK ENTERPRISE VALUE RANGE FILTER FIX
+   ============================================================ */
+    .range-group {
+      display: flex !important;
+      align-items: center !important;
+      gap: 6px !important;
+      margin-top: 12px !important;
+      width: 100% !important;
+      box-sizing: border-box !important;
+    }
+
+    .range-box {
+      flex: 1 1 0% !important;
+      min-width: 0 !important;
+      width: 50% !important;
+      display: flex !important;
+      align-items: center !important;
+      background: #080C0B !important;
+      border: 1px solid #2A3833 !important;
+      border-radius: 10px !important;
+      padding: 6px 10px !important;
+      transition: border-color 0.2s, box-shadow 0.2s !important;
+      box-sizing: border-box !important;
+    }
+
+    .range-box:focus-within {
+      border-color: #2BC48F !important;
+      box-shadow: 0 0 0 2px rgba(43, 196, 143, 0.15) !important;
+    }
+
+    .range-lbl {
+      font-family: var(--mono, monospace) !important;
+      font-size: 9.5px !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.06em !important;
+      color: #6B7873 !important;
+      margin-right: 4px !important;
+      flex: none !important;
+      !important;
+    }
+
+    .range-input {
+      flex: 1 1 0% !important;
+      min-width: 0 !important;
+      width: 100% !important;
+      background: transparent !important;
+      border: none !important;
+      outline: none !important;
+      color: #EDF3F0 !important;
+      font-size: 13.5px !important;
+      font-weight: 500 !important;
+      padding: 4px 0 !important;
+      box-sizing: border-box !important;
+    }
+
+    .range-input::placeholder {
+      color: #6B7873 !important;
+    }
+
+    .range-input::-webkit-outer-spin-button,
+    .range-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .range-input[type=number] {
+      -moz-appearance: textfield;
+    }
+
+    .range-unit {
+      font-family: var(--mono, monospace) !important;
+      font-size: 10.5px !important;
+      color: #6B7873 !important;
+      margin-left: 2px !important;
+      flex: none !important;
+    }
+
+    .range-separator {
+      font-family: var(--mono, monospace) !important;
+      font-size: 11px !important;
+      color: #6B7873 !important;
+      flex: none !important;
+    }
+
+    .range-presets {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      gap: 6px !important;
+      margin-top: 12px !important;
+    }
+
+    .preset-chip {
+      background: rgba(255, 255, 255, 0.03) !important;
+      border: 1px solid #1C2724 !important;
+      color: #96A49E !important;
+      font-size: 11px !important;
+      padding: 5px 9px !important;
+      border-radius: 6px !important;
+      cursor: pointer !important;
+      transition: all 0.18s !important;
+    }
+
+    .preset-chip:hover,
+    .preset-chip.active {
+      background: rgba(43, 196, 143, 0.12) !important;
+      border-color: rgba(43, 196, 143, 0.35) !important;
+      color: #2BC48F !important;
+    }
+
+    /* ============================================================
+   TIMED-ACCESS PAYWALL / SOFT PAYWALL MODAL STYLES
+   ============================================================ */
+    .paywall-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.4s cubic-bezier(.22, .61, .36, 1), visibility 0.4s;
+    }
+
+    .paywall-overlay.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .paywall-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(4, 8, 7, 0.84);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      z-index: 1;
+    }
+
+    .paywall-modal {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 450px;
+      background: #0E1513;
+      border: 1px solid #2A3833;
+      border-radius: 20px;
+      padding: 36px 30px;
+      box-shadow: 0 32px 80px -16px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(59, 130, 246, 0.2);
+      transform: translateY(20px) scale(0.96);
+      transition: transform 0.4s cubic-bezier(.22, .61, .36, 1);
+      color: #EDF3F0;
+    }
+
+    .paywall-overlay.active .paywall-modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .paywall-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .paywall-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono, monospace);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+
+      color: #3B82F6;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .paywall-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #3B82F6;
+      box-shadow: 0 0 8px #3B82F6;
+      animation: paywallPulse 1.8s infinite;
+    }
+
+    @keyframes paywallPulse {
+      0% {
+        transform: scale(0.8);
+        opacity: 0.7;
+      }
+
+      50% {
+        transform: scale(1.3);
+        opacity: 1;
+      }
+
+      100% {
+        transform: scale(0.8);
+        opacity: 0.7;
+      }
+    }
+
+    .paywall-title {
+      font-family: var(--display, "Fraunces", serif);
+      font-size: 25px;
+      font-weight: 600;
+      color: #FFFFFF;
+      margin: 0 0 10px;
+      line-height: 1.2;
+    }
+
+    .paywall-desc {
+      font-size: 14px;
+      color: #96A49E;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .paywall-sso-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .paywall-sso-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 11px 16px;
+      border-radius: 10px;
+      border: 1px solid #2A3833;
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #EDF3F0;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .paywall-sso-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: #3B82F6;
+    }
+
+    .paywall-sso-btn svg {
+      width: 18px;
+      height: 18px;
+      flex: none;
+    }
+
+    .paywall-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-block: 18px;
+    }
+
+    .paywall-divider::before,
+    .paywall-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #1C2724;
+    }
+
+    .paywall-divider span {
+      font-family: var(--mono, monospace);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+
+      color: #6B7873;
+    }
+
+    .paywall-field {
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .paywall-field label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #96A49E;
+      margin-bottom: 7px;
+    }
+
+    .paywall-field label a {
+      color: #3B82F6;
+    }
+
+    .paywall-field input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #080C0B;
+      border: 1px solid #2A3833;
+      color: #EDF3F0;
+      font-size: 14.5px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .paywall-field input:focus {
+      border-color: #3B82F6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    }
+
+    .paywall-rem {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: #96A49E;
+      margin-bottom: 22px;
+    }
+
+    .paywall-rem label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .paywall-rem input[type="checkbox"] {
+      accent-color: #3B82F6;
+    }
+
+    .paywall-submit-btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 999px;
+      border: none;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      background: #3B82F6;
+      color: #FFFFFF;
+      transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+    }
+
+    .paywall-submit-btn:hover {
+      background: #1D4ED8;
+      box-shadow: 0 8px 24px -4px rgba(59, 130, 246, 0.5);
+      transform: translateY(-1px);
+    }
+
+    .paywall-footer {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 13.5px;
+      color: #96A49E;
+    }
+
+    .paywall-footer a {
+      color: #EDF3F0;
+      font-weight: 600;
+      margin-left: 4px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TIMED ACCESS PAYWALL / CONVERSION GATE MODAL -->
+  <div class="paywall-overlay" id="paywallOverlay" role="dialog" aria-modal="true" aria-labelledby="paywallTitle">
+    <div class="paywall-backdrop"></div>
+    <div class="paywall-modal">
+      <div class="paywall-header">
+        <span class="paywall-badge">
+          <span class="paywall-badge-dot"></span>
+          Acquirer Portal
+        </span>
+        <h2 id="paywallTitle" class="paywall-title">Sign in to Buyer Portal</h2>
+        <p class="paywall-desc">
+          Access off-market business listings &amp; review verified financials.
+        </p>
+      </div>
+
+      <div class="paywall-sso-grid">
+        <button class="paywall-sso-btn" type="button" onclick="handleModalSSO('Google')">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+              fill="#4285F4" />
+            <path
+              d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+              fill="#34A853" />
+            <path
+              d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"
+              fill="#FBBC05" />
+            <path
+              d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
+              fill="#EA4335" />
+          </svg>
+          Google
+        </button>
+        <button class="paywall-sso-btn" type="button" onclick="handleModalSSO('Meta')">
+          <svg viewBox="0 0 24 24" fill="#1877F2">
+            <path
+              d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+          </svg>
+          Meta
+        </button>
+      </div>
+
+      <div class="paywall-divider"><span>Or continue with email</span></div>
+
+      <form id="paywallLoginForm" onsubmit="handleModalLogin(event)">
+        <div class="paywall-field">
+          <label for="modalEmail">Work Email</label>
+          <div class="input-box" style="position:relative;display:flex;align-items:center;">
+            <input type="email" id="modalEmail" placeholder="investor@fund.com" required style="width:100%;">
+          </div>
+        </div>
+
+        <div class="paywall-field">
+          <label for="modalPass">
+            Password
+            <a href="buyer-login.html" tabindex="-1">Forgot?</a>
+          </label>
+          <div class="input-box" style="position:relative;display:flex;align-items:center;">
+            <input type="password" id="modalPass" placeholder="••••••••" required
+              style="width:100%;padding-right:40px;">
+            <button type="button" class="toggle-pass" onclick="toggleModalPass()" title="Show/Hide Password"
+              style="position:absolute;right:12px;background:none;border:none;padding:4px;cursor:pointer;color:#6B7873;display:flex;align-items:center;justify-content:center;">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M1 8s2.5-5 7-5 7 5 7 5-2.5 5-7 5-7-5-7-5Z" stroke="currentColor" stroke-width="1.3" />
+                <circle cx="8" cy="8" r="2" stroke="currentColor" stroke-width="1.3" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="paywall-rem">
+          <label><input type="checkbox" checked> Remember me for 30 days</label>
+        </div>
+
+        <button type="submit" class="paywall-submit-btn" id="modalSubmitBtn">
+          Sign in to Buyer Portal &rarr;
+        </button>
+      </form>
+
+      <div class="paywall-footer">
+        Don't have a Buyer account? <a href="buyer-signup.html">Register as Acquirer</a>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- NAV -->
+  <!-- ══════════ NAV ══════════ -->
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <div class="nav-shell">
+        <a class="logo" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="14" height="14" rx="4" stroke="#EDF3F0" stroke-width="2" />
+            <rect x="11.5" y="11.5" width="14" height="14" rx="4" fill="#2BC48F" fill-opacity=".14" stroke="#2BC48F"
+              stroke-width="2" />
+            <rect x="11.5" y="11.5" width="5" height="5" rx="1" fill="#2BC48F" />
+          </svg>
+          BuyMyVenture
+        </a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Primary">
+          <a href="buyer-portal.html" class="active">Browse businesses</a>
+          <a href="seller-portal.html">List your business</a>
+          <a href="advisor-network.html">Advisors</a>
+          <a href="index.html#valuation">Value my startup</a>
+          <a href="index.html#how">How it works</a>
+        </nav>
+
+        <div class="nav-right">
+          <div class="menu" id="loginMenu">
+            <button class="menu-btn" id="loginBtn" aria-expanded="false" aria-haspopup="true">
+              Log in
+              <svg width="11" height="7" viewBox="0 0 12 8" fill="none" aria-hidden="true">
+                <path d="M1 1.5 6 6.5 11 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+            </button>
+            <div class="menu-panel" role="menu" aria-labelledby="loginBtn">
+              <a href="buyer-login.html" role="menuitem">Buyer portal <span class="tag">Acquirers</span></a>
+              <a href="seller-login.html" role="menuitem">Seller portal <span class="tag">Founders</span></a>
+              <a href="advisor-login.html" role="menuitem">Advisor desk <span class="tag">Partners</span></a>
+            </div>
+          </div>
+          <button class="burger" id="burger" aria-label="Open menu"
+            aria-expanded="false"><span></span><span></span><span></span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="page-hero-grid"></div>
+    <div class="wrap page-hero-in">
+      <div>
+        <p class="eyebrow" style="color:var(--buy)">Buy-side portal</p>
+        <h1>Find your next <em style="font-style:italic;font-weight:400">acquisition.</em></h1>
+        <p class="sub">Verified listings, real financials, no tyre-kickers. Every business here has cleared our initial
+          check — you see numbers only after an NDA.</p>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <b>1,250+</b>
+          <span>Active listings</span>
+        </div>
+        <div class="hero-stat">
+          <b>₹2 – 500 Cr</b>
+          <span>Deal size range</span>
+        </div>
+        <div class="hero-stat">
+          <b>18 sectors</b>
+          <span>Covered</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILTERS STRIP -->
+
+  <!-- DUAL TICKER TAPES (HERO BOTTOM) -->
+  <div class="tape" aria-label="Marquee Listing">
+    <div class="tape-in">
+      <div class="tape-label"><span class="pulse"></span>MARQUEE LISTINGS</div>
+      <div class="tape-view">
+        <div class="tape-track" id="tapeTrack"></div>
+      </div>
+    </div>
+  </div>
+  <div class="tape tape-closed" aria-label="Recently closed deals">
+    <div class="tape-in">
+      <div class="tape-label tape-label-closed"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"
+          aria-hidden="true">
+          <path d="M1 4.5 4 7.5 10 1" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>CLOSED DEALS</div>
+      <div class="tape-view">
+        <div class="tape-track tape-track-closed" id="tape2Track"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="filters-strip">
+    <div class="wrap filters-row">
+      <div class="filter-group">
+        <span class="filter-label">Sector</span>
+        <select class="filter-sel" id="filterSector">
+          <option>All sectors</option>
+          <option>B2B SaaS</option>
+          <option>D2C / Consumer</option>
+          <option>Fintech</option>
+          <option>Healthtech</option>
+          <option>Marketplace</option>
+          <option>Manufacturing</option>
+          <option>Services</option>
+          <option>Logistics</option>
+          <option>EdTech</option>
+        </select>
+      </div>
+      <div class="filter-divider"></div>
+      <div class="filter-group">
+        <span class="filter-label">Revenue</span>
+        <select class="filter-sel" id="filterRev">
+          <option>Any revenue</option>
+          <option>Under ₹5 Cr</option>
+          <option>₹5 – 25 Cr</option>
+          <option>₹25 – 100 Cr</option>
+          <option>₹100 Cr+</option>
+        </select>
+      </div>
+      <div class="filter-divider"></div>
+      <div class="filter-group">
+        <span class="filter-label">Stage</span>
+        <select class="filter-sel" id="filterStage">
+          <option>All stages</option>
+          <option>New listing</option>
+          <option>NDA stage</option>
+          <option>In diligence</option>
+          <option>Under LOI</option>
+        </select>
+      </div>
+      <div class="filter-divider"></div>
+      <div class="filter-group">
+        <span class="filter-label">City</span>
+        <select class="filter-sel" id="filterCity">
+          <option>All India</option>
+          <option>Bengaluru</option>
+          <option>Mumbai</option>
+          <option>Delhi NCR</option>
+          <option>Hyderabad</option>
+          <option>Pune</option>
+          <option>Chennai</option>
+          <option>Kolkata</option>
+          <option>Ahmedabad</option>
+        </select>
+      </div>
+      <div class="filter-search">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <circle cx="6.5" cy="6.5" r="5" stroke="#6B819A" stroke-width="1.4" />
+          <path d="m10.5 10.5 4 4" stroke="#6B819A" stroke-width="1.4" stroke-linecap="round" />
+        </svg>
+        <input type="search" id="searchInput" placeholder="Search by keyword…" aria-label="Search listings">
+      </div>
+      <span class="result-count" id="resultCount">127 listings</span>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <div class="wrap">
+      <div class="portal-layout">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+          <!-- Verify banner -->
+          <div class="verify-banner">
+            <div class="verify-icon">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+                <path d="M11 2 13.5 7.5H19l-4.5 3.5 1.5 5.5L11 13.5 6 16.5l1.5-5.5L3 7.5h5.5L11 2Z" stroke="#3B82F6"
+                  stroke-width="1.5" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div class="verify-text">
+              <h4>Get verified once</h4>
+              <p>Proof of funds unlocks full profiles and direct seller contact.</p>
+            </div>
+            <a class="btn btn-buy" href="#" style="padding:10px 18px;font-size:13px">Verify now →</a>
+          </div>
+
+          <!-- Sector filter -->
+          <div class="sidebar-card">
+            <h4>Sector</h4>
+            <div class="check-group">
+              <label class="check-item"><input type="checkbox" checked> B2B SaaS / Software <span
+                  class="check-badge">38</span></label>
+              <label class="check-item"><input type="checkbox"> D2C / Consumer brand <span
+                  class="check-badge">24</span></label>
+              <label class="check-item"><input type="checkbox"> Fintech / Lending <span
+                  class="check-badge">19</span></label>
+              <label class="check-item"><input type="checkbox"> Healthtech <span class="check-badge">16</span></label>
+              <label class="check-item"><input type="checkbox"> Manufacturing <span
+                  class="check-badge">14</span></label>
+              <label class="check-item"><input type="checkbox"> Logistics <span class="check-badge">11</span></label>
+              <label class="check-item"><input type="checkbox"> Services / Agency <span
+                  class="check-badge">9</span></label>
+              <label class="check-item"><input type="checkbox"> Marketplace <span class="check-badge">7</span></label>
+              <label class="check-item"><input type="checkbox"> EdTech <span class="check-badge">6</span></label>
+            </div>
+          </div>
+
+          <!-- Deal size -->
+          <div class="sidebar-card">
+            <h4>Enterprise value (₹ Cr)</h4>
+            <div class="range-group">
+              <div class="range-box">
+                <span class="range-lbl">MIN</span>
+                <input class="range-input" type="number" placeholder="0" id="minVal" min="0">
+                <span class="range-unit">Cr</span>
+              </div>
+              <span class="range-separator">—</span>
+              <div class="range-box">
+                <span class="range-lbl">MAX</span>
+                <input class="range-input" type="number" placeholder="500+" id="maxVal" min="0">
+                <span class="range-unit">Cr</span>
+              </div>
+            </div>
+            <div class="range-presets">
+              <button class="preset-chip" type="button" onclick="setValRange(0, 10)">Under ₹10 Cr</button>
+              <button class="preset-chip" type="button" onclick="setValRange(10, 50)">₹10–50 Cr</button>
+              <button class="preset-chip" type="button" onclick="setValRange(50, 200)">₹50–200 Cr</button>
+              <button class="preset-chip" type="button" onclick="setValRange(200, 1000)">₹200 Cr+</button>
+            </div>
+            <button class="btn btn-buy sidebar-apply" id="applyFilters">Apply filters</button>
+          </div>
+
+          <!-- Revenue -->
+          <div class="sidebar-card">
+            <h4>Annual revenue</h4>
+            <div class="check-group">
+              <label class="check-item"><input type="checkbox"> Under ₹5 Cr <span class="check-badge">22</span></label>
+              <label class="check-item"><input type="checkbox" checked> ₹5 – 25 Cr <span
+                  class="check-badge">48</span></label>
+              <label class="check-item"><input type="checkbox"> ₹25 – 100 Cr <span class="check-badge">35</span></label>
+              <label class="check-item"><input type="checkbox"> ₹100 Cr+ <span class="check-badge">12</span></label>
+            </div>
+          </div>
+
+          <!-- Stage -->
+          <div class="sidebar-card">
+            <h4>Deal stage</h4>
+            <div class="check-group">
+              <label class="check-item"><input type="checkbox" checked> New listing <span
+                  class="check-badge">41</span></label>
+              <label class="check-item"><input type="checkbox" checked> NDA stage <span
+                  class="check-badge">55</span></label>
+              <label class="check-item"><input type="checkbox"> In diligence <span class="check-badge">22</span></label>
+              <label class="check-item"><input type="checkbox"> Under LOI <span class="check-badge">9</span></label>
+            </div>
+          </div>
+        </aside>
+
+        <!-- LISTINGS -->
+        <div class="listings-main">
+          <div class="listings-header">
+            <h2 id="listingCountLabel">Showing 127 listings</h2>
+            <div class="sort-row">
+              <span class="sort-label">Sort</span>
+              <select class="sort-sel" id="sortSel">
+                <option>Newest first</option>
+                <option>Revenue (high → low)</option>
+                <option>Deal size (high → low)</option>
+                <option>Margin (high → low)</option>
+              </select>
+              <div class="view-toggle">
+                <button class="view-btn active" id="gridViewBtn" title="Grid view">
+                  <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+                    <rect x="1" y="1" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.4" />
+                    <rect x="8.5" y="1" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.4" />
+                    <rect x="1" y="8.5" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.4" />
+                    <rect x="8.5" y="8.5" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.4" />
+                  </svg>
+                </button>
+                <button class="view-btn" id="listViewBtn" title="List view">
+                  <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+                    <path d="M1 3h13M1 7.5h13M1 12h13" stroke="currentColor" stroke-width="1.4"
+                      stroke-linecap="round" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="listings-grid" id="listingsGrid">
+            <!-- Card 1: Featured -->
+            <a class="listing-card featured" href="listing-detail.html">
+              <div class="card-top">
+                <span class="card-badge badge-hot">4 buyers active</span>
+                <span class="featured-ribbon">Featured</span>
+              </div>
+              <p class="card-sector">B2B SaaS · Bengaluru</p>
+              <h3 class="card-title">HR automation platform serving 200+ SME clients</h3>
+              <p class="card-teaser">Cloud-based payroll, compliance and attendance SaaS with 94% retention, fully
+                founder-independent ops team in place. Profitable for 3 consecutive years.</p>
+              <div class="tag-list">
+                <span class="tag">Recurring rev.</span><span class="tag">Owned IP</span><span
+                  class="tag">Profitable</span>
+              </div>
+              <div class="card-metrics">
+                <div class="card-metric"><b>₹18 Cr</b><span>Revenue</span></div>
+                <div class="card-metric"><b>31%</b><span>EBITDA</span></div>
+                <div class="card-metric"><b>₹55–72 Cr</b><span>Asking price</span></div>
+              </div>
+              <div class="card-footer">
+                <span class="card-loc">
+                  <svg width="12" height="13" viewBox="0 0 12 14" fill="none">
+                    <path d="M6 1a5 5 0 0 1 5 5c0 3-5 7-5 7S1 9 1 6a5 5 0 0 1 5-5Z" stroke="#6B819A"
+                      stroke-width="1.3" />
+                    <circle cx="6" cy="6" r="1.5" stroke="#6B819A" stroke-width="1.3" />
+                  </svg>
+                  Bengaluru
+                </span>
+                <span class="card-nda">Sign NDA to unlock →</span>
+              </div>
+            </a>
+
+            <!-- Card 2 -->
+            <a class="listing-card" href="listing-detail.html">
+              <div class="card-top">
+                <span class="card-badge badge-new">New listing</span>
+              </div>
+              <p class="card-sector">D2C / Consumer · Jaipur</p>
+              <h3 class="card-title">Ayurvedic skincare brand with 2.4L+ active customers</h3>
+              <p class="card-teaser">Bootstrapped D2C brand, 84% repeat rate, strong Tier-2 presence. Listed on Myntra,
+                Nykaa and Amazon. No VC debt. Clean books.</p>
+              <div class="tag-list">
+                <span class="tag">D2C</span><span class="tag">Brand IP</span><span class="tag">Bootstrapped</span>
+              </div>
+              <div class="card-metrics">
+                <div class="card-metric"><b>₹9 Cr</b><span>Revenue</span></div>
+                <div class="card-metric"><b>18%</b><span>EBITDA</span></div>
+                <div class="card-metric"><b>₹12–17 Cr</b><span>Asking price</span></div>
+              </div>
+              <div class="card-footer">
+                <span class="card-loc">
+                  <svg width="12" height="13" viewBox="0 0 12 14" fill="none">
+                    <path d="M6 1a5 5 0 0 1 5 5c0 3-5 7-5 7S1 9 1 6a5 5 0 0 1 5-5Z" stroke="#6B819A"
+                      stroke-width="1.3" />
+                    <circle cx="6" cy="6" r="1.5" stroke="#6B819A" stroke-width="1.3" />
+                  </svg>
+                  Jaipur
+                </span>
+                <span class="card-nda">Sign NDA to unlock →</span>
+              </div>
+            </a>
+
+            <!-- Card 3 -->
+            <a class="listing-card" href="listing-detail.html">
+              <div class="card-top">
+                <span class="card-badge badge-loi">Under LOI</span>
+              </div>
+              <p class="card-sector">Logistics · Pune</p>
+              <h3 class="card-title">B2B last-mile delivery network across Maharashtra</h3>
+              <p class="card-teaser">Asset-light model, 1,200+ delivery partners, enterprise contracts with 3 major FMCG
+                clients. 6-year operating history with consistent EBITDA growth.</p>
+              <div class="tag-list">
+                <span class="tag">Enterprise contracts</span><span class="tag">Asset-light</span>
+              </div>
+              <div class="card-metrics">
+                <div class="card-metric"><b>₹44 Cr</b><span>Revenue</span></div>
+                <div class="card-metric"><b>11%</b><span>EBITDA</span></div>
+                <div class="card-metric"><b>₹42–58 Cr</b><span>Asking price</span></div>
+              </div>
+              <div class="card-footer">
+                <span class="card-loc">
+                  <svg width="12" height="13" viewBox="0 0 12 14" fill="none">
+                    <path d="M6 1a5 5 0 0 1 5 5c0 3-5 7-5 7S1 9 1 6a5 5 0 0 1 5-5Z" stroke="#6B819A"
+                      stroke-width="1.3" />
+                    <circle cx="6" cy="6" r="1.5" stroke="#6B819A" stroke-width="1.3" />
+                  </svg>
+                  Pune
+                </span>
+                <span class="card-nda" style="background:var(--brass);color:#fff">View teaser →</span>
+              </div>
+            </a>
+
+            <!-- Card 4 -->
+            <a class="listing-card" href="listing-detail.html">
+              <div class="card-top">
+                <span class="card-badge badge-hot">2 buyers shortlisted</span>
+              </div>
+              <p class="card-sector">Diagnostics / Healthtech · Hyderabad</p>
+              <h3 class="card-title">Pathology chain with 12 collection centres in AP & Telangana</h3>
+              <p class="card-teaser">NABL-accredited central lab, 380+ tests offered, strong insurance TPA empanelment.
+                Acquisition by a larger diagnostics chain or hospital group ideal.</p>
+              <div class="tag-list">
+                <span class="tag">NABL accredited</span><span class="tag">TPA empanelled</span><span
+                  class="tag">Physical asset</span>
+              </div>
+              <div class="card-metrics">
+                <div class="card-metric"><b>₹29 Cr</b><span>Revenue</span></div>
+                <div class="card-metric"><b>22%</b><span>EBITDA</span></div>
+                <div class="card-metric"><b>₹38–50 Cr</b><span>Asking price</span></div>
+              </div>
+              <div class="card-footer">
+                <span class="card-loc">
+                  <svg width="12" height="13" viewBox="0 0 12 14" fill="none">
+                    <path d="M6 1a5 5 0 0 1 5 5c0 3-5 7-5 7S1 9 1 6a5 5 0 0 1 5-5Z" stroke="#6B819A"
+                      stroke-width="1.3" />
+                    <circle cx="6" cy="6" r="1.5" stroke="#6B819A" stroke-width="1.3" />
+                  </svg>
+                  Hyderabad
+                </span>
+                <span class="card-nda">Sign NDA to unlock →</span>
+              </div>
+            </a>
+
+            <!-- Card 5 -->
+            <a class="listing-card" href="listing-detail.html">
+              <div class="card-top">
+                <span class="card-badge badge-new">New listing</span>
+              </div>
+              <p class="card-sector">Auto Components · Ludhiana</p>
+              <h3 class="card-title">Precision machining unit supplying OEMs in auto sector</h3>
+              <p class="card-teaser">ISO 9001 certified, 15,000 sq. ft. owned facility, direct supply contracts with 2
+                major two-wheeler OEMs. Proprietor seeking retirement exit.</p>
+              <div class="tag-list">
+                <span class="tag">OEM supplier</span><span class="tag">ISO 9001</span><span class="tag">Owned
+                  property</span>
+              </div>
+              <div class="card-metrics">
+                <div class="card-metric"><b>₹76 Cr</b><span>Revenue</span></div>
+                <div class="card-metric"><b>9%</b><span>EBITDA</span></div>
+                <div class="card-metric"><b>₹55–75 Cr</b><span>Asking price</span></div>
+              </div>
+              <div class="card-footer">
+                <span class="card-loc">
+                  <svg width="12" height="13" viewBox="0 0 12 14" fill="none">
+                    <path d="M6 1a5 5 0 0 1 5 5c0 3-5 7-5 7S1 9 1 6a5 5 0 0 1 5-5Z" stroke="#6B819A"
+                      stroke-width="1.3" />
+                    <circle cx="6" cy="6" r="1.5" stroke="#6B819A" stroke-width="1.3" />
+                  </svg>
+                  Ludhiana
+                </span>
+                <span class="card-nda">Sign NDA to unlock →</span>
+              </div>
+            </a>
+
+            <!-- Card 6 -->
+            <a class="listing-card" href="listing-detail.html">
+              <div class="card-top">
+                <span class="card-badge badge-new">New listing</span>
+              </div>
+              <p class="card-sector">EdTech · Noida</p>
+              <h3 class="card-title">K-12 learning platform with 85,000 active paid subscribers</h3>
+              <p class="card-teaser">India + MENA subscriber base, vernacular content in 6 languages, strong B2B school
+                partnership pipeline. Built on owned LMS infrastructure.</p>
+              <div class="tag-list">
+                <span class="tag">SaaS-like ARR</span><span class="tag">MENA presence</span><span class="tag">Owned
+                  LMS</span>
+              </div>
+              <div class="card-metrics">
+                <div class="card-metric"><b>₹13 Cr</b><span>Revenue</span></div>
+                <div class="card-metric"><b>14%</b><span>EBITDA</span></div>
+                <div class="card-metric"><b>₹20–28 Cr</b><span>Asking price</span></div>
+              </div>
+              <div class="card-footer">
+                <span class="card-loc">
+                  <svg width="12" height="13" viewBox="0 0 12 14" fill="none">
+                    <path d="M6 1a5 5 0 0 1 5 5c0 3-5 7-5 7S1 9 1 6a5 5 0 0 1 5-5Z" stroke="#6B819A"
+                      stroke-width="1.3" />
+                    <circle cx="6" cy="6" r="1.5" stroke="#6B819A" stroke-width="1.3" />
+                  </svg>
+                  Noida
+                </span>
+                <span class="card-nda">Sign NDA to unlock →</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Load more -->
+          <div class="load-more-wrap">
+            <button class="btn-load" id="loadMore">Load 12 more listings ↓</button>
+          </div>
+
+          <!-- Pagination -->
+          <div class="pagination">
+            <button class="page-btn nav-arrow">‹</button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <span style="color:var(--text-low);padding:0 4px">…</span>
+            <button class="page-btn">11</button>
+            <button class="page-btn nav-arrow">›</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand"><a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 28 28" fill="none"
+              aria-hidden="true">
+              <rect x="2.5" y="2.5" width="14" height="14" rx="4" stroke="#EDF3F0" stroke-width="2" />
+              <rect x="11.5" y="11.5" width="14" height="14" rx="4" fill="#2BC48F" fill-opacity=".14" stroke="#2BC48F"
+                stroke-width="2" />
+              <rect x="11.5" y="11.5" width="5" height="5" rx="1" fill="#2BC48F" />
+            </svg>BuyMyVenture</a>
+          <p>India&rsquo;s M&amp;A marketplace for founders, buyers and the advisors who get deals over the line.</p>
+        </div>
+        <div>
+          <h5>Solutions</h5>
+          <ul>
+            <li><a href="seller-portal.html">Sell a business</a></li>
+            <li><a href="buyer-portal.html">Buy a business</a></li>
+            <li><a href="index.html#valuation">Value your startup</a></li>
+            <li><a href="advisor-network.html">Advisor network</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Company</h5>
+          <ul>
+            <li><a href="index.html#about">About the firm</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="contact-us.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Legal</h5>
+          <ul>
+            <li><a href="#">Privacy policy</a></li>
+            <li><a href="#">Terms of service</a></li>
+            <li><a href="#">Confidentiality</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Log in</h5>
+          <ul>
+            <li><a href="seller-login.html">Seller portal</a></li>
+            <li><a href="buyer-login.html">Buyer portal</a></li>
+            <li><a href="advisor-login.html">Advisor desk</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bar"><span>&copy; 2026 BuyMyVenture. All rights reserved.</span><span><a href="#">Privacy</a>
+          &nbsp;&middot;&nbsp; <a href="#">Terms</a> &nbsp;&middot;&nbsp; <a href="#">Confidentiality policy</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ---------- login menu ---------- */
+      var menu = document.getElementById('loginMenu');
+      var loginBtn = document.getElementById('loginBtn');
+      if (menu && loginBtn) {
+        loginBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var open = menu.classList.toggle('open');
+          loginBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        document.addEventListener('click', function () {
+          menu.classList.remove('open');
+          loginBtn.setAttribute('aria-expanded', 'false');
+        });
+      }
+
+      /* ---------- mobile menu ---------- */
+      var burger = document.getElementById('burger');
+      if (burger) {
+        burger.addEventListener('click', function () {
+          var links = document.querySelector('.nav-links');
+          var shown = links.style.display === 'flex';
+          if (shown) { links.style.display = ''; }
+          else {
+            links.style.display = 'flex'; links.style.position = 'absolute';
+            links.style.top = '72px'; links.style.left = '0'; links.style.right = '0';
+            links.style.flexDirection = 'column'; links.style.alignItems = 'stretch';
+            links.style.background = '#0E1513'; links.style.padding = '12px';
+            links.style.borderBottom = '1px solid #1C2724'; links.style.margin = '0';
+          }
+          burger.setAttribute('aria-expanded', shown ? 'false' : 'true');
+        });
+      }
+      // View toggle
+      var gridBtn = document.getElementById('gridViewBtn');
+      var listBtn = document.getElementById('listViewBtn');
+      var grid = document.getElementById('listingsGrid');
+      gridBtn.addEventListener('click', function () {
+        grid.style.gridTemplateColumns = 'repeat(2, 1fr)';
+        gridBtn.classList.add('active');
+        listBtn.classList.remove('active');
+      });
+      listBtn.addEventListener('click', function () {
+        grid.style.gridTemplateColumns = '1fr';
+        listBtn.classList.add('active');
+        gridBtn.classList.remove('active');
+      });
+
+      // Load more animation
+      document.getElementById('loadMore').addEventListener('click', function () {
+        this.textContent = 'Loading…';
+        this.disabled = true;
+        setTimeout(function () {
+          var btn = document.getElementById('loadMore');
+          btn.textContent = 'Load 12 more listings ↓';
+          btn.disabled = false;
+        }, 1200);
+      });
+
+      // Pagination
+      document.querySelectorAll('.page-btn:not(.nav-arrow)').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.page-btn:not(.nav-arrow)').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+        });
+      });
+
+      // Search input live update
+      document.getElementById('searchInput').addEventListener('input', function () {
+        var count = Math.max(1, 127 - this.value.length * 4);
+        document.getElementById('resultCount').textContent = count + ' listings';
+        document.getElementById('listingCountLabel').textContent = 'Showing ' + count + ' listings';
+      });
+
+      // ---------- 30-Second Silent Timed Paywall Logic ----------
+      var isAuthenticated = sessionStorage.getItem('BuyMyVenture_buyer_authenticated') === 'true' ||
+        localStorage.getItem('BuyMyVenture_buyer_authenticated') === 'true';
+      var overlayElem = document.getElementById('paywallOverlay');
+
+      if (!isAuthenticated) {
+        setTimeout(function () {
+          if (overlayElem) {
+            overlayElem.classList.add('active');
+            document.body.style.overflow = 'hidden';
+          }
+        }, 30000);
+      }
+
+      // Intercept button & listing card clicks for unauthenticated users
+      document.addEventListener('click', function (e) {
+        var isAuth = sessionStorage.getItem('BuyMyVenture_buyer_authenticated') === 'true' ||
+          localStorage.getItem('BuyMyVenture_buyer_authenticated') === 'true' || sessionStorage.getItem('BuyMyVenture_buyer_user') !== null;
+
+        var targetNda = e.target.closest('.card-nda');
+        var targetCard = e.target.closest('.listing-card');
+
+        if (!isAuth) {
+          if ((targetNda || targetCard) && !e.target.closest('.paywall-modal, .nav, .menu-panel')) {
+            e.preventDefault();
+            e.stopPropagation();
+            if (overlayElem) {
+              overlayElem.classList.add('active');
+              document.body.style.overflow = 'hidden';
+            }
+          }
+          return;
+        }
+
+        if (targetNda && !e.target.closest('.paywall-modal, .nav, .menu-panel')) {
+          e.preventDefault();
+          e.stopPropagation();
+          window.location.href = 'checkout.html';
+        }
+      }, true);
+
+      window.handleModalLogin = function (e) {
+        e.preventDefault();
+        var btn = document.getElementById('modalSubmitBtn');
+        if (btn) { btn.textContent = 'Authenticating…'; btn.disabled = true; }
+        setTimeout(function () {
+          sessionStorage.setItem('BuyMyVenture_buyer_authenticated', 'true');
+          if (overlayElem) overlayElem.classList.remove('active');
+          document.body.style.overflow = '';
+        }, 700);
+      };
+
+      window.handleModalSSO = function (provider) {
+        var btn = document.getElementById('modalSubmitBtn');
+        if (btn) btn.textContent = 'Authenticating via ' + provider + '…';
+        setTimeout(function () {
+          sessionStorage.setItem('BuyMyVenture_buyer_authenticated', 'true');
+          if (overlayElem) overlayElem.classList.remove('active');
+          document.body.style.overflow = '';
+        }, 600);
+      };
+
+      window.toggleModalPass = function () {
+        var p = document.getElementById('modalPass');
+        if (p) p.type = p.type === 'password' ? 'text' : 'password';
+      };
+
+      window.setValRange = function (min, max) {
+        var minElem = document.getElementById('minVal');
+        var maxElem = document.getElementById('maxVal');
+        if (minElem) minElem.value = min;
+        if (maxElem) maxElem.value = max;
+        document.querySelectorAll('.preset-chip').forEach(function (chip) { chip.classList.remove('active'); });
+        if (window.event && window.event.target) window.event.target.classList.add('active');
+      };
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var mandates = [
+        { sec: 'B2B SaaS', city: 'Bengaluru', amt: '₹18–24 Cr', st: '4 buyers in diligence' },
+        { sec: 'Skincare D2C', city: 'Jaipur', amt: '₹6–9 Cr', st: 'NDA stage' },
+        { sec: 'Logistics', city: 'Pune', amt: '₹42–55 Cr', st: 'Term sheet issued' },
+        { sec: 'Diagnostics', city: 'Hyderabad', amt: '₹28–36 Cr', st: 'New listing' },
+        { sec: 'Auto components', city: 'Ludhiana', amt: '₹75–90 Cr', st: '2 buyers shortlisted' },
+        { sec: 'EdTech', city: 'Noida', amt: '₹12–16 Cr', st: 'Under LOI' },
+        { sec: 'Speciality foods', city: 'Kochi', amt: '₹9–14 Cr', st: 'NDA stage' },
+        { sec: 'IT services', city: 'Ahmedabad', amt: '₹33–41 Cr', st: 'Diligence' }
+      ];
+      var closedDeals = [
+        { sec: 'B2B SaaS', city: 'Bengaluru', amt: '₹68 Cr', mx: '3.8× rev', adv: 'Vertex Capital' },
+        { sec: 'D2C Skincare', city: 'Mumbai', amt: '₹24 Cr', mx: '2.1× rev', adv: 'G&K' },
+        { sec: 'Manufacturing', city: 'Pune', amt: '₹112 Cr', mx: '6.2× EBITDA', adv: 'Arjun Mehta' },
+        { sec: 'Fintech SaaS', city: 'Hyderabad', amt: '₹41 Cr', mx: '4.5× rev', adv: 'Primus' },
+        { sec: 'EdTech', city: 'Delhi NCR', amt: '₹19 Cr', mx: '2.9× rev', adv: 'Advisor' },
+        { sec: 'Healthcare SaaS', city: 'Chennai', amt: '₹56 Cr', mx: '5.1× rev', adv: 'P&N' },
+        { sec: 'Auto components', city: 'Ludhiana', amt: '₹87 Cr', mx: '7.0× EBITDA', adv: 'Adv.' },
+        { sec: 'Logistics tech', city: 'Ahmedabad', amt: '₹34 Cr', mx: '3.2× rev', adv: 'Vertex' }
+      ];
+      var track = document.getElementById('tapeTrack');
+      if (track) {
+        var html = mandates.map(function (m) {
+          return '<span class="tape-item"><b>' + m.sec + '</b> <span class="sep">&middot;</span> ' + m.city + ' <span class="sep">&middot;</span> <span class="amt">' + m.amt + '</span> <span class="st-live">' + m.st + '</span></span>';
+        }).join('');
+        track.innerHTML = html + html + html;
+      }
+      var track2 = document.getElementById('tape2Track');
+      if (track2) {
+        var html2 = closedDeals.map(function (c) {
+          return '<span class="tape-item tape-item-closed"><b>' + c.sec + '</b> <span class="sep">&middot;</span> ' + c.city + ' <span class="sep">&middot;</span> <span class="amt-closed">' + c.amt + '</span> <span class="st-gold">' + c.mx + '</span> <span class="adv-tag">via ' + c.adv + '</span></span>';
+        }).join('');
+        track2.innerHTML = html2 + html2 + html2;
+      }
+    })();
+  </script>
+
+
+
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var user = sessionStorage.getItem('BuyMyVenture_buyer_user');
+      if (user) {
+        var navLinks = document.querySelector('.nav-links');
+        var navRight = document.querySelector('.nav-right');
+
+        if (navLinks && navRight) {
+          navLinks.innerHTML = `
+          <a href="buyer-portal.html" class="active">Browse business</a>
+          <div class="menu" id="dealsMenu">
+            <button class="menu-btn" id="dealsBtn">My deals &#9662;</button>
+            <div class="menu-panel">
+              <a href="interest-shown.html" class="menu-link">Interest shown</a>
+              <a href="financials-receipts.html" class="menu-link">Financials Receipts</a>
+              <a href="loi-analysis.html" class="menu-link">LOI Analysis</a>
+              <a href="meeting-scheduled.html" class="menu-link">Meeting scheduled</a>
+              <a href="final-offer.html" class="menu-link">Final Offer</a>
+            </div>
+          </div>
+          <a href="#">Profile</a>
+          <a href="payment.html">Payment page</a>
+        `;
+          navRight.innerHTML = `
+          <div class="user-badge" style="display:flex;align-items:center;gap:8px;padding:6px 14px;background:rgba(255,255,255,0.1);border-radius:100px;color:#fff;font-size:14px;font-weight:500;cursor:pointer;" onclick="window.location.href='buyer-dashboard.html'">
+            <div class="user-avatar" style="width:24px;height:24px;background:#2BC48F;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;">` + user.charAt(0).toUpperCase() + `</div>
+            <span>` + user + `</span>
+          </div>
+        `;
+
+          var dealsMenu = document.getElementById('dealsMenu');
+          var dealsBtn = document.getElementById('dealsBtn');
+          if (dealsMenu && dealsBtn) {
+            dealsBtn.addEventListener('click', function (e) {
+              e.stopPropagation();
+              dealsMenu.classList.toggle('open');
+            });
+            document.addEventListener('click', function () {
+              dealsMenu.classList.remove('open');
+            });
+          }
+        }
+      }
+    });
+  </script>
+
+  <script src="toast.js"></script>
+
+  <!-- Dynamic Fullscreen Zoom -->
+  <script>
+    (function () {
+      function applyFullscreenZoom() {
+        if (window.innerWidth <= 1040) {
+          document.documentElement.style.zoom = '';
+          document.documentElement.style.height = '';
+          document.body.style.height = '';
+          document.body.style.minHeight = '';
+          return;
+        }
+        document.documentElement.style.zoom = '';
+        var h = window.innerHeight;
+        var targetHeight = 698;
+        var zoomFactor = Math.max(1, h / targetHeight);
+        zoomFactor = Math.min(zoomFactor, 1.6);
+        document.documentElement.style.zoom = zoomFactor;
+
+        // Prevent scrollbars on centered login pages
+        document.documentElement.style.height = 'auto';
+        document.body.style.height = 'auto';
+        document.body.style.minHeight = 'calc(100vh / ' + zoomFactor + ')';
+      }
+      window.addEventListener('resize', applyFullscreenZoom);
+      window.addEventListener('DOMContentLoaded', applyFullscreenZoom);
+      applyFullscreenZoom();
+    })();
+  </script>
+</body>
+
+
+
+</html>

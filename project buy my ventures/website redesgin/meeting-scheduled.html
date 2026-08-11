@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Buyer Dashboard | BuyMyVenture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --ink: #080C0B;
+      --ink-2: #0E1513;
+      --ink-3: #1C2724;
+      --ink-4: #2A3833;
+      --paper: #F5F7FA;
+      --paper-2: #FFFFFF;
+      --line: #DFE5EC;
+      --buy: #2BC48F;
+      --buy-deep: #1E9E72;
+      --sell: #3B82F6;
+      --text-hi: #EDF3F0;
+      --text-mid: #96A49E;
+      --text-low: #6B7873;
+      --text-dark: #0B1B2B;
+      --text-dark-mid: #4D6076;
+      --display: "Fraunces", Georgia, serif;
+      --body: "Inter", system-ui, -apple-system, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+      --wrap: 1200px;
+      --r-sm: 8px;
+      --r-md: 14px;
+      --r-lg: 20px;
+      --ease: cubic-bezier(.22, .61, .36, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--ink);
+      color: var(--text-hi);
+      font-family: var(--body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      margin: 0;
+      font-family: var(--display);
+      font-weight: 600;
+      letter-spacing: -.02em;
+      line-height: 1.08;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: var(--wrap);
+      margin-inline: auto;
+      padding-inline: 24px;
+    }
+
+    /* NAV */
+    .nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 100;
+      padding-top: 14px;
+    }
+
+    .nav-shell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 60px;
+      padding: 0 10px 0 20px;
+      background: rgba(14, 21, 19, .9);
+      backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid var(--ink-3);
+      border-radius: 14px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      font-size: 18px;
+      letter-spacing: -.03em;
+      color: #fff;
+    }
+
+    .logo-mark {
+      width: 24px;
+      height: 24px;
+      flex: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: 20px;
+    }
+
+    .nav-links>a,
+    .nav-links .menu-btn {
+      padding: 8px 13px;
+      border-radius: var(--r-sm);
+      font-size: 15px;
+      color: var(--text-mid);
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      transition: color .2s, background .2s;
+      font-family: inherit;
+    }
+
+    .nav-links>a:hover,
+    .nav-links .menu-btn:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, .07);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: auto;
+    }
+
+    .user-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 100px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .user-avatar {
+      width: 24px;
+      height: 24px;
+      background: var(--buy);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Dropdown */
+    .menu {
+      position: relative;
+    }
+
+    .menu-panel {
+      position: absolute;
+      left: 0;
+      top: calc(100% + 12px);
+      width: 220px;
+      background: var(--ink-2);
+      border: 1px solid var(--ink-3);
+      border-radius: var(--r-md);
+      padding: 7px;
+      box-shadow: 0 26px 50px -20px rgba(0, 0, 0, .75);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px);
+      transition: opacity .2s, transform .2s var(--ease), visibility .2s;
+      z-index: 1000;
+    }
+
+    .menu.open .menu-panel {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+    }
+
+    .menu-link {
+      display: flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 8px;
+      color: var(--text-hi);
+      font-size: 14px;
+      font-weight: 500;
+      transition: background .2s;
+    }
+
+    .menu-link:hover {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    /* DASHBOARD CONTENT */
+    .dashboard-hero {
+      background: var(--ink);
+      padding-top: 120px;
+      padding-bottom: 60px;
+      color: #fff;
+      text-align: center;
+    }
+
+    .dashboard-hero h1 {
+      font-size: 40px;
+      margin-bottom: 12px;
+    }
+
+    .dashboard-hero p {
+      font-size: 16px;
+      color: var(--text-mid);
+    }
+
+    .dashboard-content {
+      padding: 60px 0;
+      min-height: 50vh;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .dash-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--ink-4);
+      border-radius: var(--r-lg);
+      padding: 32px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    .dash-card:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .dash-card h3 {
+      font-family: var(--body);
+      font-size: 18px;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .dash-card p {
+      font-size: 14.5px;
+      color: var(--text-mid);
+    }
+
+    .dash-num {
+      font-family: var(--display);
+      font-size: 48px;
+      color: var(--sell);
+      margin-bottom: 16px;
+      line-height: 1;
+    }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-size: 80px 80px;
+      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      mask-image: radial-gradient(circle at center, black 30%, transparent 80%);
+      -webkit-mask-image: radial-gradient(circle at center, black 30%, transparent 80%);
+    }
+
+    .bg-glow {
+      position: fixed;
+      top: -20vh;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80vw;
+      height: 80vh;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.06) 0%, rgba(14, 21, 19, 0) 70%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* TABLE CSS */
+    .table-container {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--ink-4);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th {
+      padding: 16px 24px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-mid);
+      border-bottom: 1px solid var(--ink-4);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    td {
+      padding: 16px 24px;
+      font-size: 15px;
+      border-bottom: 1px solid var(--ink-4);
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 500;
+      font-family: var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .status-complete {
+      background: rgba(43, 196, 143, 0.15);
+      color: #2BC48F;
+      border: 1px solid rgba(43, 196, 143, 0.3);
+    }
+
+    .status-incomplete {
+      background: rgba(234, 179, 8, 0.15);
+      color: #EAB308;
+      border: 1px solid rgba(234, 179, 8, 0.3);
+    }
+
+    .action-btn {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 500;
+      background: var(--buy);
+      color: #fff;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+
+    .action-btn:hover {
+      background: var(--buy-deep);
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="wrap">
+      <div class="nav-shell">
+        <a class="logo" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="14" height="14" rx="4" stroke="#EDF3F0" stroke-width="2" />
+            <rect x="11.5" y="11.5" width="14" height="14" rx="4" fill="#2BC48F" fill-opacity=".14" stroke="#2BC48F"
+              stroke-width="2" />
+            <rect x="11.5" y="11.5" width="5" height="5" rx="1" fill="#2BC48F" />
+          </svg>BuyMyVenture
+        </a>
+
+        <div class="nav-links">
+          <a href="buyer-portal.html">Browse business</a>
+          <div class="menu" id="dealsMenu">
+            <button class="menu-btn" id="dealsBtn">My deals ▾</button>
+            <div class="menu-panel">
+              <a href="interest-shown.html" class="menu-link">Interest shown</a>
+              <a href="financials-receipts.html" class="menu-link">Financials Receipts</a>
+              <a href="loi-analysis.html" class="menu-link">LOI Analysis</a>
+              <a href="meeting-scheduled.html" class="menu-link">Meeting scheduled</a>
+              <a href="final-offer.html" class="menu-link">Final Offer</a>
+            </div>
+          </div>
+          <a href="#">Profile</a>
+          <a href="payment.html">Payment page</a>
+        </div>
+
+        <div class="nav-right">
+          <div class="user-badge">
+            <div class="user-avatar" id="navAvatar">B</div>
+            <span id="navUsername">Buyer</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+
+  <section class="dashboard-hero" style="padding-top: 120px; padding-bottom: 40px;">
+    <div class="wrap">
+      <h1>Meeting Scheduled</h1>
+      <p>View your past transactions and complete pending payments.</p>
+    </div>
+  </section>
+
+  <section class="dashboard-content" style="padding-top: 20px;">
+    <div class="wrap">
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Listing Name</th>
+              <th>Meeting Date & Time</th>
+              <th>Host</th>
+              <th>Status</th>
+              <th>Meeting Link</th>
+            </tr>
+        </thead>
+          <tbody>
+            <tr>
+              <td style="font-weight: 500; color: #fff;">SaaS platform in LegalTech</td>
+              <td>Aug 10, 2026 @ 2:00 PM EST</td>
+              <td style="font-family: var(--mono); color: var(--text-mid);">Seller</td>
+              <td><span class="status-badge status-incomplete">Upcoming</span></td>
+              <td><a href="#" class="action-btn">Join Zoom</a></td>
+            </tr>
+        </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+
+  <script>
+    (function () {
+      "use strict";
+
+      // Load username from session
+      var user = sessionStorage.getItem('BuyMyVenture_buyer_user');
+      if (user) {
+        var heroUser = document.getElementById('heroUsername');
+        if (heroUser) heroUser.textContent = user;
+
+        var navRight = document.querySelector('.nav-right');
+        if (navRight) {
+          navRight.innerHTML = `
+            <div class="user-badge" style="display:flex;align-items:center;gap:8px;padding:6px 14px;background:rgba(255,255,255,0.1);border-radius:100px;color:#fff;font-size:14px;font-weight:500;cursor:pointer;" onclick="window.location.href='buyer-dashboard.html'">
+              <div class="user-avatar" style="width:24px;height:24px;background:#2BC48F;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#fff;">` + user.charAt(0).toUpperCase() + `</div>
+              <span>` + user + `</span>
+            </div>
+          `;
+        }
+      }
+
+      // Dropdown toggle
+      var menu = document.getElementById('dealsMenu');
+      var btn = document.getElementById('dealsBtn');
+      if (menu && btn) {
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          menu.classList.toggle('open');
+        });
+        document.addEventListener('click', function () {
+          menu.classList.remove('open');
+        });
+      }
+    })();
+  </script>
+  <script src="toast.js"></script>
+
+  <!-- Dynamic Fullscreen Zoom -->
+  <script>
+    (function() {
+      function applyFullscreenZoom() {
+        if (window.innerWidth <= 1040) {
+          document.documentElement.style.zoom = '';
+          document.documentElement.style.height = '';
+          document.body.style.height = '';
+          document.body.style.minHeight = '';
+          return;
+        }
+        document.documentElement.style.zoom = '';
+        var h = window.innerHeight;
+        var targetHeight = 698; 
+        var zoomFactor = Math.max(1, h / targetHeight);
+        zoomFactor = Math.min(zoomFactor, 1.6);
+        document.documentElement.style.zoom = zoomFactor;
+        
+        // Prevent scrollbars on centered login pages
+        document.documentElement.style.height = 'auto';
+        document.body.style.height = 'auto';
+        document.body.style.minHeight = 'calc(100vh / ' + zoomFactor + ')';
+      }
+      window.addEventListener('resize', applyFullscreenZoom);
+      window.addEventListener('DOMContentLoaded', applyFullscreenZoom);
+      applyFullscreenZoom();
+    })();
+  </script>
+</body>
+
+
+</html>

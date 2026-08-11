@@ -1,0 +1,2007 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Valuation Engine & Benchmark Report — BuyMyVenture</title>
+  <meta name="description"
+    content="Calculate your startup's indicative valuation, benchmark against 450+ closed Indian M&A deals, and unlock value-driver insights." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Instrument+Sans:ital,wght@0,400..700;1,400..600&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --ink: #07121F;
+      --ink-2: #0C1D31;
+      --ink-3: #16304B;
+      --paper: #F5F7FA;
+      --paper-2: #FFFFFF;
+      --line: #DFE5EC;
+      --buy: #3B82F6;
+      --buy-deep: #1D4ED8;
+      --sell: #12A87A;
+      --sell-deep: #0B7A57;
+      --brass: #E0B15C;
+      --text-hi: #EAF1F8;
+      --text-mid: #9DB0C4;
+      --text-low: #6B819A;
+      --text-dark: #0B1B2B;
+      --text-dark-mid: #4D6076;
+      --display: "Fraunces", Georgia, serif;
+      --body: "Instrument Sans", system-ui, -apple-system, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+      --wrap: 1180px;
+      --r-sm: 8px;
+      --r-md: 14px;
+      --r-lg: 20px;
+      --ease: cubic-bezier(.22, .61, .36, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--text-dark);
+      font-family: var(--body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+      color: inherit
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      margin: 0;
+      font-family: var(--display);
+      font-weight: 600;
+      letter-spacing: -.02em;
+      line-height: 1.1
+    }
+
+    p {
+      margin: 0
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--brass);
+      outline-offset: 3px;
+      border-radius: 4px
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: var(--wrap);
+      margin-inline: auto;
+      padding-inline: 24px
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--text-low)
+    }
+
+    .section {
+      padding-block: clamp(64px, 7.5vw, 100px)
+    }
+
+    /* NAV */
+    .nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 100;
+      background: rgba(7, 18, 31, .92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--ink-3)
+    }
+
+    .nav-in {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      height: 72px
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      letter-spacing: -.03em;
+      font-size: 18px;
+      color: #fff;
+      
+    }
+
+    .logo-mark {
+      width: 26px;
+      height: 26px;
+      flex: none
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: auto
+    }
+
+    .nav-links a {
+      padding: 9px 13px;
+      border-radius: var(--r-sm);
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--text-mid);
+      transition: color .2s, background .2s
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #fff;
+      background: rgba(255, 255, 255, .07)
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: 14px
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 11px 20px;
+      border-radius: 100px;
+      border: 1px solid transparent;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform .18s var(--ease), background .2s, border-color .2s, box-shadow .2s
+    }
+
+    .btn:hover {
+      transform: translateY(-1px)
+    }
+
+    .btn-ghost {
+      border-color: var(--ink-3);
+      color: var(--text-hi);
+      background: transparent
+    }
+
+    .btn-ghost:hover {
+      border-color: #2E5477;
+      background: rgba(255, 255, 255, .05)
+    }
+
+    .btn-brass {
+      background: var(--brass);
+      color: var(--ink);
+      font-weight: 700
+    }
+
+    .btn-brass:hover {
+      background: #E9C076;
+      transform: translateY(-1px)
+    }
+
+    .btn-sell {
+      background: var(--sell);
+      color: #fff
+    }
+
+    .btn-sell:hover {
+      background: var(--sell-deep)
+    }
+
+    .btn-buy {
+      background: var(--buy);
+      color: #fff
+    }
+
+    .btn-buy:hover {
+      background: var(--buy-deep)
+    }
+
+    /* login menu */
+    .menu {
+      position: relative
+    }
+
+    .menu-panel {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 12px);
+      width: 250px;
+      background: var(--ink-2);
+      border: 1px solid var(--ink-3);
+      border-radius: var(--r-md);
+      padding: 7px;
+      box-shadow: 0 26px 50px -20px rgba(0, 0, 0, .75);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px);
+      transition: opacity .2s, transform .2s var(--ease), visibility .2s;
+      z-index: 1000
+    }
+
+    .menu.open .menu-panel {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0)
+    }
+
+    .menu-panel a { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 9px; font-size: 15px; color: #EDF3F0; font-family: "Inter", sans-serif; font-weight: 400; text-decoration: none; }
+
+    .menu-panel a:hover { background: rgba(255, 255, 255, .06); }
+
+    .menu-panel .tag { font-size: 12px; color: #6B7873; font-family: inherit; background: transparent; border: none; letter-spacing: normal; padding: 0; text-transform: none; }
+
+    .menu-sep {
+      height: 1px;
+      background: var(--ink-3);
+      margin: 7px 10px
+    }
+
+    .burger {
+      display: none;
+      margin-left: auto;
+      background: none;
+      border: 0;
+      padding: 10px;
+      cursor: pointer
+    }
+
+    .burger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: #fff;
+      border-radius: 2px
+    }
+
+    .burger span+span {
+      margin-top: 5px
+    }
+
+    @media(max-width:1020px) {
+      .nav-links {
+        display: none
+      }
+
+      .burger {
+        display: block
+      }
+
+      .nav-cta {
+        margin-left: 0
+      }
+    }
+
+    /* ── TICKER TAPE ── */
+    .ticker-tape {
+      width: 100%;
+      overflow: hidden;
+      background: var(--ink);
+      border-bottom: 1px solid var(--ink-3);
+      position: relative;
+      z-index: 10
+    }
+
+    .ticker-tape.tape-2 {
+      background: rgba(6, 14, 25, .97);
+      border-top: 1px solid var(--ink-3);
+      border-bottom: none
+    }
+
+    .ticker-tape::before,
+    .ticker-tape::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 120px;
+      z-index: 2;
+      pointer-events: none
+    }
+
+    .ticker-tape::before {
+      left: 0;
+      background: linear-gradient(90deg, var(--ink), transparent)
+    }
+
+    .ticker-tape::after {
+      right: 0;
+      background: linear-gradient(-90deg, var(--ink), transparent)
+    }
+
+    .ticker-tape.tape-2::before {
+      background: linear-gradient(90deg, rgba(6, 14, 25, .97), transparent)
+    }
+
+    .ticker-tape.tape-2::after {
+      background: linear-gradient(-90deg, rgba(6, 14, 25, .97), transparent)
+    }
+
+    .ticker-label {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      padding: 0 18px;
+      background: var(--sell);
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: #fff;
+      font-weight: 600;
+      white-space: nowrap
+    }
+
+    .tape-2 .ticker-label {
+      background: rgba(224, 177, 92, .85);
+      color: rgba(7, 18, 31, .95)
+    }
+
+    .ticker-label::after {
+      content: "";
+      position: absolute;
+      right: -12px;
+      top: 0;
+      bottom: 0;
+      width: 13px;
+      background: inherit;
+      clip-path: polygon(0 0, 0 100%, 100% 50%)
+    }
+
+    .ticker-track {
+      display: flex;
+      gap: 0;
+      padding-left: 140px;
+      will-change: transform
+    }
+
+    .ticker-tape .ticker-track {
+      animation: tickLeft 50s linear infinite
+    }
+
+    .ticker-tape.tape-2 .ticker-track {
+      animation: tickRight 58s linear infinite;
+      flex-direction: row-reverse
+    }
+
+    @keyframes tickLeft {
+      from {
+        transform: translateX(0)
+      }
+
+      to {
+        transform: translateX(-50%)
+      }
+    }
+
+    @keyframes tickRight {
+      from {
+        transform: translateX(0)
+      }
+
+      to {
+        transform: translateX(50%)
+      }
+    }
+
+    .ticker-tape:hover .ticker-track {
+      animation-play-state: paused
+    }
+
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0;
+      white-space: nowrap;
+      padding: 0 8px
+    }
+
+    .ti-sep {
+      color: var(--ink-3);
+      margin: 0 6px;
+      font-family: var(--mono);
+      font-size: 13px
+    }
+
+    .ti-sector {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--text-low);
+      margin-right: 8px
+    }
+
+    .ti-city {
+      font-size: 11.5px;
+      color: var(--text-mid);
+      margin-right: 6px
+    }
+
+    .ti-price {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--sell);
+      margin-right: 6px
+    }
+
+    .tape-2 .ti-price {
+      color: var(--brass)
+    }
+
+    .ti-badge {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 500
+    }
+
+    .badge-nda {
+      background: rgba(59, 130, 246, .15);
+      color: #93C5FD;
+      border: 1px solid rgba(59, 130, 246, .25)
+    }
+
+    .badge-closed {
+      background: rgba(99, 102, 241, .12);
+      color: #A5B4FC;
+      border: 1px solid rgba(99, 102, 241, .28)
+    }
+
+    /* PAGE HERO */
+    .page-hero {
+      background: var(--ink);
+      padding-top: 116px;
+      padding-bottom: 64px;
+      position: relative;
+      overflow: hidden;
+      color: var(--text-hi)
+    }
+
+    .page-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(850px 450px at 50% 0%, rgba(224, 177, 92, .18), transparent 68%), radial-gradient(600px 300px at 85% 60%, rgba(59, 130, 246, .12), transparent 60%);
+      pointer-events: none
+    }
+
+    .page-hero-grid {
+      position: absolute;
+      inset: 0;
+      opacity: .3;
+      background-image: linear-gradient(rgba(255, 255, 255, .028) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .028) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(ellipse 90% 80% at 50% 50%, #000 30%, transparent 80%)
+    }
+
+    .hero-in {
+      position: relative;
+      text-align: center;
+      max-width: 820px;
+      margin-inline: auto
+    }
+
+    .hero-in h1 {
+      font-size: clamp(36px, 5.2vw, 60px);
+      color: #fff;
+      margin-top: 16px
+    }
+
+    .hero-in p {
+      font-size: 17.5px;
+      color: var(--text-mid);
+      max-width: 58ch;
+      margin: 18px auto 0;
+      line-height: 1.65
+    }
+
+    /* MAIN CALCULATOR SECTION */
+    .calc-section {
+      padding-block: 54px;
+      background: var(--paper)
+    }
+
+    .calc-layout {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 36px;
+      align-items: start
+    }
+
+    .calc-card {
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 32px;
+      box-shadow: 0 12px 36px -18px rgba(7, 18, 31, .08)
+    }
+
+    .calc-card h3 {
+      font-size: 22px;
+      color: var(--text-dark);
+      margin-bottom: 6px
+    }
+
+    .calc-card p.sub {
+      font-size: 14px;
+      color: var(--text-dark-mid);
+      margin-bottom: 24px
+    }
+
+    .form-group {
+      margin-bottom: 22px
+    }
+
+    .form-group label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 8px
+    }
+
+    .form-group label .val-badge {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--buy-deep);
+      font-weight: 600
+    }
+
+    select.input-sel {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      font-size: 14.5px;
+      color: var(--text-dark);
+      cursor: pointer;
+      outline: none;
+      transition: border-color .2s
+    }
+
+    select.input-sel:focus {
+      border-color: var(--buy)
+    }
+
+    input[type=range].range-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 6px;
+      background: linear-gradient(90deg, var(--brass) var(--fill, 35%), var(--line) var(--fill, 35%));
+      cursor: pointer;
+      outline: none;
+    }
+
+    input[type=range].range-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #fff;
+      border: 4px solid var(--brass);
+      cursor: grab;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, .18);
+    }
+
+    .chip-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px
+    }
+
+    .chip-btn {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--line);
+      background: var(--paper);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-dark-mid);
+      cursor: pointer;
+      text-align: center;
+      transition: all .2s
+    }
+
+    .chip-btn.active {
+      border-color: var(--brass);
+      background: rgba(224, 177, 92, .12);
+      color: var(--text-dark);
+      font-weight: 600
+    }
+
+    /* DISPLAY RESULT CARD */
+    .result-card {
+      background: var(--ink);
+      color: #fff;
+      border-radius: var(--r-lg);
+      padding: 32px;
+      position: sticky;
+      top: 92px;
+      border: 1px solid var(--ink-3);
+      box-shadow: 0 24px 60px -20px rgba(7, 18, 31, .6)
+    }
+
+    .result-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--ink-3)
+    }
+
+    .result-header span {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--brass)
+    }
+
+    .result-header b {
+      font-size: 13px;
+      color: var(--text-low);
+      font-weight: 400
+    }
+
+    .result-main {
+      margin-top: 24px;
+      text-align: center
+    }
+
+    .result-tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--sell);
+      background: rgba(18, 168, 122, .12);
+      padding: 4px 12px;
+      border-radius: 100px;
+      margin-bottom: 12px
+    }
+
+    .result-val {
+      font-family: var(--display);
+      font-size: clamp(32px, 3.8vw, 48px);
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -.03em
+    }
+
+    .result-val span {
+      color: var(--brass)
+    }
+
+    .result-sub {
+      font-size: 13.5px;
+      color: var(--text-mid);
+      margin-top: 6px
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--ink-3)
+    }
+
+    .metric-box {
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid var(--ink-3);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center
+    }
+
+    .metric-box span {
+      display: block;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--text-low)
+    }
+
+    .metric-box b {
+      display: block;
+      font-family: var(--mono);
+      font-size: 18px;
+      color: #fff;
+      margin-top: 4px
+    }
+
+    .action-block {
+      margin-top: 28px
+    }
+
+    .action-block .btn {
+      width: 100%;
+      padding: 14px;
+      font-size: 15px;
+      margin-bottom: 10px
+    }
+
+    .action-note {
+      font-size: 12px;
+      color: var(--text-low);
+      text-align: center;
+      line-height: 1.5
+    }
+
+    /* ============================================================
+   BuyMyVenture Valuation Engine — Theme Unified
+   ============================================================ */
+    .engine-shell {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--ink-3, #16304B);
+      border: 1px solid var(--ink-3, #16304B);
+      border-radius: var(--r-lg, 16px);
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .engine-pane {
+      background: var(--ink-2, #0C1D31);
+      padding: 26px 24px;
+    }
+
+    .engine-pane.out {
+      background: #081524;
+    }
+
+    .engine-lbl {
+      font-family: var(--mono, "IBM Plex Mono", monospace);
+      font-size: 10.5px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--text-low, #6B819A);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .engine-fld {
+      margin-bottom: 20px;
+    }
+
+    .engine-fld:last-child {
+      margin-bottom: 0;
+    }
+
+    .engine-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 7px;
+    }
+
+    .engine-row .engine-lbl {
+      margin: 0;
+    }
+
+    .engine-val {
+      font-family: var(--mono, "IBM Plex Mono", monospace);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--sell, #12A87A);
+    }
+
+    .engine-fld input[type=range] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--ink-3, #16304B);
+      outline: none;
+      margin: 6px 0 2px;
+      cursor: pointer;
+    }
+
+    .engine-fld input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid var(--ink-2, #0C1D31);
+      box-shadow: 0 0 0 1px var(--ink-3, #16304B);
+      cursor: grab;
+    }
+
+    .engine-hint {
+      font-size: 12px;
+      color: var(--text-low, #6B819A);
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+
+    .engine-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .engine-chip {
+      font: inherit;
+      font-size: 12.5px;
+      color: var(--text-mid, #9DB0C4);
+      background: transparent;
+      border: 1px solid var(--ink-3, #16304B);
+      border-radius: 999px;
+      padding: 5px 12px;
+      cursor: pointer;
+      transition: .16s ease;
+    }
+
+    .engine-chip:hover {
+      border-color: #2E5477;
+      color: #fff;
+    }
+
+    .engine-chip[aria-pressed=true].good {
+      background: rgba(18, 168, 122, .14);
+      border-color: var(--sell, #12A87A);
+      color: var(--sell, #12A87A);
+    }
+
+    .engine-chip[aria-pressed=true].bad {
+      background: rgba(226, 112, 91, .14);
+      border-color: #E2705B;
+      color: #F0A594;
+    }
+
+    .engine-headline {
+      font-family: var(--display, "Fraunces", serif);
+      font-weight: 600;
+      letter-spacing: -.03em;
+      line-height: 1.05;
+      font-size: clamp(1.9rem, 3.8vw, 3rem);
+      margin: 10px 0 6px;
+      color: #fff;
+    }
+
+    .engine-headline .dash {
+      color: var(--text-low, #6B819A);
+      font-weight: 300;
+      margin: 0 .1em;
+    }
+
+    .engine-assets {
+      font-size: 12.5px;
+      color: var(--text-low, #6B819A);
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    .ruler {
+      margin: 24px 0 4px;
+    }
+
+    .ruler-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+    }
+
+    .ruler-top .cls {
+      font-family: var(--mono, "IBM Plex Mono", monospace);
+      font-size: 10px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--sell, #12A87A);
+      border: 1px solid rgba(18, 168, 122, .3);
+      border-radius: 4px;
+      padding: 2px 7px;
+    }
+
+    .track {
+      position: relative;
+      height: 32px;
+      border-left: 1px solid var(--ink-3, #16304B);
+      border-right: 1px solid var(--ink-3, #16304B);
+    }
+
+    .track::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 15px;
+      height: 1px;
+      background: var(--ink-3, #16304B);
+    }
+
+    .fill {
+      position: absolute;
+      top: 14px;
+      height: 3px;
+      border-radius: 2px;
+      left: 0;
+      background: linear-gradient(90deg, #0B7A57, #12A87A);
+      transition: width .38s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .tick {
+      position: absolute;
+      top: 7px;
+      width: 1px;
+      height: 16px;
+      background: var(--text-low, #6B819A);
+      opacity: .65;
+    }
+
+    .tick.base {
+      background: var(--text-mid, #9DB0C4);
+      opacity: .9;
+    }
+
+    .tick.base::after {
+      content: "base";
+      position: absolute;
+      top: 19px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--mono, "IBM Plex Mono", monospace);
+      font-size: 9px;
+      letter-spacing: .06em;
+      color: var(--text-low, #6B819A);
+    }
+
+    .marker {
+      position: absolute;
+      top: 8px;
+      width: 2px;
+      height: 15px;
+      background: var(--sell, #12A87A);
+      box-shadow: 0 0 12px 2px rgba(18, 168, 122, .4);
+      transition: left .38s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .marker span {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--mono, "IBM Plex Mono", monospace);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--sell, #12A87A);
+      white-space: nowrap;
+    }
+
+    .ends {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 4px;
+      font-family: var(--mono, "IBM Plex Mono", monospace);
+      font-size: 10.5px;
+      color: var(--text-low, #6B819A);
+    }
+
+    .engine-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 24px;
+      border-top: 1px solid var(--ink-3, #16304B);
+      padding-top: 18px;
+    }
+
+    .engine-stat .engine-lbl {
+      margin-bottom: 4px;
+    }
+
+    .engine-stat b {
+      font-family: var(--display, "Fraunces", serif);
+      font-size: 19px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .engine-stat b.high {
+      color: var(--sell, #12A87A);
+    }
+
+    .engine-stat b.medium {
+      color: var(--brass, #E0B15C);
+    }
+
+    .engine-stat b.low {
+      color: #E2705B;
+    }
+
+    .engine-notes {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .engine-note {
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--text-mid, #9DB0C4);
+      border-left: 2px solid var(--ink-3, #16304B);
+      padding: 2px 0 2px 10px;
+    }
+
+    .engine-drawer {
+      border: 1px solid var(--ink-3, #16304B);
+      border-radius: var(--r-md, 14px);
+      margin-top: 16px;
+      background: var(--ink-2, #0C1D31);
+    }
+
+    .engine-drawer summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--display, "Fraunces", serif);
+      font-weight: 500;
+      font-size: 15px;
+      color: #fff;
+    }
+
+    .engine-drawer summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .engine-drawer summary::after {
+      content: "+";
+      margin-left: auto;
+      color: var(--text-low, #6B819A);
+      font-family: var(--mono, "IBM Plex Mono", monospace);
+      font-size: 16px;
+    }
+
+    .engine-drawer[open] summary::after {
+      content: "–";
+    }
+
+    .engine-ledger {
+      padding: 0 20px 18px;
+    }
+
+    .lrow {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 14px;
+      align-items: baseline;
+      padding: 10px 0;
+      border-top: 1px solid var(--ink-3, #16304B);
+    }
+
+    .lrow .nm {
+      font-size: 13.5px;
+      color: #fff;
+    }
+
+    .lrow .nt {
+      grid-column: 1/-1;
+      font-size: 12px;
+      color: var(--text-low, #6B819A);
+      line-height: 1.5;
+      margin-top: -4px;
+      max-width: 68ch;
+    }
+
+    .lrow .fx {
+      font-family: var(--mono, "IBM Plex Mono", monospace);
+      font-size: 12px;
+      color: var(--text-mid, #9DB0C4);
+    }
+
+    .lrow .fx.up {
+      color: var(--sell, #12A87A);
+    }
+
+    .lrow .fx.dn {
+      color: #F0A594;
+    }
+
+    .lrow .rn {
+      font-family: var(--mono, "IBM Plex Mono", monospace);
+      font-size: 12px;
+      font-weight: 600;
+      min-width: 60px;
+      text-align: right;
+      color: #fff;
+    }
+
+    .lrow.head {
+      border-top: none;
+      color: var(--text-low, #6B819A);
+    }
+
+    .lrow.tot {
+      border-top: 1px solid var(--ink-3, #16304B);
+    }
+
+    .lrow.tot .nm,
+    .lrow.tot .rn {
+      font-weight: 600;
+    }
+
+    .railnote {
+      font-size: 12px;
+      color: var(--brass, #E0B15C);
+      margin-top: 10px;
+    }
+
+    /* BENCHMARK TABLE SECTION */
+    .table-section {
+      background: var(--paper-2);
+      border-block: 1px solid var(--line)
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      margin-top: 32px
+    }
+
+    .bench-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+      text-align: left
+    }
+
+    .bench-table th {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--text-low);
+      padding: 14px 18px;
+      border-bottom: 2px solid var(--line);
+      background: var(--paper)
+    }
+
+    .bench-table td {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--line);
+      color: var(--text-dark-mid)
+    }
+
+    .bench-table td.sec-name {
+      font-weight: 600;
+      color: var(--text-dark)
+    }
+
+    .bench-table td.mult-val {
+      font-family: var(--mono);
+      font-weight: 600;
+      color: var(--sell-deep)
+    }
+
+    .bench-table tr:hover td {
+      background: rgba(245, 247, 250, .7)
+    }
+
+    /* LEVERS / GAP CARDS */
+    .levers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 40px
+    }
+
+    .lever-card {
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      padding: 26px;
+      transition: transform .2s, box-shadow .2s
+    }
+
+    .lever-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 32px -16px rgba(7, 18, 31, .1)
+    }
+
+    .lever-num {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--brass);
+      font-weight: 600;
+      margin-bottom: 10px;
+      letter-spacing: .1em
+    }
+
+    .lever-card h4 {
+      font-size: 18px;
+      margin-bottom: 8px;
+      color: var(--text-dark)
+    }
+
+    .lever-card p {
+      font-size: 14px;
+      color: var(--text-dark-mid);
+      line-height: 1.6
+    }
+
+    /* FOOTER */
+    .foot {
+      background: #050D17;
+      color: var(--text-mid);
+      padding-block: 56px 30px;
+      border-top: 1px solid var(--ink-3)
+    }
+
+    .foot-grid {
+      display: grid;
+      grid-template-columns: 1.6fr repeat(4, 1fr);
+      gap: 38px
+    }
+
+    .foot-brand p {
+      margin-top: 16px;
+      font-size: 14px;
+      max-width: 30ch;
+      line-height: 1.6
+    }
+
+    .foot h5 {
+      font-family: var(--body);
+      font-size: 11px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--text-low);
+      margin: 0 0 14px;
+      font-weight: 600
+    }
+
+    .foot ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px
+    }
+
+    .foot ul a {
+      font-size: 14px;
+      transition: color .2s
+    }
+
+    .foot ul a:hover {
+      color: #fff
+    }
+
+    .foot-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 46px;
+      padding-top: 22px;
+      border-top: 1px solid var(--ink-3);
+      font-size: 13px;
+      color: var(--text-low)
+    }
+
+    @media(max-width:1020px) {
+      .calc-layout {
+        grid-template-columns: 1fr
+      }
+
+      .levers-grid {
+        grid-template-columns: 1fr
+      }
+
+      .foot-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+    <!-- ══════════ BULLETPROOF NAV ══════════ -->
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <div class="nav-shell">
+        <a class="logo" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="14" height="14" rx="4" stroke="#EDF3F0" stroke-width="2" />
+            <rect x="11.5" y="11.5" width="14" height="14" rx="4" fill="#2BC48F" fill-opacity=".14" stroke="#2BC48F" stroke-width="2" />
+            <rect x="11.5" y="11.5" width="5" height="5" rx="1" fill="#2BC48F" />
+          </svg>
+          BuyMyVenture
+        </a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Primary">
+          <a href="buyer-portal.html">Browse businesses</a>
+          <a href="seller-portal.html">List your business</a>
+          <a href="advisor-network.html">Advisors</a>
+          <a href="index.html#valuation">Value my startup</a>
+          <a href="index.html#how">How it works</a>
+        </nav>
+
+        <div class="nav-right">
+          <div class="menu" id="loginMenu">
+            <button class="menu-btn" id="loginBtn" aria-expanded="false" aria-haspopup="true">
+              Log in
+              <svg width="11" height="7" viewBox="0 0 12 8" fill="none" aria-hidden="true">
+                <path d="M1 1.5 6 6.5 11 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+            </button>
+            <div class="menu-panel" role="menu" aria-labelledby="loginBtn">
+              <a href="buyer-login.html" role="menuitem">Buyer portal <span class="tag">Acquirers</span></a>
+              <a href="seller-login.html" role="menuitem">Seller portal <span class="tag">Founders</span></a>
+              <a href="advisor-login.html" role="menuitem">Advisor desk <span class="tag">Partners</span></a>
+            </div>
+          </div>
+          <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="page-hero-grid"></div>
+    <div class="wrap hero-in">
+      <p class="eyebrow" style="color:var(--brass)">BuyMyVenture Valuation Engine</p>
+      <h1>Know what your startup is <em style="font-style:italic;font-weight:400">actually worth.</em></h1>
+      <p>Benchmark your company against 450+ closed Indian M&A deals. Calculate an indicative valuation range, identify
+        multiple drivers, and exit on your terms.</p>
+    </div>
+  </section>
+
+  <!-- TICKER TAPE 1 — Live mandates (scrolls left) -->
+  <div class="ticker-tape" role="marquee" aria-label="Live deal mandates">
+    <div class="ticker-label">
+      <svg width="7" height="7" viewBox="0 0 7 7">
+        <circle cx="3.5" cy="3.5" r="3.5" fill="#fff" opacity=".9">
+          <animate attributeName="opacity" values=".9;.3;.9" dur="1.4s" repeatCount="indefinite" />
+        </circle>
+      </svg>
+      Live mandates
+    </div>
+    <div class="ticker-track" id="tape1Track"></div>
+  </div>
+
+  <!-- CALCULATOR SECTION -->
+  <section class="calc-section" id="valuation">
+    <div class="wrap">
+      <div class="engine-shell-wrap" style="width:100%">
+        <div class="engine-shell">
+          <!-- INPUT PANE -->
+          <div class="engine-pane">
+            <div class="engine-fld">
+              <label class="engine-lbl" for="sector">Sector</label>
+              <select id="sector"
+                style="width:100%;background:#060C14;border:1px solid #16304B;color:#EAF1F8;border-radius:10px;padding:12px 14px;font-size:14.5px;outline:none;appearance:none;cursor:pointer;background-image:url(&quot;data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'><path d='M1 1l5 5 5-5' stroke='%236B819A' stroke-width='1.6'/></svg>&quot;);background-repeat:no-repeat;background-position:right 14px center;"></select>
+            </div>
+
+            <div class="engine-fld">
+              <div class="engine-row"><label class="engine-lbl" for="revR">Revenue, last 12 months</label><span
+                  class="engine-val" id="revV">₹3.0 Cr</span></div>
+              <input type="range" id="revR" min="0.1" max="25" step="0.1" value="3" style="width:100%;">
+            </div>
+
+            <div class="engine-fld">
+              <div class="engine-row"><label class="engine-lbl" for="proR">Profit, last 12 months</label><span
+                  class="engine-val" id="proV">₹21 L</span></div>
+              <input type="range" id="proR" min="0" max="5" step="0.01" value="0.21" style="width:100%;">
+              <p class="engine-hint">Your profit before you take anything out of the business.</p>
+            </div>
+
+            <div class="engine-fld">
+              <div class="engine-row"><label class="engine-lbl" for="groR">Revenue growth on last year</label><span
+                  class="engine-val" id="groV">10%</span></div>
+              <input type="range" id="groR" min="-40" max="150" step="1" value="10" style="width:100%;">
+            </div>
+
+            <div class="engine-fld">
+              <span class="engine-lbl">What a buyer will ask about</span>
+              <div class="engine-chips" id="chips"></div>
+            </div>
+          </div>
+
+          <!-- OUTPUT PANE -->
+          <div class="engine-pane out" id="out"></div>
+        </div>
+
+        <details class="engine-drawer" id="drawer">
+          <summary>How this number is built</summary>
+          <div class="engine-ledger" id="ledger"></div>
+        </details>
+
+        <p class="disclaimer" style="margin-top:16px;font-size:12px;color:var(--text-low);line-height:1.6;">
+          Indicative only. A real valuation depends on customer concentration, working capital, litigation, lease terms
+          and clean books. This tool values the business itself &mdash; stock, equipment, vehicles and property are
+          assessed separately and added on top.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER TAPE 2 — Closed deals (scrolls right) -->
+  <div class="ticker-tape tape-2" role="marquee" aria-label="Recently closed deals">
+    <div class="ticker-label">
+      <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+        <path d="M1.5 6 4 8.5 9.5 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+          stroke-linejoin="round" />
+      </svg>
+      Closed deals
+    </div>
+    <div class="ticker-track" id="tape2Track"></div>
+  </div>
+
+  <!-- SECTOR BENCHMARK TABLE -->
+  <section class="section table-section">
+    <div class="wrap">
+      <div style="text-align:center;max-width:640px;margin-inline:auto">
+        <p class="eyebrow" style="color:var(--sell)">Market Intelligence</p>
+        <h2 style="font-size:clamp(28px,3.6vw,44px);margin-top:10px">Indian M&A Multiples Benchmarks</h2>
+        <p style="color:var(--text-dark-mid);margin-top:12px">Current median trading & transaction multiples across
+          mid-market Indian technology and consumer businesses.</p>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="bench-table">
+          <thead>
+            <tr>
+              <th>Sector / Business Model</th>
+              <th>Revenue Multiple Range</th>
+              <th>EBITDA Multiple Range</th>
+              <th>Key Multiple Drivers</th>
+              <th>Sample Closed Deal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="sec-name">B2B SaaS / Enterprise Software</td>
+              <td class="mult-val">3.5× – 7.5× ARR</td>
+              <td class="mult-val">14× – 24× EBITDA</td>
+              <td>Net Retention &gt;110%, US/Global Revenue, Low Churn</td>
+              <td>₹68 Cr (3.8× ARR)</td>
+            </tr>
+            <tr>
+              <td class="sec-name">Fintech & Payment Solutions</td>
+              <td class="mult-val">4.0× – 8.0× Rev</td>
+              <td class="mult-val">16× – 28× EBITDA</td>
+              <td>Gross Margin &gt;65%, Regulatory License, Low CAC</td>
+              <td>₹41 Cr (4.5× Rev)</td>
+            </tr>
+            <tr>
+              <td class="sec-name">Healthcare Tech & Diagnostics</td>
+              <td class="mult-val">3.0× – 5.5× Rev</td>
+              <td class="mult-val">12× – 18× EBITDA</td>
+              <td>Proprietary Tech / Patents, Repeat Clinical Network</td>
+              <td>₹56 Cr (5.1× Rev)</td>
+            </tr>
+            <tr>
+              <td class="sec-name">D2C & Consumer Brands</td>
+              <td class="mult-val">1.8× – 3.5× Turnover</td>
+              <td class="mult-val">8× – 14× EBITDA</td>
+              <td>Repeat Rate &gt;35%, Omnichannel Presence, Gross Margin &gt;60%</td>
+              <td>₹24 Cr (2.1× Rev)</td>
+            </tr>
+            <tr>
+              <td class="sec-name">Logistics & Supply Chain Tech</td>
+              <td class="mult-val">1.5× – 3.0× Rev</td>
+              <td class="mult-val">7× – 12× EBITDA</td>
+              <td>Contract Length, Asset-Light Ops, Fleet Utilization</td>
+              <td>₹34 Cr (3.2× Rev)</td>
+            </tr>
+            <tr>
+              <td class="sec-name">IT Services & Specialized Consultancies</td>
+              <td class="mult-val">1.2× – 2.5× Rev</td>
+              <td class="mult-val">6× – 10× EBITDA</td>
+              <td>Billable Utilization &gt;80%, MSA Long-term Clients</td>
+              <td>₹87 Cr (7.0× EBITDA)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUATION LEVERS SECTION -->
+  <section class="section">
+    <div class="wrap">
+      <div style="text-align:center;max-width:640px;margin-inline:auto">
+        <p class="eyebrow" style="color:var(--brass)">Optimization Playbook</p>
+        <h2 style="font-size:clamp(28px,3.6vw,44px);margin-top:10px">3 Levers That Expand Your Multiple</h2>
+        <p style="color:var(--text-dark-mid);margin-top:12px">Fixing these common founder bottlenecks before entering
+          buyer discussions can add 15%–40% to your final closing price.</p>
+      </div>
+
+      <div class="levers-grid">
+        <div class="lever-card">
+          <div class="lever-num">LEVER 01</div>
+          <h4>Reduce Founder Dependency</h4>
+          <p>Buyers discount businesses where sales or core ops rely solely on the founder. Build a second-line
+            management team to command top-of-range multiples.</p>
+        </div>
+        <div class="lever-card">
+          <div class="lever-num">LEVER 02</div>
+          <h4>Diversify Revenue Concentration</h4>
+          <p>If a single customer accounts for &gt;20% of your ARR, acquirers penalize valuation for concentration risk.
+            Expanding your long-tail protects your multiple.</p>
+        </div>
+        <div class="lever-card">
+          <div class="lever-num">LEVER 03</div>
+          <h4>Clean Financials & Unit Economics</h4>
+          <p>Audited GST filings, normalized EBITDA adjustments, and clear separation of personal expenses accelerate
+            diligence and prevent post-LOI price haircuts.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a class="logo" href="index.html">
+            <svg class="logo-mark" viewBox="0 0 28 28" fill="none">
+              <path d="M14 2 26 26h-7.4L14 15.4 9.4 26H2L14 2Z" fill="#fff" />
+              <path d="M14 2 9.4 26H2L14 2Z" fill="#12A87A" />
+            </svg>
+            BuyMyVenture
+          </a>
+          <p>India's M&A marketplace for founders, buyers and the advisors who get deals over the line.</p>
+        </div>
+        <div>
+          <h5>Solutions</h5>
+          <ul>
+            <li><a href="seller-portal.html">Sell a business</a></li>
+            <li><a href="buyer-portal.html">Buy a business</a></li>
+            <li><a href="valuation-report.html">Value your startup</a></li>
+            <li><a href="advisor-network.html">Advisor network</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Resources</h5>
+          <ul>
+            <li><a href="index.html#resources">Exit playbook</a></li>
+            <li><a href="index.html#resources">Multiples report</a></li>
+            <li><a href="index.html#resources">Deal templates</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Company</h5>
+          <ul>
+            <li><a href="index.html#about">About us</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="contact-us.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Log in</h5>
+          <ul>
+            <li><a href="seller-login.html">Seller portal</a></li>
+            <li><a href="buyer-login.html">Buyer portal</a></li>
+            <li><a href="advisor-login.html">Advisor desk</a></li>
+            <li><a class="admin-link" href="admin-login.html">Admin console</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bar">
+        <span>© 2026 BuyMyVenture. All rights reserved.</span>
+        <span><a href="privacy.html">Privacy</a> &nbsp;·&nbsp; <a href="terms.html">Terms</a> &nbsp;·&nbsp; <a href="#">Confidentiality
+            policy</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ---------- login menu ---------- */
+      var menu = document.getElementById('loginMenu');
+      var loginBtn = document.getElementById('loginBtn');
+      if (menu && loginBtn) {
+        loginBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var open = menu.classList.toggle('open');
+          loginBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        document.addEventListener('click', function () {
+          menu.classList.remove('open');
+          loginBtn.setAttribute('aria-expanded', 'false');
+        });
+      }
+
+      /* ---------- mobile menu ---------- */
+      var burger = document.getElementById('burger');
+      if (burger) {
+        burger.addEventListener('click', function () {
+          var links = document.querySelector('.nav-links');
+          var shown = links.style.display === 'flex';
+          if (shown) { links.style.display = ''; }
+          else {
+            links.style.display = 'flex'; links.style.position = 'absolute';
+            links.style.top = '72px'; links.style.left = '0'; links.style.right = '0';
+            links.style.flexDirection = 'column'; links.style.alignItems = 'stretch';
+            links.style.background = '#0C1D31'; links.style.padding = '12px';
+            links.style.borderBottom = '1px solid #16304B'; links.style.margin = '0';
+          }
+          burger.setAttribute('aria-expanded', shown ? 'false' : 'true');
+        });
+      }
+
+      /* ---------- Valuation Engine Calculations ---------- */
+      (function () {
+        const SECTORS = {
+          saas_software: { label: "SaaS / software", cls: "tech", band: [6, 10], typical: 25, cap: 65, baseGrowth: 30, depth: 5 },
+          fintech_services: { label: "Fintech / financial services", cls: "tech", band: [5, 9], typical: 18, cap: 45, baseGrowth: 25, depth: 12 },
+          marketplace_ecom: { label: "Marketplace / e-commerce", cls: "tech", band: [5, 8.5], typical: 12, cap: 65, baseGrowth: 20, depth: 5 },
+          education: { label: "Education / training", cls: "tech", band: [5, 8.5], typical: 20, cap: 50, baseGrowth: 18, depth: 12 },
+          d2c_consumer: { label: "D2C / consumer brand", cls: "tech", band: [5, 8.5], typical: 10, cap: 35, baseGrowth: 20, depth: 0 },
+          media_content: { label: "Media / content", cls: "tech", band: [5, 8], typical: 25, cap: 60, baseGrowth: 25, depth: 12 },
+          healthcare_clinics: { label: "Healthcare / clinics / diagnostics", cls: "traditional", band: [4, 7], typical: 18, cap: 45, baseGrowth: 15, depth: 5 },
+          manufacturing: { label: "Manufacturing / industrial", cls: "traditional", band: [3.5, 7], typical: 12, cap: 25, baseGrowth: 12, depth: 0 },
+          services_agency: { label: "Services / agency", cls: "traditional", band: [3, 6.5], typical: 20, cap: 50, baseGrowth: 15, depth: 0 },
+          logistics: { label: "Logistics / transport", cls: "traditional", band: [3, 6], typical: 10, cap: 25, baseGrowth: 15, depth: 5 },
+          retail_store: { label: "Retail / store / outlet", cls: "traditional", band: [3, 6], typical: 7, cap: 20, baseGrowth: 12, depth: 0 },
+          trading_distribution: { label: "Trading / distribution", cls: "traditional", band: [3, 5.5], typical: 5, cap: 20, baseGrowth: 12, depth: 0 },
+          other: { label: "Other", cls: "traditional", band: [3, 6], typical: 12, cap: 35, baseGrowth: 15, depth: 12 }
+        };
+
+        const FLAGS = {
+          recurringRevenue: { f: 1.04, cp: 0, good: 1, label: "Recurring revenue", note: "Predictable revenue means more of the price is paid upfront and less through an earn-out." },
+          managerInPlace: { f: 1.04, cp: 0, good: 1, label: "Manager in place", note: "A second line of management is the single biggest thing that makes a small business transferable." },
+          cleanBooks: { f: 1.03, cp: 0, good: 1, label: "Audited books", note: "Financials that reconcile with your GST filings shorten diligence and cut the buyer's risk discount." },
+          ownedIp: { f: 1.02, cp: 0, good: 1, label: "Owned IP", note: "Registered trademarks or proprietary tech transfer with the business and survive the founder." },
+          founderDependent: { f: 0.95, cp: 8, good: 0, label: "Runs on me", note: "A transition clause handles this at negotiation, but the buyer still prices the risk that customers follow you out." },
+          customerConcentration: { f: 0.96, cp: 6, good: 0, label: "One big customer", note: "A single customer above 25% of revenue is the commonest reason Indian deals get repriced at diligence." },
+          leaseAtRisk: { f: 0.96, cp: 6, good: 0, label: "Lease won't transfer", note: "For a location business the lease often is the business. A landlord who won't assign it removes most of the value." },
+          singleChannelDependency: { f: 0.965, cp: 5, good: 0, label: "One channel", note: "Heavy reliance on one platform or aggregator means the platform, not you, owns the customer." },
+          litigationOrTaxDispute: { f: 0.965, cp: 8, good: 0, label: "Open dispute", note: "Pending GST, income-tax or civil matters usually move into an indemnity escrow rather than cutting headline price." },
+          relatedPartyTransactions: { f: 0.97, cp: 6, good: 0, label: "Related-party billing", note: "Promoter loans, shared premises and group-company billing have to be unwound before close." },
+          workingCapitalHeavy: { f: 0.975, cp: 3, good: 0, label: "Heavy working capital", note: "A long cash conversion cycle means the buyer funds working capital on day one, out of the price." }
+        };
+
+        const CFG = {
+          refProfit: 0.5, sizeSlope: 0.12, sizeRange: [0.82, 1.22],
+          growthWindow: 20, growthSens: 0.006, growthRange: [0.90, 1.12],
+          qualityRange: [0.80, 1.14], midCredit: 0.5,
+          width: { High: 25, Medium: 35, Low: 45 }, thresholds: { high: 75, medium: 52 },
+          minProfit: 0.02
+        };
+
+        const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+        const baseFor = s => Math.sqrt(s.band[0] * s.band[1]);
+
+        function fmt(cr) {
+          if (cr >= 10) return "₹" + Math.round(cr) + " Cr";
+          if (cr >= 1) return "₹" + (Math.round(cr * 10) / 10).toFixed(1).replace(/\.0$/, "") + " Cr";
+          return "₹" + Math.round(cr * 100) + " L";
+        }
+
+        function valuate(inp) {
+          const s = SECTORS[inp.sector], rev = inp.revenue, stated = inp.profit;
+          if (stated < CFG.minProfit) return {
+            ok: false,
+            msg: "A business without profit is priced on what a buyer can use — stock, equipment, the lease and the customer list — not on a multiple of earnings. An analyst can help you value those."
+          };
+
+          const adj = [], warn = [];
+
+          const full = rev * s.typical / 100, capB = rev * s.cap / 100;
+          let credited = stated, compressed = false;
+          if (stated > full) {
+            credited = full + (Math.min(stated, capB) - full) * CFG.midCredit;
+            compressed = true;
+            adj.push({
+              nm: "Profit credited", fx: credited / stated,
+              nt: "Profit above the " + s.typical + "% margin typical for this sector counts at half weight, and anything above " + s.cap + "% doesn't count. Buyers discount an unusual margin until it's proven."
+            });
+          }
+
+          const base = baseFor(s);
+
+          const w = CFG.growthWindow;
+          const gF = clamp(1 + w * Math.tanh((inp.growth - s.baseGrowth) / w) * CFG.growthSens, ...CFG.growthRange);
+          adj.push({
+            nm: "Growth", fx: gF,
+            nt: inp.growth + "% against a " + s.baseGrowth + "% sector norm. Buyers at this size are paying for cash flow, so growth moves the multiple modestly."
+          });
+
+          const sF = clamp(1 + CFG.sizeSlope * Math.log(Math.max(credited, 0.01) / CFG.refProfit), ...CFG.sizeRange);
+          adj.push({
+            nm: "Scale", fx: sF,
+            nt: sF < 1 ? "Smaller businesses reach fewer credible buyers, so they sell at lower multiples." : "Scale widens the buyer pool and supports a higher multiple."
+          });
+
+          let qF = 1;
+          for (const k in FLAGS) if (inp.flags[k]) { qF *= FLAGS[k].f; adj.push({ nm: FLAGS[k].label, fx: FLAGS[k].f, nt: FLAGS[k].note }); }
+          qF = clamp(qF, ...CFG.qualityRange);
+
+          const raw = base * gF * sF * qF;
+          const applied = clamp(raw, s.band[0], s.band[1]);
+          const rail = raw < s.band[0] - 1e-9 ? "floor" : raw > s.band[1] + 1e-9 ? "ceiling" : null;
+          const mid = credited * applied;
+
+          let score = 100;
+          if (stated < 0.1) score -= 20; else if (stated < 0.25) score -= 10;
+          if (compressed) { score -= 12; warn.push("A " + Math.round(stated / rev * 100) + "% margin is above what " + s.label.toLowerCase() + " businesses usually report. A buyer will want to see how it's arrived at."); }
+          if (inp.growth < 0) { score -= 18; warn.push("Falling revenue moves the conversation towards what your assets are worth rather than a multiple of profit."); }
+          else if (inp.growth > 100) score -= 10;
+          score -= s.depth;
+          for (const k in FLAGS) if (inp.flags[k]) score -= FLAGS[k].cp;
+          if (!inp.flags.cleanBooks) { score -= 6; warn.push("Unaudited books, or a mismatch between your GST filings and your accounts, is the commonest cause of a price cut at diligence."); }
+          score = clamp(score, 0, 100);
+          const conf = score >= CFG.thresholds.high ? "High" : score >= CFG.thresholds.medium ? "Medium" : "Low";
+          const width = CFG.width[conf];
+
+          return {
+            ok: true, s, base, adj, raw, applied, rail, credited, stated,
+            low: mid * (1 - width / 100), mid, high: mid * (1 + width / 100),
+            onStated: mid / stated, conf, score, width, warn
+          };
+        }
+
+        const state = { sector: "retail_store", revenue: 3, profit: 0.21, growth: 10, flags: {} };
+
+        const sel = document.getElementById("sector");
+        if (sel) {
+          [["tech", "Tech and digital"], ["traditional", "Traditional"]].forEach(([c, lbl]) => {
+            const g = document.createElement("optgroup"); g.label = lbl;
+            for (const k in SECTORS) if (SECTORS[k].cls === c) {
+              const o = document.createElement("option"); o.value = k; o.textContent = SECTORS[k].label; g.appendChild(o);
+            }
+            sel.appendChild(g);
+          });
+          sel.value = state.sector;
+        }
+
+        const chipBox = document.getElementById("chips");
+        if (chipBox) {
+          chipBox.innerHTML = "";
+          for (const k in FLAGS) {
+            const b = document.createElement("button");
+            b.type = "button"; b.className = "engine-chip " + (FLAGS[k].good ? "good" : "bad");
+            b.setAttribute("aria-pressed", "false"); b.textContent = FLAGS[k].label; b.dataset.k = k;
+            b.onclick = () => { state.flags[k] = !state.flags[k]; b.setAttribute("aria-pressed", state.flags[k] ? "true" : "false"); render(); };
+            chipBox.appendChild(b);
+          }
+        }
+
+        const revR = document.getElementById("revR"), proR = document.getElementById("proR"), groR = document.getElementById("groR");
+        if (sel) sel.oninput = e => { state.sector = e.target.value; render(); };
+        if (revR) revR.oninput = e => { state.revenue = +e.target.value; render(); };
+        if (proR) proR.oninput = e => { state.profit = +e.target.value; render(); };
+        if (groR) groR.oninput = e => { state.growth = +e.target.value; render(); };
+
+        const out = document.getElementById("out"), ledger = document.getElementById("ledger"), drawer = document.getElementById("drawer");
+
+        function render() {
+          if (document.getElementById("revV")) document.getElementById("revV").textContent = fmt(state.revenue);
+          if (document.getElementById("proV")) document.getElementById("proV").textContent = fmt(state.profit);
+          if (document.getElementById("groV")) document.getElementById("groV").textContent = state.growth + "%";
+
+          const r = valuate(state);
+
+          if (!r.ok) {
+            if (out) out.innerHTML = '<span class="engine-lbl">Indicative value</span><p class="empty" style="color:#9DB0C4;font-size:14.5px;line-height:1.6;margin-top:20px;">' + r.msg + '</p>';
+            if (drawer) { drawer.open = false; drawer.style.display = "none"; }
+            return;
+          }
+          if (drawer) drawer.style.display = "";
+
+          const [lo, hi] = r.s.band, span = hi - lo;
+          const pos = v => clamp((v - lo) / span * 100, 0, 100);
+
+          if (out) {
+            out.innerHTML = `
+          <span class="engine-lbl">Indicative value</span>
+          <div class="engine-headline">${fmt(r.low)}<span class="dash">–</span>${fmt(r.high)}</div>
+          <p class="engine-assets">For the business itself. Stock, equipment, vehicles and property are valued separately and added on top.</p>
+
+          <div class="ruler">
+            <div class="ruler-top">
+              <span class="engine-lbl" style="margin:0;">Where you sit in the ${r.s.cls === "tech" ? "tech" : "traditional"} range</span>
+              <span class="cls">${lo}–${hi}×</span>
+            </div>
+            <div class="track">
+              <div class="fill" style="width:${pos(r.applied)}%"></div>
+              <div class="tick base" style="left:${pos(r.base)}%"></div>
+              <div class="marker" style="left:${pos(r.applied)}%"><span>${r.applied.toFixed(2)}×</span></div>
+            </div>
+            <div class="ends"><span>${lo.toFixed(1)}×</span><span>${hi.toFixed(1)}×</span></div>
+          </div>
+
+          <div class="engine-stats">
+            <div class="engine-stat"><span class="engine-lbl" style="margin:0 0 4px;">Applied multiple</span><b>${r.applied.toFixed(2)}×</b></div>
+            <div class="engine-stat"><span class="engine-lbl" style="margin:0 0 4px;">On profit entered</span><b>${r.onStated.toFixed(2)}×</b></div>
+            <div class="engine-stat"><span class="engine-lbl" style="margin:0 0 4px;">Confidence</span><b class="${r.conf.toLowerCase()}">${r.conf}</b></div>
+          </div>
+
+          ${r.warn.length ? '<div class="engine-notes">' + r.warn.map(w => '<p class="engine-note">' + w + '</p>').join("") + '</div>' : ""}
+        `;
+          }
+
+          let run = r.base;
+          let rows = `<div class="lrow head"><span class="nm">Step</span><span class="fx">Effect</span><span class="rn">Multiple</span></div>
+        <div class="lrow"><span class="nm">Starting point for ${r.s.label}</span><span class="fx">—</span><span class="rn">${r.base.toFixed(2)}×</span>
+        <span class="nt">The middle of the ${lo}–${hi}× range this sector trades in. Where an average business of this type starts.</span></div>`;
+
+          for (const a of r.adj) {
+            if (a.nm === "Profit credited") {
+              rows += `<div class="lrow"><span class="nm">${a.nm}</span>
+            <span class="fx dn">${fmt(r.stated)} → ${fmt(r.credited)}</span><span class="rn">${run.toFixed(2)}×</span>
+            <span class="nt">${a.nt}</span></div>`;
+              continue;
+            }
+            run *= a.fx;
+            const dir = a.fx > 1 ? "up" : a.fx < 1 ? "dn" : "";
+            rows += `<div class="lrow"><span class="nm">${a.nm}</span>
+          <span class="fx ${dir}">${a.fx > 1 ? "+" : ""}${((a.fx - 1)"*100).toFixed(1)}%</span>
+              < span class="rn" > ${ run.toFixed(2) }×</span > <span class="nt">${a.nt}</span></div > `;
+      }
+
+      rows+=`< div class="lrow tot" ><span class="nm">Applied multiple</span>
+        <span class="fx">${fmt(r.credited)} profit</span><span class="rn">${r.applied.toFixed(2)}×</span></div >
+              <div class="lrow tot"><span class="nm">Indicative value</span>
+                <span class="fx">±${r.width}% on ${r.conf.toLowerCase()} confidence</span>
+                <span class="rn">${fmt(r.mid)}</span></div>`;
+
+      if(r.rail) rows+=`< p class="railnote" > Held at the ${ r.rail } of the ${ lo }–${ hi }× range for this sector — the calculation reached ${ r.raw.toFixed(2) }×.</p >`;
+
+      if (ledger) ledger.innerHTML=rows;
+    }
+
+    render();
+  })();
+
+  /* ── Tape 1: Live mandates ── */
+  var mandates = [
+    { sec: 'B2B SaaS',        city: 'Bengaluru', amt: '\u20b918\u201324\u00a0Cr', st: '4 buyers in diligence' },
+    { sec: 'Skincare D2C',    city: 'Jaipur',    amt: '\u20b9 6\u20139\u00a0Cr',  st: 'NDA stage' },
+    { sec: 'Logistics',       city: 'Pune',      amt: '\u20b942\u201355\u00a0Cr', st: 'Term sheet issued' },
+    { sec: 'Diagnostics',     city: 'Hyderabad', amt: '\u20b928\u201336\u00a0Cr', st: 'New listing' },
+    { sec: 'Auto components', city: 'Ludhiana',  amt: '\u20b975\u201390\u00a0Cr', st: '2 buyers shortlisted' },
+    { sec: 'EdTech',          city: 'Noida',     amt: '\u20b912\u201316\u00a0Cr', st: 'Under LOI' }
+  ];
+  var track1 = document.getElementById('tape1Track');
+  if (track1) {
+    var h1 = mandates.map(function(m){
+      return '<span class="ti-sep">\u2022</span>'
+        + '<span class="ticker-item">'
+        + '<span class="ti-sector">'  + m.sec  + '</span>'
+        + '<span class="ti-city">\u00b7 ' + m.city + '</span>'
+        + '<span class="ti-price">'   + m.amt  + '</span>'
+        + '<span class="ti-badge badge-nda">' + m.st + '</span>'
+        + '</span>';
+    }).join('');
+    track1.innerHTML = h1 + h1;
+  }
+
+  /* ── Tape 2: Closed deals ── */
+  var closed = [
+    { sec: 'B2B SaaS',        city: 'Bengaluru', val: '\u20b9 68\u00a0Cr', mx: '3.8\u00d7 rev',    adv: 'Ankit Jain' },
+    { sec: 'D2C Skincare',    city: 'Mumbai',    val: '\u20b9 24\u00a0Cr', mx: '2.1\u00d7 rev',    adv: 'Meena Gupta' },
+    { sec: 'Manufacturing',   city: 'Pune',      val: '\u20b9112\u00a0Cr', mx: '6.2\u00d7 EBITDA', adv: 'Arjun Mehta' },
+    { sec: 'Fintech SaaS',    city: 'Hyderabad', val: '\u20b9 41\u00a0Cr', mx: '4.5\u00d7 rev',    adv: 'Nidhi Kulkarni' }
+  ];
+  var track2 = document.getElementById('tape2Track');
+  if (track2) {
+    var h2 = closed.map(function(c){
+      return '<span class="ti-sep">\u2714</span>'
+        + '<span class="ticker-item">'
+        + '<span class="ti-sector">'  + c.sec  + '</span>'
+        + '<span class="ti-city">\u00b7 ' + c.city + '</span>'
+        + '<span class="ti-price" style="color:var(--brass)">' + c.val + '</span>'
+        + '<span class="ti-badge badge-closed">' + c.mx + '</span>'
+        + '<span style="font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(224,177,92,.45);margin-left:6px">via ' + c.adv + '</span>'
+        + '</span>';
+    }).join('');
+    track2.innerHTML = h2 + h2;
+  }
+})();
+  </script>
+<script src="toast.js"></script>
+
+  <!-- Dynamic Fullscreen Zoom -->
+  <script>
+    (function() {
+      function applyFullscreenZoom() {
+        if (window.innerWidth <= 1040) {
+          document.documentElement.style.zoom = '';
+          document.documentElement.style.height = '';
+          document.body.style.height = '';
+          document.body.style.minHeight = '';
+          return;
+        }
+        document.documentElement.style.zoom = '';
+        var h = window.innerHeight;
+        var targetHeight = 698; 
+        var zoomFactor = Math.max(1, h / targetHeight);
+        zoomFactor = Math.min(zoomFactor, 1.6);
+        document.documentElement.style.zoom = zoomFactor;
+        
+        // Prevent scrollbars on centered login pages
+        document.documentElement.style.height = 'auto';
+        document.body.style.height = 'auto';
+        document.body.style.minHeight = 'calc(100vh / ' + zoomFactor + ')';
+      }
+      window.addEventListener('resize', applyFullscreenZoom);
+      window.addEventListener('DOMContentLoaded', applyFullscreenZoom);
+      applyFullscreenZoom();
+    })();
+  </script>
+</body>
+
+
+</html>
+
+
+
+

@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Exit Readiness Score | BuyMyVenture</title>
+  <meta name="description" content="Find out how prepared you are for a successful M&A transaction on BuyMyVenture." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --ink: #080C0B;
+      --ink-2: #0E1513;
+      --ink-3: #1C2724;
+      --paper: #080C0B;
+      --paper-2: #0E1513;
+      --line: #1C2724;
+      --sell: #2BC48F;
+      --sell-deep: #1E9E72;
+      --buy: #2BC48F;
+      --buy-deep: #1E9E72;
+      --brass: #E2A03F;
+      --text-hi: #EDF3F0;
+      --text-mid: #96A49E;
+      --text-low: #6B7873;
+      --text-dark: #EDF3F0;
+      --text-dark-mid: #96A49E;
+      --display: "Fraunces", Georgia, serif;
+      --body: "Inter", system-ui, -apple-system, sans-serif;
+      --mono: ui-monospace, monospace;
+      --wrap: 1180px;
+      --r-sm: 8px;
+      --r-md: 14px;
+      --r-lg: 20px;
+      --ease: cubic-bezier(.22, .61, .36, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--text-dark);
+      font-family: var(--body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+      color: inherit
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      margin: 0;
+      font-family: var(--display);
+      font-weight: 600;
+      letter-spacing: -.02em;
+      line-height: 1.1
+    }
+
+    p {
+      margin: 0
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: var(--wrap);
+      margin-inline: auto;
+      padding-inline: 24px
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--text-low)
+    }
+
+    /* ============================================================
+   NAV
+   ============================================================ */
+    .nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 100;
+      padding-top: 14px;
+    }
+
+    .nav-shell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 60px;
+      padding: 0 10px 0 20px;
+      background: rgba(10, 16, 14, .6);
+      backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      transition: background .3s, border-color .3s;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 600;
+      font-size: 18px;
+      letter-spacing: -.03em;
+      color: var(--text-hi);
+    }
+
+    .logo-mark {
+      width: 24px;
+      height: 24px;
+      flex: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      margin-left: 20px
+    }
+
+    .nav-links a {
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-size: 15px;
+      color: var(--body);
+      transition: color .2s, background .2s
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text-hi);
+      background: rgba(255, 255, 255, .05)
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto
+    }
+
+    .menu-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: 0;
+      background: transparent;
+      font-size: 15px;
+      color: var(--body);
+      cursor: pointer;
+      transition: background .2s, color .2s
+    }
+
+    .menu-btn:hover {
+      background: rgba(255, 255, 255, .05);
+      color: var(--ink)
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: auto
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 11px 20px;
+      border-radius: 100px;
+      border: 1px solid transparent;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform .18s var(--ease), background .2s, border-color .2s, box-shadow .2s
+    }
+
+    .btn:hover {
+      transform: translateY(-1px)
+    }
+
+    .btn-ghost {
+      border-color: var(--ink-3);
+      color: var(--text-hi);
+      background: transparent
+    }
+
+    .btn-ghost:hover {
+      border-color: #2E5477;
+      background: rgba(255, 255, 255, .05)
+    }
+
+    .btn-buy {
+      background: var(--buy);
+      color: #fff
+    }
+
+    .btn-buy:hover {
+      background: var(--buy-deep)
+    }
+
+    .btn-solid {
+      background: #fff;
+      color: var(--ink)
+    }
+
+    .btn-solid:hover {
+      background: #EDF3FA
+    }
+
+    .btn-sell {
+      background: var(--sell);
+      color: #fff
+    }
+
+    .btn-sell:hover {
+      background: var(--sell-deep)
+    }
+
+    /* login menu */
+    .menu {
+      position: relative
+    }
+
+    .menu-panel {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 12px);
+      width: 250px;
+      background: var(--ink-2);
+      border: 1px solid var(--ink-3);
+      border-radius: var(--r-md);
+      padding: 7px;
+      box-shadow: 0 26px 50px -20px rgba(0, 0, 0, .75);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px);
+      transition: opacity .2s, transform .2s var(--ease), visibility .2s;
+      z-index: 1000
+    }
+
+    .menu.open .menu-panel {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0)
+    }
+
+    .menu-panel a { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 9px; font-size: 15px; color: #EDF3F0; font-family: "Inter", sans-serif; font-weight: 400; text-decoration: none; }
+
+    .menu-panel a:hover { background: rgba(255, 255, 255, .06); }
+
+    .menu-panel .tag { font-size: 12px; color: #6B7873; font-family: inherit; background: transparent; border: none; letter-spacing: normal; padding: 0; text-transform: none; }
+
+    .menu-sep {
+      height: 1px;
+      background: var(--ink-3);
+      margin: 7px 10px
+    }
+
+    .burger {
+      display: none;
+      margin-left: auto;
+      background: none;
+      border: 0;
+      padding: 10px;
+      cursor: pointer
+    }
+
+    .burger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: #fff;
+      border-radius: 2px
+    }
+
+    .burger span+span {
+      margin-top: 5px
+    }
+
+    @media(max-width:1020px) {
+      .nav-links {
+        display: none
+      }
+
+      .burger {
+        display: block
+      }
+
+      .nav-cta {
+        margin-left: 0
+      }
+    }
+
+
+    .page-hero {
+      background: var(--ink);
+      padding-top: 112px;
+      padding-bottom: 64px;
+      position: relative;
+      overflow: hidden
+    }
+
+    .page-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(800px 400px at 80% 50%, rgba(18, 168, 122, .18), transparent 65%), radial-gradient(600px 300px at 15% 20%, rgba(59, 130, 246, .12), transparent 60%);
+      pointer-events: none
+    }
+
+    .page-hero-grid {
+      position: absolute;
+      inset: 0;
+      opacity: .35;
+      background-image: linear-gradient(rgba(255, 255, 255, .028) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .028) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(ellipse 90% 80% at 50% 50%, #000 30%, transparent 80%)
+    }
+
+    .page-hero-in {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center
+    }
+
+    .hero-left h1 {
+      font-size: clamp(32px, 4.5vw, 52px);
+      color: #fff;
+      margin-top: 14px
+    }
+
+    .hero-left .sub {
+      margin-top: 18px;
+      font-size: 17px;
+      color: var(--text-mid);
+      line-height: 1.65
+    }
+
+    .hero-left .hero-ctas {
+      display: flex;
+      gap: 12px;
+      margin-top: 32px;
+      flex-wrap: wrap
+    }
+
+    .trust-badges {
+      display: flex;
+      gap: 18px;
+      margin-top: 28px;
+      flex-wrap: wrap
+    }
+
+    .trust-badge {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13.5px;
+      color: var(--text-mid)
+    }
+
+    .hero-steps {
+      background: rgba(255, 255, 255, .05);
+      border: 1px solid var(--ink-3);
+      border-radius: var(--r-lg);
+      padding: 28px
+    }
+
+    .hero-steps-head {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--sell);
+      margin-bottom: 18px
+    }
+
+    .hero-step-list {
+      display: grid;
+      gap: 14px
+    }
+
+    .hero-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px
+    }
+
+    .hs-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .1em;
+      color: var(--text-low);
+      width: 28px;
+      flex: none;
+      padding-top: 3px
+    }
+
+    .hs-body h4 {
+      font-family: var(--body);
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 2px
+    }
+
+    .hs-body p {
+      font-size: 13.5px;
+      color: var(--text-mid);
+      line-height: 1.5
+    }
+
+    .hs-time {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--sell);
+      background: rgba(18, 168, 122, .1);
+      padding: 2px 8px;
+      border-radius: 5px;
+      margin-top: 5px;
+      display: inline-block
+    }
+
+    .listing-section {
+      padding-block: 60px
+    }
+
+    .form-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 40px;
+      align-items: start
+    }
+
+    .form-nav {
+      position: sticky;
+      top: 100px
+    }
+
+    .form-nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 4px
+    }
+
+    .form-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--r-md);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-dark-mid);
+      cursor: pointer;
+      transition: all .2s
+    }
+
+    .form-nav-item:hover {
+      background: var(--paper-2);
+      color: var(--text-dark)
+    }
+
+    .form-nav-item.active {
+      background: var(--ink);
+      color: #fff
+    }
+
+    .form-nav-item .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-size: 11px;
+      flex: none
+    }
+
+    .form- -item:not(.active) .step-num {
+      background: var(--line);
+      color: var(--text-dark-mid)
+    }
+
+    .form-nav-item.done .step-num {
+      background: var(--sell);
+      color: #fff
+    }
+
+    .form-panel {
+      display: none
+    }
+
+    .form-panel.active {
+      display: block
+    }
+
+    .form-card {
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 36px;
+      margin-bottom: 24px
+    }
+
+    .form-card h2 {
+      font-size: 24px;
+      margin-bottom: 6px
+    }
+
+    .form-card .form-desc {
+      font-size: 15px;
+      color: var(--text-dark-mid);
+      margin-bottom: 28px;
+      line-height: 1.6
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px
+    }
+
+    .field-grid.full {
+      grid-template-columns: 1fr
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px
+    }
+
+    .field-group label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-dark)
+    }
+
+    .hint {
+      font-size: 12.5px;
+      color: var(--text-low)
+    }
+
+    .field-input {
+      padding: 13px 15px;
+      border: 1.5px solid var(--line);
+      border-radius: var(--r-md);
+      font-size: 15px;
+      background: var(--paper);
+      transition: border-color .2s, box-shadow .2s;
+      color: var(--text-dark)
+    }
+
+    .field-input:focus {
+      outline: none;
+      border-color: var(--sell);
+      box-shadow: 0 0 0 3px rgba(43, 196, 143, .12)
+    }
+
+    .field-input::placeholder {
+      color: var(--text-low)
+    }
+
+    .field-select {
+      padding: 13px 36px 13px 15px;
+      border: 1.5px solid var(--line);
+      border-radius: var(--r-md);
+      background: var(--paper);
+      font-size: 15px;
+      cursor: pointer;
+      appearance: none;
+      color: var(--text-dark);
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%236B819A' stroke-width='1.6'><path d='M1 1.5 6 6.5 11 1.5'/></svg>");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      transition: border-color .2s
+    }
+
+    .field-select:focus {
+      outline: none;
+      border-color: var(--sell)
+    }
+
+    .field-textarea {
+      padding: 13px 15px;
+      border: 1.5px solid var(--line);
+      border-radius: var(--r-md);
+      font-size: 15px;
+      background: var(--paper);
+      resize: vertical;
+      min-height: 110px;
+      color: var(--text-dark);
+      transition: border-color .2s
+    }
+
+    .field-textarea:focus {
+      outline: none;
+      border-color: var(--sell);
+      box-shadow: 0 0 0 3px rgba(43, 196, 143, .12)
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px
+    }
+
+    .chip-item {
+      padding: 9px 16px;
+      border-radius: 100px;
+      border: 1.5px solid var(--line);
+      background: var(--paper);
+      font-size: 13.5px;
+      color: var(--text-dark-mid);
+      cursor: pointer;
+      transition: all .2s;
+      user-select: none
+    }
+
+    .chip-item.selected {
+      border-color: var(--sell);
+      color: var(--sell-deep);
+      background: rgba(43, 196, 143, .07)
+    }
+
+    .chip-item:hover {
+      border-color: rgba(43, 196, 143, .4)
+    }
+
+    .radio-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px
+    }
+
+    .radio-item {
+      padding: 9px 16px;
+      border-radius: 100px;
+      border: 1.5px solid var(--line);
+      background: var(--paper);
+      font-size: 13.5px;
+      color: var(--text-dark-mid);
+      cursor: pointer;
+      transition: all .2s;
+      user-select: none
+    }
+
+    .radio-item.selected {
+      border-color: var(--sell);
+      color: var(--sell-deep);
+      background: rgba(43, 196, 143, .07)
+    }
+
+    .radio-item:hover:not(.selected) {
+      border-color: rgba(43, 196, 143, .4)
+    }
+
+    .form-section-head {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--sell);
+      margin: 28px 0 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .partner-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      padding: 22px;
+      position: relative
+    }
+
+    .partner-card+.partner-card {
+      margin-top: 16px
+    }
+
+    .partner-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px
+    }
+
+    .partner-card-head h4 {
+      font-family: var(--body);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-dark)
+    }
+
+    .partner-remove {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-low);
+      font-size: 13px;
+      transition: color .2s
+    }
+
+    .partner-remove:hover {
+      color: #ef4444
+    }
+
+    .add-partner-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      padding: 11px 18px;
+      border-radius: 100px;
+      border: 1.5px dashed var(--line);
+      background: transparent;
+      color: var(--text-mid);
+      font-size: 14px;
+      cursor: pointer;
+      transition: all .2s;
+      width: fit-content
+    }
+
+    .add-partner-btn:hover {
+      border-color: var(--sell);
+      color: var(--sell)
+    }
+
+    .conditional {
+      display: none
+    }
+
+    .conditional.show {
+      display: block
+    }
+
+    .fin-table {
+      display: grid;
+      gap: 12px;
+      margin-top: 4px
+    }
+
+    .fin-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-items: center
+    }
+
+    .fin-row label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin: 0
+    }
+
+    .upload-zone {
+      border: 2px dashed var(--line);
+      border-radius: var(--r-md);
+      padding: 22px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color .2s, background .2s;
+      position: relative;
+      overflow: hidden
+    }
+
+    .upload-zone:hover {
+      border-color: var(--sell);
+      background: rgba(43, 196, 143, .03)
+    }
+
+    .upload-zone p {
+      font-size: 13px;
+      color: var(--text-low)
+    }
+
+    .upload-tag {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--sell);
+      background: rgba(43, 196, 143, .1);
+      padding: 2px 8px;
+      border-radius: 5px;
+      display: inline-block;
+      margin-bottom: 8px
+    }
+
+    .upload-zone input[type=file] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer
+    }
+
+    .uploaded-name {
+      font-size: 13px;
+      color: var(--sell);
+      margin-top: 8px;
+      font-weight: 500;
+      min-height: 1em
+    }
+
+    .conf-reminder {
+      background: linear-gradient(135deg, rgba(43, 196, 143, .06), rgba(43, 196, 143, .02));
+      border: 1px solid rgba(43, 196, 143, .2);
+      border-radius: var(--r-md);
+      padding: 18px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px
+    }
+
+    .conf-icon {
+      width: 36px;
+      height: 36px;
+      background: rgba(43, 196, 143, .12);
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: none
+    }
+
+    .conf-text h4 {
+      font-family: var(--body);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--sell-deep);
+      margin-bottom: 4px
+    }
+
+    .conf-text p {
+      font-size: 13px;
+      color: var(--text-dark-mid);
+      line-height: 1.5
+    }
+
+    .form-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 24px;
+      flex-wrap: wrap;
+      gap: 12px
+    }
+
+    .btn-back {
+      background: transparent;
+      border: 1.5px solid var(--line);
+      border-radius: 100px;
+      padding: 12px 24px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-dark-mid);
+      cursor: pointer;
+      transition: all .2s
+    }
+
+    .btn-back:hover {
+      border-color: var(--text-dark-mid);
+      color: var(--text-dark)
+    }
+
+    .btn-next {
+      background: var(--sell);
+      color: #fff;
+      border-radius: 100px;
+      padding: 13px 32px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all .2s
+    }
+
+    .btn-next:hover {
+      background: var(--sell-deep);
+      transform: translateY(-1px)
+    }
+
+    .step-indicator {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text-low);
+      letter-spacing: .08em
+    }
+
+    .progress-bar-wrap {
+      height: 4px;
+      background: var(--line);
+      border-radius: 4px;
+      margin-bottom: 32px
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--sell);
+      border-radius: 4px;
+      transition: width .4s var(--ease)
+    }
+
+    .preview-listing {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 28px;
+      margin-bottom: 24px
+    }
+
+    .preview-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .preview-row:last-child {
+      border-bottom: none
+    }
+
+    .preview-label {
+      font-size: 13px;
+      color: var(--text-low);
+      font-family: var(--mono);
+      letter-spacing: .08em;
+      text-transform: uppercase
+    }
+
+    .preview-value {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-dark);
+      text-align: right;
+      max-width: 60%
+    }
+
+    .pricing-highlight {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 20px 0
+    }
+
+    .price-card {
+      background: var(--ink);
+      border: 1px solid var(--ink-3);
+      border-radius: var(--r-md);
+      padding: 20px;
+      text-align: center
+    }
+
+    .price-card .amount {
+      font-family: var(--display);
+      font-size: 32px;
+      font-weight: 700;
+      color: #fff
+    }
+
+    .price-card .price-label {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--sell);
+      margin-bottom: 8px
+    }
+
+    .price-card .price-note {
+      font-size: 13px;
+      color: var(--text-mid);
+      margin-top: 6px
+    }
+
+    .coupon-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px
+    }
+
+    .self-decl {
+      background: rgba(43, 196, 143, .05);
+      border: 1px solid rgba(43, 196, 143, .2);
+      border-radius: var(--r-md);
+      padding: 16px 18px;
+      margin-top: 20px;
+      font-size: 13.5px;
+      color: var(--text-dark-mid);
+      line-height: 1.65
+    }
+
+    .self-decl label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer
+    }
+
+    .self-decl input[type=checkbox] {
+      width: 17px;
+      height: 17px;
+      flex: none;
+      accent-color: var(--sell);
+      margin-top: 2px
+    }
+
+    .success-state {
+      text-align: center;
+      padding: 48px 24px;
+      display: none
+    }
+
+    .success-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: rgba(43, 196, 143, .15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px
+    }
+
+    .success-state h2 {
+      font-size: 28px;
+      margin-bottom: 12px
+    }
+
+    .success-state p {
+      font-size: 16px;
+      color: var(--text-mid);
+      max-width: 48ch;
+      margin: 0 auto 28px
+    }
+
+    .foot {
+      background: #050D0A;
+      color: var(--text-mid);
+      padding-block: 56px 30px;
+      border-top: 1px solid var(--ink-3)
+    }
+
+    .foot-grid {
+      display: grid;
+      grid-template-columns: 1.6fr repeat(4, 1fr);
+      gap: 38px
+    }
+
+    .foot-brand p {
+      margin-top: 16px;
+      font-size: 14px;
+      max-width: 30ch;
+      line-height: 1.6
+    }
+
+    .foot h5 {
+      font-family: var(--body);
+      font-size: 11px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--text-low);
+      margin: 0 0 14px;
+      font-weight: 600
+    }
+
+    .foot ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px
+    }
+
+    .foot ul a {
+      font-size: 14px;
+      transition: color .2s
+    }
+
+    .foot ul a:hover {
+      color: #fff
+    }
+
+    .foot-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 46px;
+      padding-top: 22px;
+      border-top: 1px solid var(--ink-3);
+      font-size: 13px;
+      color: var(--text-low)
+    }
+
+    .foot-bar a {
+      text-decoration: underline;
+      text-underline-offset: 3px
+    }
+
+    @media(max-width:1020px) {
+      .page-hero-in {
+        grid-template-columns: 1fr
+      }
+
+      .hero-steps {
+        display: none
+      }
+
+      .form-layout {
+        grid-template-columns: 1fr
+      }
+
+      .form-nav {
+        position: static
+      }
+
+      .form-nav-list {
+        flex-direction: row;
+        flex-wrap: wrap
+      }
+
+      .foot-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px
+      }
+    }
+
+    @media(max-width:720px) {
+      .field-grid {
+        grid-template-columns: 1fr
+      }
+
+      .pricing-highlight {
+        grid-template-columns: 1fr
+      }
+
+      .fin-row {
+        grid-template-columns: 1fr
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <div class="nav-shell">
+        <a class="logo" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="14" height="14" rx="4" stroke="#EDF3F0" stroke-width="2" />
+            <rect x="11.5" y="11.5" width="14" height="14" rx="4" fill="#2BC48F" fill-opacity=".14" stroke="#2BC48F"
+              stroke-width="2" />
+            <rect x="11.5" y="11.5" width="5" height="5" rx="1" fill="#2BC48F" />
+          </svg>
+          BuyMyVenture
+        </a>
+        <nav class="nav-links">
+          <a href="buyer-portal.html">Browse businesses</a>
+          <a href="seller-portal.html" class="active">List your business</a>
+          <a href="advisor-network.html">Advisors</a>
+          <a href="index.html#valuation">Value my startup</a>
+          <a href="index.html#how">How it works</a>
+        </nav>
+        <div class="nav-right">
+          <div class="menu" id="loginMenu">
+            <button class="menu-btn" id="loginBtn" aria-expanded="false" aria-haspopup="true">
+              Log in
+              <svg width="11" height="7" viewBox="0 0 12 8" fill="none">
+                <path d="M1 1.5 6 6.5 11 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+            </button>
+            <div class="menu-panel" role="menu">
+              <a href="seller-login.html" role="menuitem">Seller portal <span class="tag">Founders</span></a>
+              <a href="buyer-login.html" role="menuitem">Buyer portal <span class="tag">Acquirers</span></a>
+              <a href="advisor-login.html" role="menuitem">Advisor desk <span class="tag">Partners</span></a>
+            </div>
+          </div>
+          <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-hero" style="padding: 100px 0 40px;">
+    <div class="page-hero-grid"></div>
+    <div class="wrap">
+      <div style="max-width: 600px;">
+        <p class="eyebrow" style="color:var(--sell);margin-bottom:16px;">ASSESSMENT</p>
+        <h1 class="h1" style="margin-bottom: 20px; font-size: clamp(32px, 4.5vw, 52px); color: #fff;">Exit Readiness
+          Score</h1>
+        <p style="font-size: 18px; color: var(--text-dark-mid);">Find out how prepared you are for a successful M&A
+          transaction. Answer 5 quick questions on motivation, alignment, financials, and timing.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background: var(--surface);">
+    <div class="wrap">
+      <div style="max-width: 760px; margin: 0 auto;">
+
+        <div id="quizContainer">
+          <!-- Section 1 -->
+          <div class="form-card" data-section="1">
+            <p class="eyebrow" style="color:var(--text-dark-mid); margin-bottom:8px;">SECTION 1 — MOTIVATION</p>
+            <h2 style="font-size: 20px; margin-bottom: 24px;">Why are you considering a sale now?</h2>
+            <div class="quiz-options">
+              <label class="quiz-option"><input type="radio" name="q1" value="0"> <span>Business is fine — I just want someone else to run it</span></label>
+              <label class="quiz-option"><input type="radio" name="q1" value="0"> <span>We need capital urgently to keep the business alive</span></label>
+              <label class="quiz-option"><input type="radio" name="q1" value="3"> <span>I have built what I set out to build and want to move on</span></label>
+              <label class="quiz-option"><input type="radio" name="q1" value="4"> <span>I have a specific commitment or opportunity that needs this capital</span></label>
+              <label class="quiz-option"><input type="radio" name="q1" value="5"> <span>Retirement, relocation, health or succession — I need to exit</span></label>
+            </div>
+          </div>
+
+          <!-- Section 2 -->
+          <div class="form-card" data-section="2">
+            <p class="eyebrow" style="color:var(--text-dark-mid); margin-bottom:8px;">SECTION 2 — STAKEHOLDER ALIGNMENT</p>
+            <h2 style="font-size: 20px; margin-bottom: 24px;">Who else has to agree before this sale can happen?</h2>
+            <div class="quiz-options">
+              <label class="quiz-option"><input type="radio" name="q2" value="0"> <span>We are not aligned internally</span></label>
+              <label class="quiz-option"><input type="radio" name="q2" value="0"> <span>I will bring family or partners on board once terms are agreed</span></label>
+              <label class="quiz-option"><input type="radio" name="q2" value="2"> <span>Some shareholders are passive but will follow my lead</span></label>
+              <label class="quiz-option"><input type="radio" name="q2" value="4"> <span>Co-founders and partners are aligned; formal approvals still pending</span></label>
+              <label class="quiz-option"><input type="radio" name="q2" value="5"> <span>Everyone whose consent is needed is aware and aligned</span></label>
+            </div>
+          </div>
+
+          <!-- Section 3 -->
+          <div class="form-card" data-section="3">
+            <p class="eyebrow" style="color:var(--text-dark-mid); margin-bottom:8px;">SECTION 3 — FINANCIAL TRANSPARENCY</p>
+            <h2 style="font-size: 20px; margin-bottom: 24px;">Can you give a buyer accurate monthly financials?</h2>
+            <div class="quiz-options">
+              <label class="quiz-option"><input type="radio" name="q3" value="0"> <span>We maintain two sets of books</span></label>
+              <label class="quiz-option"><input type="radio" name="q3" value="0"> <span>A meaningful share of revenue is unrecorded</span></label>
+              <label class="quiz-option"><input type="radio" name="q3" value="1"> <span>Only annual figures exist</span></label>
+              <label class="quiz-option"><input type="radio" name="q3" value="3"> <span>Monthly numbers exist but need cleaning — we can produce them in 30 days</span></label>
+              <label class="quiz-option"><input type="radio" name="q3" value="5"> <span>Monthly management accounts are current and reconcile to filed returns</span></label>
+              <label class="quiz-option"><input type="radio" name="q3" value="5"> <span>CA-reviewed or audited statements for the last three years</span></label>
+            </div>
+          </div>
+
+          <!-- Section 4 -->
+          <div class="form-card" data-section="4">
+            <p class="eyebrow" style="color:var(--text-dark-mid); margin-bottom:8px;">SECTION 4 — EXIT TIMELINE</p>
+            <h2 style="font-size: 20px; margin-bottom: 24px;">When do you want the transaction to complete?</h2>
+            <div class="quiz-options">
+              <label class="quiz-option"><input type="radio" name="q4" value="0"> <span>No timeline — just exploring</span></label>
+              <label class="quiz-option"><input type="radio" name="q4" value="1"> <span>Sometime in the next few years</span></label>
+              <label class="quiz-option"><input type="radio" name="q4" value="3"> <span>Within 12 to 18 months</span></label>
+              <label class="quiz-option"><input type="radio" name="q4" value="5"> <span>Within 6 to 12 months, working backward from a target date</span></label>
+              <label class="quiz-option"><input type="radio" name="q4" value="5"> <span>By a fixed personal deadline I cannot move</span></label>
+            </div>
+          </div>
+
+          <!-- Section 5 -->
+          <div class="form-card" data-section="5">
+            <p class="eyebrow" style="color:var(--text-dark-mid); margin-bottom:8px;">SECTION 5 — TRANSFERABILITY AS A GOING CONCERN</p>
+            <h2 style="font-size: 20px; margin-bottom: 24px;">This will be structured as a slump sale — the whole undertaking transfers to the buyer for a lump sum. How much of your business can actually move across?</h2>
+            <div class="quiz-options">
+              <label class="quiz-option"><input type="radio" name="q5" value="0"> <span>I want to sell selected assets only and keep the rest</span></label>
+              <label class="quiz-option"><input type="radio" name="q5" value="1"> <span>The business can transfer, but employees would not come across</span></label>
+              <label class="quiz-option"><input type="radio" name="q5" value="3"> <span>Willing to transfer everything; licences, leases and key contracts still need to be checked for assignability</span></label>
+              <label class="quiz-option"><input type="radio" name="q5" value="5"> <span>Employees, contracts, leases and licences are transferable, and I will stay through an agreed handover period</span></label>
+            </div>
+          </div>
+
+          <div class="form-card" data-section="6">
+            <p class="eyebrow" style="color:var(--text-dark-mid); margin-bottom:8px;">YOUR DETAILS</p>
+            <h2 style="font-size: 20px; margin-bottom: 24px;">Where should we send your detailed report?</h2>
+            <div class="field-group" style="margin-bottom: 16px;">
+              <label>Full Name</label>
+              <input type="text" id="leadName" class="field-input" placeholder="e.g. Rahul Sharma">
+            </div>
+            <div class="field-group" style="margin-bottom: 16px;">
+              <label>Email Address</label>
+              <input type="email" id="leadEmail" class="field-input" placeholder="you@company.com">
+            </div>
+            <div class="field-group">
+              <label>Phone Number</label>
+              <input type="tel" id="leadPhone" class="field-input" placeholder="+91">
+            </div>
+          </div>
+
+          <button id="submitBtn" class="btn btn-sell"
+            style="width: 100%; font-size: 16px; margin-top: 16px; padding: 14px;">Calculate My Score</button>
+        </div>
+
+        <div id="resultsContainer" class="form-card"
+          style="display: none; text-align: center; margin-top: 40px; border-color: var(--sell);">
+          <p class="eyebrow" style="color:var(--sell); margin-bottom:12px;">YOUR SCORE</p>
+          <div
+            style="font-size: 64px; font-weight: 700; font-family: var(--sans); letter-spacing: -0.04em; color: var(--text-hi); line-height: 1; margin-bottom: 16px;">
+            <span id="finalScore">0</span><span style="font-size: 32px; color: var(--text-dark-mid);">/25</span></div>
+          <h3 id="resultTitle" style="font-size: 24px; margin-bottom: 12px;"></h3>
+          <p id="resultText"
+            style="color: var(--text-dark-mid); font-size: 16px; line-height: 1.6; max-width: 500px; margin: 0 auto 32px;">
+          </p>
+
+          <a href="seller-portal.html" id="resultBtn" class="btn btn-sell">List your business now</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .quiz-option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--line-2);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 15px;
+      color: var(--text-hi);
+    }
+
+    .quiz-option:hover {
+      background: rgba(255, 255, 255, 0.03);
+      border-color: var(--line);
+    }
+
+    .quiz-option input[type="radio"] {
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--line);
+      border-radius: 50%;
+      flex: none;
+      position: relative;
+      cursor: pointer;
+      transition: border-color 0.2s;
+      margin: 0;
+    }
+
+    .quiz-option input[type="radio"]:checked {
+      border-color: var(--sell);
+    }
+
+    .quiz-option input[type="radio"]:checked::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      background: var(--sell);
+      border-radius: 50%;
+    }
+
+    /* Polyfill for :has since we want good cross browser */
+    .quiz-option.selected {
+      border-color: var(--sell);
+      background: rgba(43, 196, 143, 0.05);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field-group label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .field-input {
+      padding: 13px 15px;
+      border: 1.5px solid var(--line);
+      border-radius: var(--r-md);
+      font-size: 15px;
+      background: var(--paper);
+      transition: border-color .2s, box-shadow .2s;
+      color: var(--text-hi);
+    }
+
+    .field-input:focus {
+      outline: none;
+      border-color: var(--sell);
+      box-shadow: 0 0 0 3px rgba(43, 196, 143, .12);
+    }
+
+    .field-input::placeholder {
+      color: var(--text-low);
+    }
+  </style>
+
+  <script src="toast.js"></script>
+  <script>
+    const radios = document.querySelectorAll('.quiz-option input[type="radio"]');
+    const submitBtn = document.getElementById('submitBtn');
+
+    function checkCompletion() {
+      // Handle active state styling
+      radios.forEach(r => {
+        if (r.checked) {
+          r.closest('.quiz-option').classList.add('selected');
+        } else {
+          r.closest('.quiz-option').classList.remove('selected');
+        }
+      });
+    }
+
+    radios.forEach(radio => {
+      radio.addEventListener('change', checkCompletion);
+    });
+
+    document.querySelectorAll('.field-input').forEach(input => {
+      input.addEventListener('input', checkCompletion);
+    });
+
+    submitBtn.addEventListener('click', () => {
+      const q1El = document.querySelector('input[name="q1"]:checked');
+      const q2El = document.querySelector('input[name="q2"]:checked');
+      const q3El = document.querySelector('input[name="q3"]:checked');
+      const q4El = document.querySelector('input[name="q4"]:checked');
+      const q5El = document.querySelector('input[name="q5"]:checked');
+
+      const name = document.getElementById('leadName').value.trim();
+      const email = document.getElementById('leadEmail').value.trim();
+      const phone = document.getElementById('leadPhone').value.trim();
+
+      if (!q1El || !q2El || !q3El || !q4El || !q5El || !name || !email || !phone) {
+        alert("Please answer all questions and fill in your details.");
+        return;
+      }
+
+      alert("Thanks for filling out the assessment!");
+
+      const q1 = parseInt(q1El.value);
+      const q2 = parseInt(q2El.value);
+      const q3 = parseInt(q3El.value);
+      const q4 = parseInt(q4El.value);
+      const q5 = parseInt(q5El.value);
+
+      let score = q1 + q2 + q3 + q4 + q5;
+      
+      // Override rule: a zero on Section 5 caps the overall band at "Preparation stage" (max effective score 17)
+      let isCapped = false;
+      if (q5 === 0 && score > 17) {
+        isCapped = true;
+      }
+
+      document.getElementById('quizContainer').style.display = 'none';
+      const results = document.getElementById('resultsContainer');
+      results.style.display = 'block';
+      document.getElementById('finalScore').innerText = score;
+
+      const title = document.getElementById('resultTitle');
+      const text = document.getElementById('resultText');
+      const btn = document.getElementById('resultBtn');
+
+      let effectiveScore = isCapped ? 17 : score;
+
+      if (effectiveScore >= 22) {
+        title.innerText = 'Market-ready';
+        text.innerText = 'You are ready. The main risk now is waiting.';
+        btn.innerText = 'List confidentially';
+      } else if (effectiveScore >= 18) {
+        title.innerText = 'Near market-ready';
+        text.innerText = 'You could be in front of buyers within a quarter.';
+        btn.innerText = 'Prepare my listing';
+      } else if (effectiveScore >= 11) {
+        title.innerText = 'Preparation stage';
+        text.innerText = 'You have a sellable business and a few gaps worth closing before buyers see it.';
+        btn.innerText = 'See my gap report';
+      } else {
+        title.innerText = 'Groundwork stage';
+        text.innerText = 'You are early. A buyer would find it hard to act on this today — here are the three things that change that.';
+        btn.innerText = 'Fix these three first / List anyway';
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand"><a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 28 28" fill="none"
+              aria-hidden="true">
+              <rect x="2.5" y="2.5" width="14" height="14" rx="4" stroke="#EDF3F0" stroke-width="2" />
+              <rect x="11.5" y="11.5" width="14" height="14" rx="4" fill="#2BC48F" fill-opacity=".14" stroke="#2BC48F"
+                stroke-width="2" />
+              <rect x="11.5" y="11.5" width="5" height="5" rx="1" fill="#2BC48F" />
+            </svg>BuyMyVenture</a>
+          <p>India&rsquo;s M&amp;A marketplace for founders, buyers and the advisors who get deals over the line.</p>
+        </div>
+        <div>
+          <h5>Solutions</h5>
+          <ul>
+            <li><a href="seller-portal.html">Sell a business</a></li>
+            <li><a href="buyer-portal.html">Buy a business</a></li>
+            <li><a href="index.html#valuation">Value your startup</a></li>
+            <li><a href="advisor-network.html">Advisor network</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Company</h5>
+          <ul>
+            <li><a href="index.html#about">About the firm</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="contact-us.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Legal</h5>
+          <ul>
+            <li><a href="privacy.html">Privacy policy</a></li>
+            <li><a href="terms.html">Terms of service</a></li>
+            <li><a href="confidentiality.html">Confidentiality</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Log in</h5>
+          <ul>
+            <li><a href="seller-login.html">Seller portal</a></li>
+            <li><a href="buyer-login.html">Buyer portal</a></li>
+            <li><a href="advisor-login.html">Advisor desk</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bar"><span>&copy; 2026 BuyMyVenture. All rights reserved.</span><span><a href="privacy.html">Privacy</a>
+          &nbsp;&middot;&nbsp; <a href="terms.html">Terms</a> &nbsp;&middot;&nbsp; <a href="confidentiality.html">Confidentiality policy</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+      var menu = document.getElementById('loginMenu'), loginBtn = document.getElementById('loginBtn');
+      if (menu && loginBtn) { loginBtn.addEventListener('click', function (e) { e.stopPropagation(); var o = menu.classList.toggle('open'); loginBtn.setAttribute('aria-expanded', o ? 'true' : 'false') }); document.addEventListener('click', function () { menu.classList.remove('open'); loginBtn.setAttribute('aria-expanded', 'false') }) }
+      var burger = document.getElementById('burger');
+      if (burger) { burger.addEventListener('click', function () { var l = document.querySelector('.nav-links'), s = l.style.display === 'flex'; if (s) { l.style.display = '' } else { l.style.display = 'flex'; l.style.position = 'absolute'; l.style.top = '72px'; l.style.left = '0'; l.style.right = '0'; l.style.flexDirection = 'column'; l.style.alignItems = 'stretch'; l.style.background = '#0E1513'; l.style.padding = '12px'; l.style.borderBottom = '1px solid #1C2724'; l.style.margin = '0' } burger.setAttribute('aria-expanded', s ? 'false' : 'true') }) }
+      var cur = 0, panels = document.querySelectorAll('.form-panel'), navItems = document.querySelectorAll('.form-nav-item'), pf = document.getElementById('progressFill');
+      function validatePanel(idx) {
+        var isValid = true;
+        var p = panels[idx];
+        if (!p) return true;
+        var labels = p.querySelectorAll('label');
+        labels.forEach(function (label) {
+          if (label.innerHTML.includes('*')) {
+            var forAttr = label.getAttribute('for');
+            if (forAttr) {
+              var input = document.getElementById(forAttr);
+              if (input) {
+                input.style.borderColor = '';
+                if (!input.value.trim()) {
+                  isValid = false;
+                  input.style.borderColor = '#ef4444';
+                }
+              }
+            }
+          }
+        });
+        return isValid;
+      }
+      function goTo(n) {
+        if (n > cur && !validatePanel(cur)) {
+          alert('Please fill in all mandatory fields before proceeding.');
+          return;
+        }
+        panels[cur].classList.remove('active'); navItems[cur].classList.remove('active'); if (cur < n) navItems[cur].classList.add('done'); cur = n; panels[cur].classList.add('active'); navItems[cur].classList.add('active'); if (pf) pf.style.width = ((cur + 1) / panels.length * 100) + '%'; window.scrollTo({ top: document.getElementById('start-listing').offsetTop - 80, behavior: 'smooth' }); if (n === 6) buildPreview()
+      }
+      document.querySelectorAll('.btn-next').forEach(function (b) { b.addEventListener('click', function () { var t = this.dataset.target !== undefined ? parseInt(this.dataset.target) : cur + 1; if (t < panels.length) goTo(t) }) });
+      document.querySelectorAll('.btn-back').forEach(function (b) { b.addEventListener('click', function () { goTo(parseInt(this.dataset.target)) }) });
+      navItems.forEach(function (it, i) { it.addEventListener('click', function () { if (i <= cur || it.classList.contains('done')) goTo(i) }) });
+      document.querySelectorAll('.radio-group').forEach(function (g) { g.querySelectorAll('.radio-item').forEach(function (it) { it.addEventListener('click', function () { g.querySelectorAll('.radio-item').forEach(function (x) { x.classList.remove('selected') }); this.classList.add('selected'); if (g.id === 'entityType') { var fs = document.getElementById('firmSection'); if (fs) fs.classList.toggle('show', this.dataset.val === 'firm') } if (g.id === 'sellReason') { var so = document.getElementById('sellReasonOther'); if (so) so.classList.toggle('show', this.dataset.val === 'other-reason') } }) }) });
+      document.querySelectorAll('.chip-group').forEach(function (g) { g.querySelectorAll('.chip-item').forEach(function (c) { c.addEventListener('click', function () { this.classList.toggle('selected') }) }) });
+      var pCount = 2;
+      window.addPartner = function () { if (pCount >= 3) { var ab = document.getElementById('addPartnerBtn'); if (ab) { ab.textContent = 'Maximum 3 partners added'; ab.disabled = true } return } pCount++; var n = pCount, c = document.createElement('div'); c.className = 'partner-card'; c.id = 'partner-' + n; c.innerHTML = '<div class="partner-card-head"><h4>Partner / Co-Founder ' + n + '</h4><button class="partner-remove" onclick="removePartner(\'partner-' + n + '\')">&#10005; Remove</button></div><div class="field-grid"><div class="field-group"><label>First Name</label><input class="field-input" type="text" placeholder="First name"></div><div class="field-group"><label>Last Name</label><input class="field-input" type="text" placeholder="Last name"></div><div class="field-group"><label>Phone</label><input class="field-input" type="tel" placeholder="+91&hellip;"></div><div class="field-group"><label>LinkedIn URL</label><input class="field-input" type="url" placeholder="linkedin.com/in/&hellip;"></div></div><div class="field-grid full" style="margin-top:12px"><div class="field-group"><label>Address</label><input class="field-input" type="text" placeholder="Address"></div></div><div class="field-group" style="margin-top:12px"><label>Govt. ID / Aadhaar</label><div class="upload-zone" style="padding:14px"><input type="file" accept=".pdf,.jpg,.jpeg,.png" onchange="handleUpload(this,\'p' + n + 'id\')"><p class="upload-tag">Optional</p><p>PDF, JPG, PNG &middot; Max 5 MB</p><p class="uploaded-name" id="p' + n + 'id"></p></div></div>'; document.getElementById('partnersList').appendChild(c); if (pCount >= 3) { var ab = document.getElementById('addPartnerBtn'); if (ab) { ab.textContent = 'Maximum 3 partners added'; ab.disabled = true } } };
+      window.removePartner = function (id) { var el = document.getElementById(id); if (el) { el.remove(); pCount = Math.max(1, pCount - 1) } var ab = document.getElementById('addPartnerBtn'); if (ab) { ab.textContent = 'Add Another Partner (up to 3 total)'; ab.disabled = false } };
+      window.handleUpload = function (inp, tid) { var el = document.getElementById(tid); if (el && inp.files[0]) { el.textContent = '&#10003; ' + inp.files[0].name } };
+      window.applyCoupon = function () { var code = (document.getElementById('couponCode') || {}).value || '', msg = document.getElementById('couponMsg'); if (!msg) return; if (code.trim().toUpperCase() === 'BUYMYVENTURE2') { msg.textContent = 'Coupon applied! Listing fee reduced to \u20b92 for first month.'; msg.style.color = 'var(--sell)' } else if (!code.trim()) { msg.textContent = 'Please enter a coupon code.'; msg.style.color = '#ef4444' } else { msg.textContent = 'Invalid coupon code.'; msg.style.color = '#ef4444' } msg.style.display = 'block' };
+      function getRad(id) { var s = document.querySelector('#' + id + ' .radio-item.selected'); return s ? s.textContent.trim() : '' }
+      function getChips(id) { var s = document.querySelectorAll('#' + id + ' .chip-item.selected'); return s.length ? Array.from(s).map(function (c) { return c.textContent.trim() }).join(', ') : '' }
+      function buildPreview() { var rev = (document.getElementById('ttmRev') || {}).value || '', growth = (document.getElementById('annGrowth') || {}).value || '', ask = (document.getElementById('askPrice') || {}).value || '', state = (document.getElementById('bizState') || {}).value || '', team = getRad('teamSize'), mode = getChips('bizMode'), reason = getRad('sellReason'); function s(id, v) { var el = document.getElementById(id); if (el) el.textContent = v } s('prevRev', rev ? '\u20b9' + rev : '\u20b9 \u2014'); s('prevGrowth', growth ? growth + '%' : '\u2014%'); s('prevAsk', ask ? '\u20b9' + ask : '\u20b9 \u2014'); s('prevMeta', (mode || 'Sector') + ' \u00b7 ' + (state || 'Location') + ' \u00b7 Revenue band'); s('prevMode', mode || '\u2014'); s('prevTeam', team ? team + ' employees' : '\u2014'); s('prevState', state || '\u2014'); s('prevReason', reason || '\u2014') }
+      window.submitListing = function () { var d = document.getElementById('selfDecl'); if (!d || !d.checked) { alert('Please accept the self-declaration before submitting.'); return } var btn = document.getElementById('submitBtn'); if (btn) { btn.textContent = 'Submitting\u2026'; btn.disabled = true } setTimeout(function () { var pc = document.getElementById('previewCard'), sa = document.getElementById('submitActions'), ss = document.getElementById('successState'); if (pc) pc.style.display = 'none'; if (sa) sa.style.display = 'none'; if (ss) ss.style.display = 'block'; window.scrollTo({ top: document.getElementById('start-listing').offsetTop - 80, behavior: 'smooth' }) }, 1600) };
+
+      function setupPincodeAutoFill(pinId, distId, stateId) {
+        var pinInput = document.getElementById(pinId);
+        if (pinInput) {
+          pinInput.addEventListener('input', function () {
+            var val = this.value.trim();
+            if (val.length === 6 && /^\d+$/.test(val)) {
+              fetch('https://api.postalpincode.in/pincode/' + val)
+                .then(function (res) { return res.json(); })
+                .then(function (data) {
+                  if (data && data[0] && data[0].Status === 'Success' && data[0].PostOffice && data[0].PostOffice.length > 0) {
+                    var po = data[0].PostOffice[0];
+                    var distInput = document.getElementById(distId);
+                    var stateInput = document.getElementById(stateId);
+                    if (distInput) distInput.value = po.District;
+                    if (stateInput) {
+                      var st = po.State;
+                      var opts = Array.from(stateInput.options);
+                      var matched = opts.find(function (o) { return o.text.toLowerCase() === st.toLowerCase(); });
+                      if (matched) stateInput.value = matched.text;
+                    }
+                  }
+                })
+                .catch(function (err) { console.error('Pincode fetch error:', err); });
+            }
+          });
+        }
+      }
+
+      setupPincodeAutoFill('f1Pincode', 'f1District', 'f1State');
+      setupPincodeAutoFill('bizPincode', 'bizDistrict', 'bizState');
+    })();
+  </script>
+
+  <!-- Dynamic Fullscreen Zoom -->
+  <script>
+    (function() {
+      function applyFullscreenZoom() {
+        if (window.innerWidth <= 1040) {
+          document.documentElement.style.zoom = '';
+          document.documentElement.style.height = '';
+          document.body.style.height = '';
+          document.body.style.minHeight = '';
+          return;
+        }
+        document.documentElement.style.zoom = '';
+        var h = window.innerHeight;
+        var targetHeight = 698; 
+        var zoomFactor = Math.max(1, h / targetHeight);
+        zoomFactor = Math.min(zoomFactor, 1.6);
+        document.documentElement.style.zoom = zoomFactor;
+        
+        // Prevent scrollbars on centered login pages
+        document.documentElement.style.height = 'auto';
+        document.body.style.height = 'auto';
+        document.body.style.minHeight = 'calc(100vh / ' + zoomFactor + ')';
+      }
+      window.addEventListener('resize', applyFullscreenZoom);
+      window.addEventListener('DOMContentLoaded', applyFullscreenZoom);
+      applyFullscreenZoom();
+    })();
+  </script>
+</body>
+
+
+</html>
